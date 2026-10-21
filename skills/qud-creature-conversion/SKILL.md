@@ -5,6 +5,35 @@ description: Convert a Caves of Qud creature into a source-bound layered sprite 
 
 # Qud creature conversion
 
+**Source fidelity applies to every texture, tile, body, object and item.** Begin
+with the actual Qud sprite's silhouette and visual structure: proportions,
+negative space, part alignment, recognizable features, material/color roles and
+pattern density. Descriptions and donor references clarify ambiguity, hidden
+depth and target shading; they must not replace the source with a generic design.
+For terrain, liquids, plants and connected tiles, also preserve spacing, coverage,
+footprint and neighboring continuity. Review the generated result beside its
+source and in game-scale context. A user-directed body simplification is an
+explicit recorded abstraction, not permission to ignore the species/body plan.
+
+**Create the complete implementation ledger before implementation starts.** A
+specification or stage summary alone is insufficient. Enumerate every authorized
+requirement: each body variant, item and required facing/state; fit/mask/material
+work; renderer changes; player and NPC resolution; equipment/combat/death/looting
+and save/load checks; environment integration; reports, installed skill parity
+and required delivery. Include only the task's actual scope, but omit none of it.
+For each row record a stable ID, specification mapping, named owning stage,
+concrete acceptance criterion, current status, evidence paths, remaining work and
+any blocker/dependency. Keep a readable file alongside machine-readable state
+when used. An asset-generation ledger does not replace this implementation ledger.
+Reconcile the ledger against the full user objective before authoring, at meaningful
+stage checkpoints and before final completion. Record newly clarified requirements
+immediately. Rendered files, a worker's report, passing components or historical
+assets do not complete unverified behavior. Distinguish created, reviewed, fitted,
+integrated and natively validated results; keep rejected candidates and unresolved
+findings explicit. Maintain the existing ledger rather than creating a new partial
+checklist that silently loses previous requirements. Follow standing stage/WIP and
+deferral rules; tracking a task elsewhere does not satisfy its acceptance criterion.
+
 **Shape first.** For new or revised non-body assets, use
 [the Blender-to-2D object route](references/blender-to-2d.md): one editable model,
 body-fit proxies where needed, fixed cardinal renders, simple materials and
@@ -14,6 +43,17 @@ Bodies keep the front-guided ImageGen route below. Existing usable object art
 stays provisional: finish remaining conversions and confirmed structural fixes,
 then test the complete set in game before deciding further replacements. This
 change does not restart every ledger entry or waive the full generation gate.
+
+**For Chanfana Mali body conversions, read and follow
+[the complete-body conversion procedure](references/mali-body-conversion.md)
+before preparing inputs or generating.** Generate the human upper torso and
+species lower body together; do not revive the withdrawn lower-only/split-layer
+procedure. Preserve the donor's exaggerated build and strong dark linework.
+For Hulk- and Fat-based bodies with visible upper legs, explicitly request
+substantial thick thighs with broad body attachments, ending at rounded knees;
+tiny knee knobs do not suit these builds. Keep the selected species topology
+and user-approved simplification. Restore only the original details that belong
+on visible retained anatomy, using local raster edits after shape review.
 
 **First define the creature without mutations.** Create the reusable unmutated
 race body before any named NPC's mutation-specific appearance. Derive ordinary
