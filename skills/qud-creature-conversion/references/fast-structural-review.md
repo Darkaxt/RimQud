@@ -1,7 +1,13 @@
 # Fast structural review
 
-Run after every ImageGen refinement or correction result, including retries,
-and after consequential native donor, proportion or pose edits. Review before
+For the default material route, screen the generated flat swatch for credible
+material/pattern, seamless tiling, scale, neutral tint and unwanted baked lighting.
+Then review the actual mapped Blender renders and original-body compositions in
+every required facing/state for the structural criteria below. A swatch alone
+cannot demonstrate recipient anatomy, coverage or cross-view fit.
+
+Run structural review after whole-image body refinement/correction, including
+retries, and after consequential native donor, proportion or pose edits. Review before
 extraction, further fitting or generation-ready credit. This is a short art
 inspection, not native/game validation. Do not turn it into an open-ended audit
 or a new approval gate.
@@ -13,15 +19,16 @@ direct review. When authorized, use a fresh agent without the authoring
 conversation. Give it only the asset ID,
 exact image paths/hashes, source-supported anatomy/parts, authored per-view fit
 contract, required views/states, unchanged manual/body reference, and intended
-display size. Include the refined image as a target; do not give the author's
+display size. Include the actual result image(s) as a target; do not give the author's
 pass/fail explanation or suggest that the newest attempt is better. Use the
 same model as the main agent at Low reasoning effort when required by standing
 policy, with at most one active reviewer. The reviewer must not edit, regenerate,
 delegate or expand scope. Preserve launch identity and actual configuration;
 never invent an independent review that did not run.
 
-The reviewer must view the actual pixels, including every required facing and
-state. Inspect a relevant close-up when a suspected defect is unclear. Look for:
+The reviewer must view the actual pixels of the result being reviewed: the
+swatch for material screening, and all required mapped facings/states for
+structural review. Inspect a relevant close-up when a suspected defect is unclear. Look for:
 
 - anatomy/part count and body-family fidelity;
 - original donor linework, build and correct target anatomy after native fitting;

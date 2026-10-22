@@ -4,16 +4,14 @@ Workflow version: **regional-curved-v1**, approved by the user on 2026-10-20.
 New/revised garments now begin with [blender-first-v1](blender-to-2d.md): a
 registered recipient proxy, complete garment model, depth/material masks and
 direct cardinal renders. The regional/curved ownership rules below still apply.
-Contextual ImageGen texture refinement is optional. Direct fitted renders with
-manual finishing are valid without an ImageGen attempt, particularly when
-refinement risks changing the body or fit. If selected, refine only after fitting
-the 3D garment to the actual body/head, and always prepare the whole-recipient
-red segmentation reference described below. Preserve the fit and facings; if the
-attempt degrades them, record the outcome and retain direct art. A complete Blender garment needs no AI isolation
-or painted reconstruction of material already present in its hidden mesh.
-This authoring recipe replaces generative garment re-isolation, baked limb
-cutouts, whole-image-only fitting as a universal solution, and polygon cuff tops.
-It does not require regenerating a usable source or deforming an already good fit.
+For material finishing, use an accepted Blender material or generate a flat
+material swatch from the selected material reference and apply it in Blender.
+This default was selected by the user on 2026-10-23 after the mail-material trial.
+ImageGen does not redraw the outfit, body or facings. Direct fitted renders with
+manual finishing remain valid without an ImageGen attempt. A complete Blender
+garment supplies hidden material; no AI isolation or painted reconstruction of
+its existing hidden mesh is required. Regional fitting below applies to imported
+or historical raster garments, not to fixing a newly mapped Blender material.
 
 ## Inputs and identity
 
@@ -93,71 +91,69 @@ not a universal native sprite size. West mirrors east only when permitted.
 Before construction, record the per-view fit contract from section 6 of the
 main skill: contact/coverage regions and their extent, orientation, visible/hidden
 portions, depth and body/item ownership on the exact selected model. Annotated
-images or labeled fit controls may supply the explanation. After the contextual
-refinement, compare every facing with that contract before extraction; a usable
+images or labeled fit controls may supply the explanation. Compare the mapped
+Blender renders in every facing with that contract before readiness; a usable
 surface or correct anchor point alone does not establish structural fit.
 
-## Optional contextual refinement; required preparation when selected
+## Default material route: generate the surface, render the fitted model
 
-The optional decision is whether to refine at all, not whether to prepare the
-segmentation reference. The following steps apply when refinement is selected.
-Whole-body red keying enables extraction; it does not guarantee shape preservation.
+1. Fit the complete garment in Blender to the actual recipient and retain the
+   registered source body, geometry, camera, scale and ownership controls. Fix
+   structural defects in the model before judging a new surface material.
+2. Reuse a suitable accepted material, or supply ImageGen only an actual material
+   crop/reference and request a flat seamless swatch. Do not attach a recipient,
+   a dressed character or rendered outfit views. Keep the prompt short and visual;
+   omit body descriptions, internal fit contracts and object dimensions.
+   Example: "Create a seamless square grayscale chain-mail texture based on this
+   reference. Clear interlinked rings, uniform size, crisp dark outlines,
+   restrained gray metal shading. Flat material swatch filling the image, with no
+   garment shape, folds, perspective or lighting gradient."
+3. Screen the returned swatch for credible links, repeated pattern scale, clean
+   tiling, neutral tint and unwanted baked shading. Preserve the exact input,
+   prompt, output and hashes. An appealing swatch is not yet a fitted garment.
+4. Apply the texture to the existing garment mesh using suitable UVs or surface
+   projection. Record mapping scale, orientation, seams and blend settings.
+   Blender owns volume shading and fixed-camera facings; keep material tint
+   separate from body tint. Preserve bold exterior and selective internal ink.
+   A shared mapping value alone does not prove equal physical ring size: inspect
+   distortion and course continuity on torso, barrel and junction surfaces.
+5. Render all required facings in the original common frame, then compose with
+   unchanged original-body pixels and existing source-bound ownership masks.
+   Inspect silhouette, contact, girths behind legs, material scale and linework
+   at full resolution and intended sprite size. If form seems flat, compare a
+   clay render to distinguish deficient geometry from material shading. Correct
+   missing chest/waist volume in Blender; a swatch cannot invent that volume.
+6. Save the packed editable `.blend`, material and mapping controls, complete
+   item-only renders, visibility passes and original-body compositions. Verify
+   unchanged source bodies and relevant geometry/camera controls, and reopen
+   saved layered compositions. Red-key removal and three-band/nine-cell bitmap
+   fitting are not steps in this material-only route.
 
-Keep the submitted prompt short. Inspect the metadata and fit contract internally;
-do not narrate them to ImageGen. The references already show the recipient, build,
-pose and equipment. Include only the requested surface change, fixed shape/views
-and the red-recipient/neutral-equipment color separation. Avoid redundant anatomy
-descriptions, demographic labels, long negative lists, workflow history and
-explanations of later extraction code. Add a detail only when it changes the
-requested visual result or resolves an ambiguity in the references.
+The initial mail trial is preserved at
+`local/limbless-pilot-v1/equipment/mail-material-trial-v1/`: material reference,
+exact prompt, generated swatch, packed scene, cardinal material/clay renders and
+receipt. Its world-space box projection is a trial setting, not a universal UV
+recipe or proof that every ring is undistorted. The user's selection establishes
+the default route; it does not close outstanding garment or native acceptance.
 
-For example: "Fit the mail in image 2 onto the red figure in image 1. Add bold
-black outlines and clean interlinked rings. Keep the shapes, three views and
-placement unchanged. Keep exposed figure areas red and all equipment grayscale,
-with crisp boundaries. Return the dressed red figure on transparency."
+## Historical whole-outfit red-key experiment
 
-1. Construct the complete garment in Blender, fit it to the actual recipient
-   body/head proxy and overlay its cardinal renders on the registered source.
-   Recolor the entire recipient, including its outlines and shadows, into a
-   saturated red/dark-red segmentation palette. Retain alpha, shading, coordinates
-   and scale; keep the untouched body as the authoritative anatomical source.
-   Supply neutral grayscale equipment separately in the same registered frame.
-   This whole-recipient key is not the later red foreground-leg ownership mask.
-2. Provide the red-recipient and neutral-garment references for contextual
-   refinement, using the concise prompt contract above. Consult construction
-   and item descriptions internally; send only indispensable visual details
-   absent from the references. Preserve the exact prompt, input/output and hashes.
-   Require every exposed recipient pixel, including contours, to remain red and
-   equipment to stay neutral, with crisp boundaries and no red lighting on cloth.
-   Request the dressed red recipient; remove the keyed red from that exact output
-   to extract clothing. Preserve the removed-body mask separately. Never transfer
-   generated recipient RGB into the original body. Treat generated body
-   preservation as a proposal, never as registered truth.
-   Before extraction, apply section 4's structural inspection to every facing.
-   Check actual coverage and connected construction, including straps reaching
-   over the full foot height/instep and joining their intended anchors. If the
-   refined source is structurally unusable, reject it and reattempt contextual
-   generation with explicit corrections; retain both attempts and the decision.
-   Do not confuse this with a second call to isolate the item. Persistent failure
-   returns to editable construction; extraction/fitting cannot conceal the defect.
-3. If the refined candidate is selected, derive cloth from that same output.
-   Otherwise use the complete direct garment render and record the fallback. Do not make a second
-   ImageGen call to isolate it: a new drawing changes cuffs, proportions and lines.
-   Exclude mannequin RGB, backdrop and body contours from actual visible fabric.
-4. Keep complete cloth concealed by the body **before final 2D fitting**.
-   The Blender mesh supplies hidden material; reconstruct only missing pixels
-   in a selected refinement, without changing the already fitted 3D shape. Keying cannot recover
-   hidden material. Record authored continuation separately, using visible fabric
-   and explicit garment-side envelopes. Inspect closed holes and exterior-connected
-   notches. A real neckline remains an opening; a hand-shaped missing region used
-   only for draw order does not belong in canonical cloth alpha.
+This is an alternative only when explicitly requested; it is not the default
+material workflow or a readiness requirement. Retain its provenance when reading
+older reports. If explicitly reused, fit the garment first, then submit only one
+already-dressed composite: neutral clothing over a recipient whose entire visible
+RGB, including contours and shading, is solid intense red `#FF0000`. Preserve
+alpha and keep garment black ink neutral. Separate undressed-body and equipment
+attachments are not the submission. Use a brief clothing-only edit request.
 
-Retain source, reconstructed regions and full transparent cloth. Do not hide a
-poor source by showing only its final masked composition. Do not change source
-drawings between technique comparisons. An accepted facing may retain its earlier
-successful registration while other facings are improved from the same drawing.
+Extract clothing from that exact output, retain the removed-body mask, and never
+transfer generated recipient RGB to the original. Review generated geometry,
+black body-outline remnants, alpha and registration before selection. Complete
+any genuinely missing hidden cloth from the editable source; keying cannot
+recover occluded material. Retain rejected attempts. If shape changes, use direct
+Blender art rather than concealing the defect with masks or repeated retries.
 
-## Controlled fitting
+## Controlled fitting for imported or historical raster garments
 
 Map source garment landmarks to the fixed body's corresponding neckline,
 shoulders, cuffs, waist and hem. Preserve already aligned parts and record the
@@ -201,9 +197,11 @@ body and equipment tint. Do not draw bare hands over gloves or another held item
 ## One-entry evidence and advancement
 
 Log the actual sequence on the currently active clothing entry: source identity,
-metadata/reference/construct, contextual output, full cloth reconstruction, fit
-controls, curved masks, painted body, full facings, mask-off/on, neutral and Qud
-tints, and intended-size view. Reuse accepted generation inputs without inventing
+metadata/reference/construct, selected material route, exact generated swatch
+when used, mapping controls and packed model, full/visible renders, source-body
+ownership masks, full facings, mask-off/on, neutral and Qud tints, and intended-size
+view. Record contextual output, reconstruction and raster fit controls only for
+a historical/imported route that actually uses them. Reuse accepted generation inputs without inventing
 a new ImageGen call. Record which facings or constraints needed no transformation.
 
 Review once for consequential source/fit/palette/ownership errors and correct
@@ -214,7 +212,7 @@ preserves all history, removes readiness and requires a new per-entry process lo
 
 ## Worked adult dromad evidence
 
-The exact current example is preserved under `art/conversion/fit-dromad-cloth-robe/`:
+This historical raster example is preserved under `art/conversion/fit-dromad-cloth-robe/`:
 
 - `red-key-v1/`: actual contextual source and keying experiment.
 - `regional-fit-v1/fit-regions.py`: source completion and three-band/nine-grid
@@ -225,6 +223,6 @@ The exact current example is preserved under `art/conversion/fit-dromad-cloth-ro
 
 These scripts are worked dromad-specific implementations, not generic launchers.
 Their adult arm rectangles, row ranges and sampling windows must not be copied
-blindly to other bodies. Reuse the sequence and math with each new registered
-body's source packet. The HTML reports show the full input-to-output history;
+blindly to other bodies. Reuse its math only for a raster-registration need on
+the exact new registered body; do not reintroduce it into the material-only route. The HTML reports show the full input-to-output history;
 earlier failed comparisons retain their correction and provenance notes.

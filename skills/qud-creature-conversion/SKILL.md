@@ -37,11 +37,14 @@ deferral rules; tracking a task elsewhere does not satisfy its acceptance criter
 **Shape first.** For new or revised non-body assets, use
 [the Blender-to-2D object route](references/blender-to-2d.md): one editable model,
 body-fit proxies where needed, fixed cardinal renders, simple materials and
-outlines. ImageGen surface refinement is optional for garments and other objects.
-If selected for a garment, perform it only after fitting the 3D model to the actual
-body/head shape, and prepare the whole-recipient red segmentation reference first.
-Retain the direct render with manual pixel finishing if refinement damages shape
-or useful detail. Mali bodies use the male-first/native female route below;
+outlines. When an AI material is useful, **ImageGen generates a flat material
+texture from the selected material reference; Blender applies it to the fitted
+model and owns shape, shading and all views.** This is the default material route,
+selected by the user on 2026-10-23. Reuse a suitable accepted material when possible.
+Do not send body or dressed-character images for this material-only call. Whole-
+outfit red-key refinement is historical and requires an explicit request to reuse;
+it is no longer a default step or a readiness prerequisite. Direct Blender
+materials with manual finishing remain valid. Mali bodies use the male-first/native female route below;
 other bodies use their selected source-bound design anchor. Existing usable object art
 stays provisional: finish remaining conversions and confirmed structural fixes,
 then test the complete set in game before deciding further replacements. This
@@ -61,8 +64,9 @@ physical material scale and source-ownership checks in
 carry visible design details. State the requested edit and only the constraints
 needed to preserve it. Do not copy the internal specification, workflow history,
 anatomy catalog or extraction implementation into the prompt. Omit demographic
-and anatomical descriptions that do not affect the requested edit. For garment
-refinement, use the concise red-key prompt contract in apparel fitting.
+and anatomical descriptions that do not affect the requested edit. For object
+materials, use the flat-texture prompt contract in apparel fitting; keep fit
+contracts, body descriptions and object dimensions internal to construction.
 
 **For Chanfana Mali body conversions, read and follow
 [the complete-body conversion procedure](references/mali-body-conversion.md)
@@ -204,8 +208,9 @@ reconstruct those in the target cardinal view rather than tracing its camera.
 Intrinsic diagonal parts, leaning books, bent limbs and hanging ropes remain
 physical features; they do not authorize rotating the whole object.
 
-Record the chosen facing and reference camera in the source packet and exact
-generation prompt. Furniture always requires front/south, side/east and back/north
+Record the chosen facing and reference camera in the source packet and Blender
+controls. Include them in a prompt only for body or explicitly requested whole-
+image generation; omit them from a flat-material prompt. Furniture always requires front/south, side/east and back/north
 art, even when Qud currently binds one fixed tile. Other fixed scenery may use
 one documented cardinal map view unless its source/state requires more. Authored
 furniture views do not establish native four-way rotation or automatic placement.
@@ -255,7 +260,8 @@ surfaces, not new canonical race facts.
 For furniture, use the selected front construction plus the Qud description,
 original sprite, material/part metadata and actual directional RimWorld reference
 to model the complete object in Blender and render its side and back. Optional
-ImageGen styling receives those rendered views and must preserve them. Preserve
+ImageGen material generation receives only a material reference, then Blender
+maps the selected texture onto that same model. Preserve
 the same object, structural parts,
 material regions, physical scale and consistent map-camera elevation; no oblique
 turntable view or independently fitted bounds. Use a shared placement pivot and
@@ -273,7 +279,7 @@ dimensions when established; otherwise record depth as an authored estimate
 informed by the selected reference, not a measurement recovered from the upright
 Qud glyph. Do not choose an arbitrary thin slab merely to obtain an end view.
 Carry the chosen width, depth, camera elevation and relevant component thickness
-into both the editable construction and the exact refinement prompt. Derive all
+into the editable construction and evidence, not a flat-material prompt. Derive all
 facings from those shared dimensions; do not independently compress the bench,
 glassware or apparatus to fit a narrow side-view panel. Record which dimensions
 are source-supported and which are authored estimates. A reference's rotated
@@ -292,9 +298,9 @@ accepted front design and common scale. Do not stretch a finished side image or
 independently fit its bounds. Log reference measurements, assumptions and the
 before/after correction; this remains authoring, not a native-validation detour.
 
-Review and patch the side/back construction, then refine the coherent composed
-views through simple Blender materials/contours or optional restrained ImageGen
-styling, without changing the selected front design. Show each view and its
+Review and patch the side/back construction, then finish through Blender
+materials/contours, optionally using an ImageGen flat texture on the same model,
+without changing the selected front design. Show each view and its
 neutral/tint masks in the report. Label unseen construction as authored where
 source evidence is absent. Preserve required cosmetic/occupied/folded states
 separately; do not invent native states. All three views are required for furniture
@@ -302,22 +308,24 @@ generation-readiness, not just the currently bound facing. Record the extra view
 as unbound authoring assets. Whether wall/table context should select a facing
 is a later integration decision, not permission to implement placement logic now.
 
-## 4. Correct anatomy, then refine the composed views
+## 4. Correct structure, then finish through the selected route
 
 Inspect once for the consequential errors: wrong species, appendage count,
 attachment, front/back placement, side-leg orientation, clothing on a bare base,
 or changed proportions. Correct the source geometry or make a focused image edit
 using the appropriate image-editing workflow. Preserve the unchanged source.
 
-For assets using generative refinement, compose the corrected views and ask
+For bodies using generative refinement, compose the corrected views and ask
 for restrained, consistent shading/outline treatment while keeping anatomy,
 scale and pose. Native female donor fitting stays in PhotoCraft: repair its
 fit defects there without sending the original donor anatomy for regeneration. Do not try to correct a wrong
 body by repeatedly asking for a prettier image. If the same invariant keeps
 failing, return to the constructed geometry instead of extending a prompt loop.
 
-**Mandatory fast structural review after every refinement, before extraction
-or further fitting.** This also applies after consequential native donor/pose
+**Review generated material swatches for material quality, then structurally
+review their mapped Blender renders in every required view.** A flat swatch
+cannot demonstrate body fit or cardinal geometry. For whole-image body refinement,
+review the actual result before extraction or further fitting. This also applies after consequential native donor/pose
 transformations. Follow [the fast structural review contract](references/fast-structural-review.md).
 Use an independent fresh agent only when explicitly authorized and permitted
 by the standing delegation rules. Otherwise the main author performs and records
@@ -328,7 +336,7 @@ furniture, scenery and tiles, including refinement/correction retries.
 Inspect structural quality at that same point. Apply this to every required view.
 Compare every required facing with the fixed construction and source metadata:
 check part continuity, attachment, thickness, coverage, openings and consistent
-orientation. Inspect both the full refined output and its intended-size view;
+orientation. Inspect both the full final output and its intended-size view;
 small display size does not excuse broken construction. For example, sandal
 straps must wrap over the foot's actual height/instep and connect to their intended
 anchors, rather than ending halfway up the foot as disconnected strips.
@@ -342,10 +350,10 @@ the review when a subsequent refinement changes the reviewed output.
 If quality is too low to preserve the intended structure through ordinary
 registration and fitting, reject the output. For a Blender-authored object,
 correct its model when structure is wrong, or retain its direct renders and
-finish them manually when only ImageGen damaged the result. Refinement itself
-is optional, including for garments; selecting it requires the red-key input
-preparation and exact-output extraction in section 6. Record the chosen direct
-or refinement route. Neither route permits an open-ended retry loop.
+finish them manually when only the generated material is unsuitable. Material
+generation is optional; when selected, apply the flat texture in Blender under
+section 6. Record the actual direct-material or generated-material route. Neither
+route requires red-key extraction or permits an open-ended retry loop.
 For bodies actually using generation, reattempt contextual generation
 with the specific defects and corrected construction made explicit. Do not
 extract an unusable source or hide its defects with masks, deformation or reduced
@@ -425,9 +433,9 @@ facts from authored estimates. Cardinal labels or a list of point coordinates
 alone do not describe a fit. Every facing must represent the same physical item
 and attachment, rather than independently plausible drawings.
 
-Carry this contract into the contextual prompt and the entry's HTML evidence.
-Compare both the manual composition and first refined output against each row
-before extraction. Record the observed result per facing, with an image reference
+Keep this contract in construction controls and the entry's HTML evidence, not
+the flat-material prompt. Compare the direct and final mapped renders against
+each row before readiness. Record the observed result per facing, with an image reference
 and a concrete correction for any failure. A root point falling inside body
 alpha is not proof of attachment: the visible base must join the intended body
 surface, and an ear/body contour must not become part of the item. For example,
@@ -446,24 +454,23 @@ inspection, not native validation or a new user-approval checkpoint.
 For garments, follow [the approved apparel-fitting recipe](references/apparel-fitting.md)
 and the Blender object route before constructing a replacement. Its production
 sequence is: fixed race/body → registered Blender fit proxy → complete garment
-model and direct renders → optional contextual ImageGen refinement → structural
-inspection and selection of the intact source →
-registered regional fitting where needed → curved body visibility →
+model → direct material or optional ImageGen flat texture mapped in Blender →
+fixed-camera renders and structural inspection → source-bound body visibility →
 independent body/equipment tint → authoring review in every required facing.
 
-For garments, direct renders with manual finishing are a valid route without an
-ImageGen attempt. If refining, first recolor the whole recipient, including its
-outlines, into the red segmentation palette, keeping clothing neutral. Refine
-only after the 3D fit, then extract from that exact output and select only a
-shape-preserving result; otherwise retain direct art. Keep this segmentation
-reference distinct from later body-ownership masks. Do not ask ImageGen for a second supposedly
-exact garment isolation: that redraws proportions and loses registration.
-Preserve original body pixels. Classify colored mannequin pixels as ownership
-reference, explicitly complete occluded cloth before fitting, and retain full
-cloth independently of a final body-over-clothing visibility mask. Neither
-closed nor side-connected arm holes are canonical garment alpha.
+For garments, generate only the material swatch when AI texturing is selected.
+Use an actual material crop/reference and a short surface-only prompt. Map the
+texture to the existing fitted mesh, retaining the source body, camera, scale,
+coverage and ownership masks. Blender supplies consistent shape, shading and
+facings. Save the texture, mapping controls and packed editable scene. Inspect
+ring scale, seams, torso/back course continuity and reference-matched ink in all
+views and at intended size. A texture cannot supply volume missing from the
+model; inspect a clay pass when needed and fix deficient geometry in Blender.
+Keep complete cloth independent of the final body-over-clothing visibility mask.
+Do not use red-key extraction or bitmap warping to repair this material route.
 
-Use the simplest fit that meets the actual garment/body landmarks: preserve
+For historical/imported raster garments needing registration, use the simplest
+fit that meets the actual garment/body landmarks: preserve
 already good regions, try three bands for broad upper/middle/lower differences,
 and use nine cells for independent sleeve/torso adjustment. Use shared boundaries
 and one sampling pass; do not restart an unconstrained local mesh. The selected
@@ -549,8 +556,9 @@ Mutation overlays likewise remain separate from reusable unmutated body template
 Finish generation across the entire requested ledger before beginning native
 or formal integration validation. All pending textures/terrain tiles, furniture,
 plants, machinery, other objects, creatures/NPC bodies and separate clothing or
-equipment must have their required construction, refinement, views/states,
-corrections and extraction recorded in the HTML evidence report. A justified
+equipment must have their required construction, views/states, corrections and
+selected material/finishing route recorded in the HTML evidence report. Record
+generation or extraction only when actually used; neither is a universal prerequisite. A justified
 non-art exclusion needs its source-based explanation. A single generated body,
 family or small sample does not satisfy this gate.
 
@@ -583,8 +591,8 @@ documenting this method does not itself authorize generating the next creature.
 ## Source-bound scenery adaptation
 
 For furniture, plants and terrain, use object blueprint -> native description,
-original tile and palette -> Blender geometry/material or map-plane surface -> optional material
-refinement -> registered object or connected surface. A donor object is a visual
+original tile and palette -> Blender geometry/material or map-plane surface -> optional flat-material
+generation and Blender mapping -> registered object or connected surface. A donor object is a visual
 reference, not an excuse to replace an unfamiliar Qud machine with a generic bench.
 Apply section 2's camera contract before tracing scenery: source-camera fidelity
 must not override the target cardinal presentation. Keep terrain in the map

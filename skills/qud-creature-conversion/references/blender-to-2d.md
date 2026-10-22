@@ -98,33 +98,31 @@ checks in [apparel fitting](apparel-fitting.md). A proxy is an approximation:
 inspect its holdout against the original sprite before accepting clipped hems,
 uncovered shoulder crescents or apparent new openings as source anatomy.
 
-ImageGen texture refinement is optional for garments as well as other objects.
-The direct fitted render with manual finishing may better preserve shape. If
-refining a garment, first prepare the whole-recipient red key and registered
-neutral equipment reference in [apparel fitting](apparel-fitting.md), after the
-model is fitted to the actual body/head. Preserve exact inputs/prompt/output. Do not ask it to reconstruct
-new side/back geometry or isolate the object in a second call. Run the mandatory
-structural review after each actual refinement (independent only when authorized
-and permitted by standing delegation rules), and have the main author
-disposition its findings. Compare silhouette, roots/grips, overlap, thickness,
-grooves and markings against direct renders at matched scale. A smoother drawing
-is not automatically a better asset.
+For AI-assisted material finishing, use the default flat-texture route in
+[apparel fitting](apparel-fitting.md): provide only a material crop/reference,
+generate a seamless neutral swatch, then apply it to the existing fitted mesh.
+Blender controls geometry, shading, camera and every required facing. Do not
+submit whole outfits or recipients for this material call. Preserve exact
+inputs/prompt/output, mapping controls, shared physical scale and the packed
+editable scene. Suitable accepted/direct Blender materials may be reused without
+another ImageGen call.
 
-If refinement loses important details, changes geometry/registration or repaints
-the recipient, retain the direct Blender-to-2D source and finish manually. Never
-transfer refined body pixels. If the Blender source itself has structural faults,
-fix the model; manual outlines or a prettier texture cannot approve that fault.
-Record the selected direct or refinement route, not an invented call/pass. When
-refinement is selected, its red-key preparation, actual attempt and outcome must
-be retained; if it damages the asset, use shape-preserving manual finishing.
-Skipping optional refinement does not waive fit or art-style finishing. Do not retry merely to
-evade a provider restriction.
+Screen the swatch for material quality, then structurally review the mapped
+cardinal renders and original-body compositions. Check scale/distortion and
+continuity at surface transitions; a shared projection scale alone does not prove
+uniform rings. Keep ownership masks and bold reference-matched outlines. Use a
+clay pass when needed to separate missing model volume from shading; correct
+geometry in Blender. Never edit accepted body pixels to compensate for a proxy.
+
+Whole-outfit red-key experiments are historical, available only by explicit
+request. Their extraction and regional bitmap fitting are not required for a
+flat texture applied to a complete model. Skipping AI material generation does
+not waive fit, art-style finishing or authoring review.
 
 ## Evidence and completion
 
 Show actual images for: source/metadata/reference; editable model and fit proxy;
-raw cardinal renders; contextual fit; outline/material finishing; any ImageGen
-candidate; review, rejection/selection and resulting masks/assembly. Save hashes,
+raw cardinal renders; contextual fit; outline/material finishing; any generated material swatch and its mapped renders; review, rejection/selection and resulting masks/assembly. Save hashes,
 camera/scale parameters, model version, exact prompts and the chosen source in
 the entry's lazy HTML report. Label a stage not performed rather than fabricating
 an image. These are authoring checks. Native/game validation still waits for all
