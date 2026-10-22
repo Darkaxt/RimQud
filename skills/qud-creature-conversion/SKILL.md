@@ -372,6 +372,16 @@ renderer validation, not a new body-authoring prerequisite.
 
 ## 6. Fit one garment or held item at a time
 
+**Clothing follows the selected simplified body topology.** For armless
+RimWorld-style recipients, model continuous closed shoulders: no arm gaps,
+sleeve openings, empty sleeve tubes or implied missing limbs. Do not invent arms
+to justify a conventional shirt. Floating hands remain separate attachments.
+Apply cuff/arm visibility procedures below only to recipients whose accepted
+body contract actually includes visible arms. For the user-directed quadruped
+mail adaptation, continue the garment over the animal back/flanks as connected
+barding, with the intended leg/tail clearance; sew unintended triangular gaps
+at the human/animal junction in the 3D mesh rather than painting them over.
+
 Read the actual item's blueprint, description, original sprite/palette, equipped
 part and laterality. Start with one real item, not a profession costume.
 The primary fitting/report composition shows only this item on the fixed
@@ -434,11 +444,11 @@ Use the simplest fit that meets the actual garment/body landmarks: preserve
 already good regions, try three bands for broad upper/middle/lower differences,
 and use nine cells for independent sleeve/torso adjustment. Use shared boundaries
 and one sampling pass; do not restart an unconstrained local mesh. The selected
-adult dromad example uses nine-grid front/back cloth, natural curved cuff masks,
+historical arm-bearing adult dromad example uses nine-grid front/back cloth, natural curved cuff masks,
 and its unchanged accepted profile. Its adult coordinates are not child, human,
 boot or hat defaults. Adapt each garment class to its actual coverage.
 
-Draw natural cuff openings as smooth editable curves, following cloth wrapping
+When the accepted recipient has visible arms, draw natural cuff openings as smooth editable curves, following cloth wrapping
 around the arm, rather than polygon spurs. Retain complete exposed forearms/hands
 and the original body contour. Antialias only geometric mask edges. Keep the
 visible front cuff rim and shoulder coverage; no body/background-colored fill,

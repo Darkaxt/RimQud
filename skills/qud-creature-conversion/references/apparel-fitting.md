@@ -21,6 +21,18 @@ palette, slot/laterality and silhouette. Select the proper registered age/sex/bo
 family and source-bound donor style reference; body shape is not a profession.
 Keep mutation anatomy and outfit precedence explicit, separate from base art.
 
+Respect the actual simplified recipient, not the anatomy implied by a familiar
+shirt. Armless RimWorld-style bodies require closed shoulder surfaces, with no
+arm holes, sleeve tubes or empty sockets. Do not add arms or bake floating hands
+into the garment. The arm/cuff procedures in this reference apply only when the
+accepted body contract includes visible arms; the historical adult dromad below
+is such an example, not the template for the current armless bodies.
+
+For the user-directed quadruped mail coverage, connect the human torso garment
+to mail barding over the animal back and flanks. Keep upper-leg and tail clearance
+explicit in each view. Close unintended triangular torso/barrel notches with a
+connected fitted 3D panel; a masking patch does not repair that construction.
+
 For hats, horns and other head equipment, resolve the selected head model as
 the fit recipient. Author its fit once per head geometry, independently of
 Thin/Standard/Hulk/Fat body builds. Missing body variants or unfinished runtime
@@ -87,7 +99,7 @@ frozen region. A whole-image scale/translation is a useful baseline, not a manda
   handling. Retain full output cloth, frozen-region evidence and all control points.
   Do not cut the bitmap into independently rescaled tiles with disconnected seams.
 
-Inspect exterior fit **and** cuff overlap. Restoring original arm pixels alone
+For arm-bearing recipients, inspect exterior fit **and** cuff overlap. Restoring original arm pixels alone
 does not establish garment coverage. Existing painted masks may be wrong targets:
 distinguish true sleeve coverage from exposed-hand outlines before fitting to them.
 Do not cover an entire hand merely to make an inherited coverage-map count zero.
@@ -99,7 +111,7 @@ T-shirt-like, trousers-like, skirt-like, robe-like, etc. This defines which orig
 body surfaces render above that item. Aprons, boots, hats, eyewear and gloves need
 their own ownership; do not add sleeve machinery to an object without sleeves.
 
-Represent an ordinary cuff as fabric wrapping around an arm: a smooth editable
+Only for a recipient with visible arms, represent an ordinary cuff as fabric wrapping around an arm: a smooth editable
 Bezier cross-section aligned to the actual fitted sleeve opening. Keep continuous
 tangents, complete forearm/hand ownership and intended shoulder coverage. Avoid
 straight diagonal-plus-horizontal spurs, arbitrary circles or corner-rounding

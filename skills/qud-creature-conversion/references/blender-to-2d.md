@@ -42,8 +42,10 @@ source step, required view/state, or final native acceptance.
 3. For worn/attached equipment, create or reuse a recipient fit proxy bound to the
    accepted body model hash, age/body variant, landmarks and mutation anatomy.
    Match the custom silhouette jointly in all required views, common scale,
-   pivot and foot contact. Include the relevant head/ears, arms/hands, hump,
-   feet/instep/heel and other coverage surfaces. Unknown depth is authored.
+   pivot and foot contact. Include only the relevant surfaces present in the
+   accepted recipient contract: head/ears, hump, supported limbs or instep/heel.
+   Do not add limbs to an armless/legless proxy. Independently rendered hands
+   remain separate fitting references. Unknown depth is authored.
    Reuse this proxy for subsequent complements on that exact body version;
    recheck it when the body changes. Child proxies remain featureless mannequins.
    For head equipment, the recipient is the selected head model, not the body
@@ -57,6 +59,10 @@ source step, required view/state, or final native acceptance.
    overlap and thickness. An interior root point or intersection test alone does
    not prove that a root visually grows from the skull. Inspect the visible
    emergence, not just the hidden mesh intersection.
+   Garments for armless recipients have continuous closed shoulders, without
+   sleeve holes or empty tubes. For the selected quadruped mail/barding coverage,
+   join torso and animal-back panels in 3D, close unintended junction notches,
+   and keep the intended leg/tail openings. Check those boundaries in every view.
 5. Render required views/states with fixed orthographic cameras and the established
    shallow map elevation. Use shared dimensions and calibrated image/world
    mapping; never independently resize facing bounds. Front/back and side views
