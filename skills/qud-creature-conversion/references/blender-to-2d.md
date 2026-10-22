@@ -98,9 +98,11 @@ checks in [apparel fitting](apparel-fitting.md). A proxy is an approximation:
 inspect its holdout against the original sprite before accepting clipped hems,
 uncovered shoulder crescents or apparent new openings as source anatomy.
 
-For garments, perform contextual ImageGen texture refinement after the model
-is fitted over the actual selected body/head shape. For other objects, ImageGen
-may compare a restrained 2D texture/style treatment of the rendered views. Preserve exact inputs/prompt/output. Do not ask it to reconstruct
+ImageGen texture refinement is optional for garments as well as other objects.
+The direct fitted render with manual finishing may better preserve shape. If
+refining a garment, first prepare the whole-recipient red key and registered
+neutral equipment reference in [apparel fitting](apparel-fitting.md), after the
+model is fitted to the actual body/head. Preserve exact inputs/prompt/output. Do not ask it to reconstruct
 new side/back geometry or isolate the object in a second call. Run the mandatory
 structural review after each actual refinement (independent only when authorized
 and permitted by standing delegation rules), and have the main author
@@ -112,10 +114,10 @@ If refinement loses important details, changes geometry/registration or repaints
 the recipient, retain the direct Blender-to-2D source and finish manually. Never
 transfer refined body pixels. If the Blender source itself has structural faults,
 fix the model; manual outlines or a prettier texture cannot approve that fault.
-For non-garments, skipping optional ImageGen needs a recorded selection reason,
-not an invented call/pass. For garments, retain the required refinement attempt
-and its outcome; if it is unavailable or damages the asset, record the actual
-limitation and use the shape-preserving manual fallback. Do not retry merely to
+Record the selected direct or refinement route, not an invented call/pass. When
+refinement is selected, its red-key preparation, actual attempt and outcome must
+be retained; if it damages the asset, use shape-preserving manual finishing.
+Skipping optional refinement does not waive fit or art-style finishing. Do not retry merely to
 evade a provider restriction.
 
 ## Evidence and completion

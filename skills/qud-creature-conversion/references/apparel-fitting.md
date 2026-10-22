@@ -4,10 +4,12 @@ Workflow version: **regional-curved-v1**, approved by the user on 2026-10-20.
 New/revised garments now begin with [blender-first-v1](blender-to-2d.md): a
 registered recipient proxy, complete garment model, depth/material masks and
 direct cardinal renders. The regional/curved ownership rules below still apply.
-Perform contextual ImageGen texture refinement after the 3D garment has been
-fitted to the actual selected body/head shape. Preserve that fit and its facings;
-if the attempt is unavailable or degrades them, record the outcome and retain
-the direct render with manual finishing. A complete Blender garment needs no AI isolation
+Contextual ImageGen texture refinement is optional. Direct fitted renders with
+manual finishing are valid without an ImageGen attempt, particularly when
+refinement risks changing the body or fit. If selected, refine only after fitting
+the 3D garment to the actual body/head, and always prepare the whole-recipient
+red segmentation reference described below. Preserve the fit and facings; if the
+attempt degrades them, record the outcome and retain direct art. A complete Blender garment needs no AI isolation
 or painted reconstruction of material already present in its hidden mesh.
 This authoring recipe replaces generative garment re-isolation, baked limb
 cutouts, whole-image-only fitting as a universal solution, and polygon cuff tops.
@@ -95,15 +97,27 @@ images or labeled fit controls may supply the explanation. After the contextual
 refinement, compare every facing with that contract before extraction; a usable
 surface or correct anchor point alone does not establish structural fit.
 
-## Contextual refinement after 3D fitting and full cloth preparation
+## Optional contextual refinement; required preparation when selected
+
+The optional decision is whether to refine at all, not whether to prepare the
+segmentation reference. The following steps apply when refinement is selected.
+Whole-body red keying enables extraction; it does not guarantee shape preservation.
 
 1. Construct the complete garment in Blender, fit it to the actual recipient
-   body/head proxy and overlay its cardinal renders on the registered source. A red
-   recoloring of the body may preserve its shading and outlines as a segmentation
-   key; keep the untouched body as the authoritative anatomical source.
-2. Provide that reference, garment construction and item description for an initial
+   body/head proxy and overlay its cardinal renders on the registered source.
+   Recolor the entire recipient, including its outlines and shadows, into a
+   saturated red/dark-red segmentation palette. Retain alpha, shading, coordinates
+   and scale; keep the untouched body as the authoritative anatomical source.
+   Supply neutral grayscale equipment separately in the same registered frame.
+   This whole-recipient key is not the later red foreground-leg ownership mask.
+2. Provide those red-recipient and neutral-garment references, construction and item description for an initial
    contextual refinement. Preserve the exact prompt, input/output and hashes.
-   Treat generated body preservation as a proposal, never as registered truth.
+   Require every exposed recipient pixel, including contours, to remain red and
+   equipment to stay neutral, with crisp boundaries and no red lighting on cloth.
+   Request the dressed red recipient; remove the keyed red from that exact output
+   to extract clothing. Preserve the removed-body mask separately. Never transfer
+   generated recipient RGB into the original body. Treat generated body
+   preservation as a proposal, never as registered truth.
    Before extraction, apply section 4's structural inspection to every facing.
    Check actual coverage and connected construction, including straps reaching
    over the full foot height/instep and joining their intended anchors. If the

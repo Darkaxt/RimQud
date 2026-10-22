@@ -37,8 +37,9 @@ deferral rules; tracking a task elsewhere does not satisfy its acceptance criter
 **Shape first.** For new or revised non-body assets, use
 [the Blender-to-2D object route](references/blender-to-2d.md): one editable model,
 body-fit proxies where needed, fixed cardinal renders, simple materials and
-outlines. Refine garments with ImageGen only after their 3D model is fitted to
-the actual body/head shape. Other objects may use optional surface/style comparison.
+outlines. ImageGen surface refinement is optional for garments and other objects.
+If selected for a garment, perform it only after fitting the 3D model to the actual
+body/head shape, and prepare the whole-recipient red segmentation reference first.
 Retain the direct render with manual pixel finishing if refinement damages shape
 or useful detail. Mali bodies use the male-first/native female route below;
 other bodies use their selected source-bound design anchor. Existing usable object art
@@ -334,9 +335,10 @@ the review when a subsequent refinement changes the reviewed output.
 If quality is too low to preserve the intended structure through ordinary
 registration and fitting, reject the output. For a Blender-authored object,
 correct its model when structure is wrong, or retain its direct renders and
-finish them manually when only ImageGen damaged the result. Refinement of
-non-garment objects is optional; the post-fit garment attempt and documented
-fallback follow section 6. Neither route permits an open-ended retry loop.
+finish them manually when only ImageGen damaged the result. Refinement itself
+is optional, including for garments; selecting it requires the red-key input
+preparation and exact-output extraction in section 6. Record the chosen direct
+or refinement route. Neither route permits an open-ended retry loop.
 For bodies actually using generation, reattempt contextual generation
 with the specific defects and corrected construction made explicit. Do not
 extract an unusable source or hide its defects with masks, deformation or reduced
@@ -437,13 +439,17 @@ inspection, not native validation or a new user-approval checkpoint.
 For garments, follow [the approved apparel-fitting recipe](references/apparel-fitting.md)
 and the Blender object route before constructing a replacement. Its production
 sequence is: fixed race/body → registered Blender fit proxy → complete garment
-model and direct renders → contextual ImageGen refinement attempt → structural
+model and direct renders → optional contextual ImageGen refinement → structural
 inspection and selection of the intact source →
 registered regional fitting where needed → curved body visibility →
 independent body/equipment tint → authoring review in every required facing.
 
-For garments, refine only after that 3D fit, select the shape-preserving result
-or record the actual limitation and manual fallback. Do not ask ImageGen for a second supposedly
+For garments, direct renders with manual finishing are a valid route without an
+ImageGen attempt. If refining, first recolor the whole recipient, including its
+outlines, into the red segmentation palette, keeping clothing neutral. Refine
+only after the 3D fit, then extract from that exact output and select only a
+shape-preserving result; otherwise retain direct art. Keep this segmentation
+reference distinct from later body-ownership masks. Do not ask ImageGen for a second supposedly
 exact garment isolation: that redraws proportions and loses registration.
 Preserve original body pixels. Classify colored mannequin pixels as ownership
 reference, explicitly complete occluded cloth before fitting, and retain full
