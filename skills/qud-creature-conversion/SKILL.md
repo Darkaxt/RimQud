@@ -57,6 +57,13 @@ delivered equipment texture. For fitted garments, read the construction,
 physical material scale and source-ownership checks in
 [apparel fitting](references/apparel-fitting.md).
 
+**Keep ImageGen prompts brief and task-specific.** Let the supplied references
+carry visible design details. State the requested edit and only the constraints
+needed to preserve it. Do not copy the internal specification, workflow history,
+anatomy catalog or extraction implementation into the prompt. Omit demographic
+and anatomical descriptions that do not affect the requested edit. For garment
+refinement, use the concise red-key prompt contract in apparel fitting.
+
 **For Chanfana Mali body conversions, read and follow
 [the complete-body conversion procedure](references/mali-body-conversion.md)
 before preparing inputs or generating.** Finish the required male species bases

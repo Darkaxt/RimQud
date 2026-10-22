@@ -103,6 +103,19 @@ The optional decision is whether to refine at all, not whether to prepare the
 segmentation reference. The following steps apply when refinement is selected.
 Whole-body red keying enables extraction; it does not guarantee shape preservation.
 
+Keep the submitted prompt short. Inspect the metadata and fit contract internally;
+do not narrate them to ImageGen. The references already show the recipient, build,
+pose and equipment. Include only the requested surface change, fixed shape/views
+and the red-recipient/neutral-equipment color separation. Avoid redundant anatomy
+descriptions, demographic labels, long negative lists, workflow history and
+explanations of later extraction code. Add a detail only when it changes the
+requested visual result or resolves an ambiguity in the references.
+
+For example: "Fit the mail in image 2 onto the red figure in image 1. Add bold
+black outlines and clean interlinked rings. Keep the shapes, three views and
+placement unchanged. Keep exposed figure areas red and all equipment grayscale,
+with crisp boundaries. Return the dressed red figure on transparency."
+
 1. Construct the complete garment in Blender, fit it to the actual recipient
    body/head proxy and overlay its cardinal renders on the registered source.
    Recolor the entire recipient, including its outlines and shadows, into a
@@ -110,8 +123,10 @@ Whole-body red keying enables extraction; it does not guarantee shape preservati
    and scale; keep the untouched body as the authoritative anatomical source.
    Supply neutral grayscale equipment separately in the same registered frame.
    This whole-recipient key is not the later red foreground-leg ownership mask.
-2. Provide those red-recipient and neutral-garment references, construction and item description for an initial
-   contextual refinement. Preserve the exact prompt, input/output and hashes.
+2. Provide the red-recipient and neutral-garment references for contextual
+   refinement, using the concise prompt contract above. Consult construction
+   and item descriptions internally; send only indispensable visual details
+   absent from the references. Preserve the exact prompt, input/output and hashes.
    Require every exposed recipient pixel, including contours, to remain red and
    equipment to stay neutral, with crisp boundaries and no red lighting on cloth.
    Request the dressed red recipient; remove the keyed red from that exact output
