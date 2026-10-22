@@ -56,9 +56,12 @@ list. Preserve these distinctions rather than inventing another physical limb.
    [assembled layers](../../../art/dromad/layered/preview.html), not just the
    isolated robe, before accepting the clothing.
 
-## Registered selected base
+## Historical registered selected base
 
-The selected views use one physical pixel scale and per-view feet contacts.
+This older representation is historical, not the current headless Mali asset
+contract or a requirement to reintroduce limbs. Resolve present body/head
+ownership from the current source packet and selected parent-mod assets.
+The historical selected views used one physical pixel scale and per-view feet contacts.
 Explicit masks separate body from head/neck; they were re-established on the
 refined image rather than inherited from the constructed source. Body owns arms,
 feet and hump; head owns the long neck and dulla. The observed snapshot wears
@@ -78,7 +81,8 @@ An [earlier clothed vector diagnostic](../../../evidence/dromad-result.json)
 passed native facing, contact, equip/unequip, separate tint, visibility/fallback,
 hurt, look and save/load. It predates the selected refined body and must not be
 presented as verification of that newer image or garment-extraction workflow.
-Full village Stage 3 remains ACTIVE. The ray-cat sample is unchanged.
+That snapshot recorded village Stage 3 as ACTIVE and the ray-cat sample as
+unchanged. Consult the current task ledger for present stage status.
 
 The user subsequently clarified that mutation representation is not the current
 priority. Preserve known mutation metadata and uncertainty; do not expand this

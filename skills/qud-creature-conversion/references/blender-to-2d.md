@@ -12,7 +12,8 @@ Use Blender by default for new or revised weapons, tools, natural equipment such
 as horns, garments/armor/footwear, furniture, machinery, props and other objects,
 including vegetation. Ground/liquid/connected tiles may use an appropriate
 map-plane mesh and material; do not invent a raised slab or unnecessary facings.
-Bodies retain the front-guided ImageGen process. A body proxy is a fitting aid,
+Bodies follow their selected source-bound route; Mali conversions use male-first
+ImageGen species bases followed by native PhotoCraft female donor fitting. A body proxy is a fitting aid,
 not permission to replace accepted 2D body art or create a new race design.
 
 Finish the current generation, including confirmed serious defects, before the
@@ -76,10 +77,12 @@ black borders or a source-supported mark. Save direct renders before edits.
 Make line weight readable at intended size. Lighting must not bake unrelated
 colors into neutral equipment; retain Qud primary/detail tint ownership.
 
-ImageGen may compare a restrained 2D texture/style treatment of those already
-rendered views. Preserve exact inputs/prompt/output. Do not ask it to reconstruct
+For garments, perform contextual ImageGen texture refinement after the model
+is fitted over the actual selected body/head shape. For other objects, ImageGen
+may compare a restrained 2D texture/style treatment of the rendered views. Preserve exact inputs/prompt/output. Do not ask it to reconstruct
 new side/back geometry or isolate the object in a second call. Run the mandatory
-fresh structural review after each actual refinement, and have the main author
+structural review after each actual refinement (independent only when authorized
+and permitted by standing delegation rules), and have the main author
 disposition its findings. Compare silhouette, roots/grips, overlap, thickness,
 grooves and markings against direct renders at matched scale. A smoother drawing
 is not automatically a better asset.
@@ -88,7 +91,11 @@ If refinement loses important details, changes geometry/registration or repaints
 the recipient, retain the direct Blender-to-2D source and finish manually. Never
 transfer refined body pixels. If the Blender source itself has structural faults,
 fix the model; manual outlines or a prettier texture cannot approve that fault.
-Skipping ImageGen needs a recorded selection reason, not an invented call/pass.
+For non-garments, skipping optional ImageGen needs a recorded selection reason,
+not an invented call/pass. For garments, retain the required refinement attempt
+and its outcome; if it is unavailable or damages the asset, record the actual
+limitation and use the shape-preserving manual fallback. Do not retry merely to
+evade a provider restriction.
 
 ## Evidence and completion
 

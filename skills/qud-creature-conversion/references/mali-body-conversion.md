@@ -1,236 +1,223 @@
-# Chanfana Mali complete-body conversion
+# Chanfana Mali body conversion: male bases, native female fitting
 
-Use when the selected body donor is Chanfana Mali. This records the corrected
-complete-sprite procedure and the user-approved sheeptaur knee/thigh refinement.
-It does not replace Qud species identification, the object Blender route, the
-implementation ledger, structural review or later native acceptance.
+Use this procedure for Mali-based race bodies. The actual Qud silhouette,
+selected donor art, requested body topology and separate-asset contract govern
+the result. A converted body is headless/armless when its donor contract says so;
+heads, hands, equipment and mutation overlays remain separate.
 
-## Procedure and prompt authority
+## Default route and scope
 
-Follow the user's selected report and requested modifications. The corrected
-`RimWorld_Texture_Pipeline (1).html` withdrew the earlier instruction to generate
-only a sheep lower layer while freezing the original upper torso. The complete
-human upper torso and species lower body must appear together in ImageGen output.
-A wool-only layer is not a completed body conversion.
+For a new race, finish the required **male Thin, Standard, Hulk and Fat** species
+bases and their required south/east/north views first. Then fit the matching
+female donor bodies into those approved species bases with the installed
+**photocraft** skill. Do not make female ImageGen regeneration a prerequisite.
+The selected species anchor may be side-first or front-first; keep the same
+source-bound design, camera and scale through its other views.
 
-For a literal historical reproduction, submit the historical prompt verbatim
-with its documented inputs. For a template, fill only labeled placeholders.
-Do not append instructions, substitute reference canvases or describe a newly
-written prompt as a historical call. Record user-authorized revisions explicitly.
-Do not reinterpret an approved procedure as permission to improve its steps.
-Honor an explicit request to show and pause after each step; otherwise do not
-invent additional approval gates.
+The final sprite must contain the complete requested human torso and species
+lower body together. This is an output requirement, not a requirement that
+ImageGen generate every final pixel. A wool-only layer is not a finished body;
+a native PhotoCraft composition with the original female donor is a valid final
+body. Do not describe native composition as generated restoration.
 
-The historical full-body male east prompt initially included legs and was
-followed by a separate leg-removal edit. The consolidated complete-body prompt
-was a revised route, not an exact historical reproduction. Do not claim a
-reliability comparison is complete without executing both routes with their
-actual inputs. The later knee and thigh edits are explicit user changes.
+An explicit request to reproduce a historical report/prompt literally remains
+a separate route: use its actual inputs and exact text, filling only labeled
+placeholders. Do not call a revised prompt historical or silently add steps.
+Honor user-requested pauses; this procedure adds no approval checkpoint.
 
-## 1. Inspect and retain the actual directional donors
+## 1. Source and variant matrix
 
-For new Mali-based races, reuse the prepared private library at
-`local/mali-imagegen-templates/v1/templates/` under the bound RimQud checkout.
-Use its manifest to verify exact selected input hashes, sex/build and facing.
-Reuse the selected verified preparation: pixel-cleaned by default, or the
-documented local-square fallback below. Do not recreate an existing preparation
-or substitute a whole-torso placeholder. This library contains sex-matched adult
-references; age variation uses render scales (.30 child, .50 teen, 1.00 adult,
-.70 senior), with no age-specific textures.
+Resolve species/body family from the original Qud sprite, description and actual
+metadata. Human donors apply to human-based anatomy, not every race. Record each
+requested sex/build/view in the implementation ledger before work. For the full
+Mali set that is four builds per sex, three facings each; do not replace Thin,
+Standard, Hulk or Fat with an undocumented alias or leave half the matrix out.
 
-Read the original adult south/front, east/right-profile and north/back textures
-for each selected sex/build. Preserve originals untouched and record paths,
-hashes and input roles in the existing ledger. Keep private donor artwork and
-restoration patches in the project's private asset area rather than the skill.
+Read the corresponding original adult donors and bind their paths and hashes.
+Reuse verified inputs from `local/mali-imagegen-templates/v1/templates/` under
+the bound checkout. Pixel-cleaned and local-square references have distinct
+roles; do not rebuild a whole-torso placeholder. Keep donor artwork, restoration
+patches and generated bodies private, outside the reusable skill bundle.
 
-The Mali design is the anatomy authority: Hulk chest, shoulders, abs and back;
-Fat chest volume, broad belly folds and back folds. Keep these deliberately
-exaggerated silhouettes. Do not substitute generic slim anatomy, shrink the
-chest/belly or blur away strong black contours and graphic gray shadows.
+Preserve the exaggerated Mali chest, shoulder, abdominal/back forms and Fat
+belly folds, strong dark outlines and graphic gray shadows. Do not replace
+these with generic smooth anatomy. A returned image is not source-fidelity
+acceptance. When upper legs are part of a Hulk/Fat design, explicitly request
+broad, substantial thighs attached to the barrel/pelvis and rounded knee ends,
+not small detached-looking wool knobs. Retain the actual approved limb count.
 
-Inspect the selected mod's dependencies and head-selection definitions to
-identify the actual head assets. Register the body itself and retain its
-attachment metadata, but leave head placement to the renderer. Studying runtime
-placement or composing a head onto every body is not a prerequisite for body
-conversion or headgear authoring. Verify actual placement during the renderer
-integration/native-validation stage, not as an invented authoring gate.
+Compatible Hulk/Fat species geometry can be reused in either direction between
+male and female variants. An existing female heavy-build conversion may supply
+structure for a male counterpart, or vice versa, when that structure fits the
+requested target. Fit the target's actual donor torso/anatomy and record source,
+target sex/build and final eligibility. Reusable geometry does not make final
+sex-specific artwork interchangeable or justify renaming a finished female
+texture as male. Record actual generation outcomes without inferring a provider
+bias or disguising the source, prompt, route or final anatomy.
 
-### Separate anatomy and texture ownership
+Head source selection follows the actual parent mods' definitions. The engine
+places the separate head; per-body head composition is not a body-authoring
+prerequisite. Fit headgear once per selected head geometry, not per body build.
+Scale-only age variants need no separate textures; use the configured factors
+(.30 child, .50 teen, 1.00 adult, .70 senior) with the appropriate eligible source.
+Child/teen presentation uses featureless bodies; scaling adult detailed anatomy
+down does not make it an eligible child template.
 
-The complete-body instruction means the requested human torso and species lower
-body together. It does not authorize a complete character with an added head.
-Keep the selected headless/armless donor contract throughout generation,
-restoration, registration and delivery. Do not inject heads, hands, arms,
-mutation appendages or other unrequested anatomy into the body texture.
-Preserve intrinsic species features only as required by the approved design.
+## 2. Establish the male species bases
 
-Heads are another texture. Select the actual eligible source head through the
-installed parent mods' definitions, dependencies and selection rules; record its
-source, facing and hash. If those rules select from a pool, distinguish the
-authored fixture choice from a uniquely mandated head. Do not invent or silently
-substitute a generic head. Head placement is engine-owned. Keep body-only
-turnarounds headless; do not add a head merely to make them look finished or
-require manual head/body composites before accepting a body asset. A requested
-composite is a labeled diagnostic with separate layers, not a new pipeline gate.
-Head work must not repaint, reshape, rescale or overwrite approved body PNGs.
-Record their hashes before and after that work and verify that they are
-unchanged. Headless bodies can be delivered while runtime head placement remains
-unfinished under its own integration criterion.
+Reuse a verified existing/generated base with the correct target donor fitting
+when it already satisfies the male variant; do not generate redundant art.
+When generation is needed, use the cleaned directional donor as anatomy/proportion authority and the
+approved complete race anchor as species/style authority. State each image's
+role. Generate one connected complete body per call, in a fixed cardinal view
+with actual RGBA transparency and unclipped margins. Keep the specified neck
+and shoulder stumps, chest/back and abdomen; add no heads, hands or arms.
 
-Fit head equipment to the selected head model independently of the body build.
-Reuse its editable head proxy, dimensions, pivot and per-facing fit for every
-Thin, Standard, Hulk or Fat body sharing that head. A missing body variant does
-not block a head-only hat or horn fit. Change the fit when the head geometry or
-selected head model changes; do not regenerate heads or duplicate headgear fits
-merely because the recipient body type changes. The renderer later selects and
-positions the separate body/head/headgear assets and owns their runtime depth.
+For the approved sheeptaur design:
 
-## 2. Prepare only the requested local cleanup
+- East: human torso at front/right; horizontal wool barrel extends left; tail at
+  rear/left; fore/hind and near/far upper legs overlap coherently.
+- South: chest/abdomen faces viewer; sheep barrel extends away behind the torso;
+  foreshortened flanks, front upper legs nearest and hind pair behind.
+- North: human back at far end; sheep rump and centered tail nearest; hind upper
+  legs nearest and fore pair farther away. No front chest/abs copied onto back.
 
-Keep original details privately for later restoration. For the historical route,
-make a copy with the documented opaque local gray covers. For the user-selected
-pixel-cleaned route, locally remove nipples/areolae and visible genital details,
-including pubic hair and scrotum, without covering or redesigning the torso.
-Retain the chest/belly shape, folds, muscles, outlines, shading and alpha outside
-the small edited regions. A center divider suggesting the upper thighs may be
-added only where requested and anatomically applicable.
+Use ivory ragged fleece, gray cel-shadow blocks and clear black contours. The
+approved abstraction retains two forelegs and two hindlegs with short upper
+sections ending in rounded wool knees, with no lower legs, feet or hooves.
+This is the selected design, not a universal claim about RimWorld anatomy.
 
-Inspect every cleaned facing before submission. Do not blanket-cover the chest
-or whole torso. Visible gray covers are reference preparation, not an ImageGen
-edit-region mask. Submit the actual cleaned directional texture, not a colored
-placement guide or an empty upper-body canvas. Record which cleanup route was
-used; do not silently replace one with the other.
+For input cleanup, remove only visible sensitive details requested by the user:
+nipples/areolae and genital details including pubic hair and scrotum. Preserve
+chest/belly shape, folds, muscles, outline, shading and alpha elsewhere. Keep
+small opaque-square references available as the documented alternative to
+pixel-cleaned inputs for permitted requests. These covers are reference
+preparation, not edit-region masks, and never belong in a final texture.
 
-### Tested local-square fallback
+The recorded local-square trial returned 2/2 images without rejection versus
+0/2 earlier pixel-cleaned attempts. This was the more successful practical
+fallback in that comparison; see
+`evidence/limbless-pilot-v1/square-template-trial-result-v1.json`. The north
+reference had identical RGBA in both routes, one returned shape failed review,
+and later square requests also failed. Keep actual outcomes and structural
+acceptance separate. A safety rejection is recorded as such; changing labels,
+masking or providers is not permission to bypass it. Female outputs can instead
+use the native donor-fitting route without pretending ImageGen accepted them.
+The prior lower-only procedure was withdrawn; do not revive it as the default.
 
-Keep opaque local-square references available alongside pixel-cleaned inputs.
-When the pixel-cleaned preparation proves unsuitable, use the documented
-square-mask route for an otherwise permitted generation request, recording the
-chosen route rather than repeatedly rebuilding the pixel-cleaned reference.
-Use only small fully opaque gray rectangles over the sensitive details that
-need covering; preserve the donor's silhouette, torso design, linework, shading
-and original alpha outside those regions. A rear view with no details to cover
-may remain unchanged. These reference covers are not edit-region masks and must
-not appear in the delivered body.
+## 3. Fit female donors with PhotoCraft
 
-Observed on 2026-10-22: the female standard east / female stocky north square
-trial returned 2/2 images without rejection, versus 0/2 for the earlier
-pixel-template attempts. This was a more successful practical fallback in that
-trial. The north reference had identical RGBA pixels across the two routes, so
-its success cannot specifically be attributed to changed masking. The first
-stocky north output still failed structural review and required correction;
-later standard female south/north square requests were rejected. Preserve these
-outcomes separately: a returned image does not establish structural acceptance
-or completion of the required facing set. The trial evidence is
-`evidence/limbless-pilot-v1/square-template-trial-result-v1.json`; subsequent
-requests are retained under
-`local/limbless-pilot-v1/continued-v2/female-completion-v1/`.
+Read the installed **photocraft SKILL.md** and use its native document, layer,
+selection, mask, transform and export tools. Use the drive-bound session that
+owns the files. Do not replace supported native operations with Python/Pillow
+pixel surgery. Read-only measurements, hashes and report construction may use
+ordinary scripts. Do not call ImageGen for this native fitting step.
 
-This fallback is input preparation for permitted content, not permission to
-evade a safety rejection. Record the actual rejection and leave the affected
-view unresolved rather than disguising the request or switching providers to
-bypass it.
+1. Open the approved male species base and the corresponding original female
+   facing. Preserve the originals and use named editable layers.
+2. Place the actual female donor torso. Fit neck, shoulders, chest/back, abdomen
+   and waist to the intended species attachment. Mask the replaced male human
+   region so its outlines or details cannot show through. Retain the approved
+   species barrel/thighs, or long neck/hump and lower body, as applicable.
+3. Use recorded translations/scales and local smooth meshes where the real
+   shapes require them. A uniform transform is a useful baseline, not a ban on
+   native shape fitting. Preserve the target donor's anatomy and linework.
+   Narrow/lower dromad neck/hump modules to fit female shoulders where needed;
+   do not impose the male shoulder width or retain an excessive neck overlap.
+4. Resolve the transition through a coherent mask/continuous transform. Avoid
+   rectangular censorship, detached parts, doubled outlines, hard seams and
+   independently rescaled bitmap strips. Inspect every facing and small view.
+5. Keep original visible donor details directly where fitting retained them.
+   If a locally cleaned source was used, restore only the details belonging on
+   visible retained anatomy from that donor/facing, after the shape is reviewed.
+   For sheeptaurs restore visible human chest details only; never paste a human
+   pelvis, genitalia, pubic hair or scrotum onto the sheep barrel. For a dromad
+   with retained human lower anatomy, preserve the applicable original details.
+   Save local masks/transforms; check laterality, position and orientation.
 
-## 3. Generate one complete sprite per call
+Whole-body or torso pose transformations carry those details with the anatomy.
+Do not independently mirror or rotate small detail patches to make them fit.
+Registration does not require immutable generated upper pixels: native donor
+replacement is the default female route. Complete final body ownership remains
+mandatory. Keep body-only previews headless, with no placeholder heads.
 
-Supply the cleaned directional donor as the anatomy/proportion authority. For
-counterpart facings/builds, also supply the approved complete converted body as
-the species/fleece/style reference. State each image's role. Follow the actual
-approved anchor, including a side-first trial when the user selected that route;
-do not restart it solely to enforce a generic front-first ordering.
+## 4. Preserve organic proportions and measured inclination
 
-Request a single connected complete human upper torso plus species lower body,
-genuine RGBA transparency, the fixed cardinal camera and an unclipped canvas.
-Preserve neck/shoulder stumps, chest/back and abdomen. For the selected headless,
-armless template, do not add heads or arms. Resolve species anatomy before
-choosing a human-based donor; do not force unrelated races into a humanoid.
+### Source-measured slight forward lean
 
-For the approved sheeptaur interpretation:
+Compare original donor side views and the current converted input first. Record
+neck/torso and lower-body landmarks, axis, estimated angle, pivot and the actual
+corrective rotation. The pilot estimated roughly 10-15 degrees, chose 13 degrees,
+and the user accepted that trial. This is an example, not a universal angle or
+permission to add 13 degrees repeatedly to already corrected art.
 
-- **East:** human torso at front/right; horizontal sheep barrel extends left;
-  small woolly tail at rear/left; fore/hind and near/far upper legs overlap coherently.
-- **South:** human chest/abdomen faces viewer; sheep barrel extends away behind
-  it, with foreshortened woolly flanks. Front upper legs nearest, hind pair behind.
-- **North:** human back is at the far end; sheep rump and centered tail nearest
-  viewer. Hind upper legs nearest, fore pair farther away. Do not reuse front
-  chest/abs as back anatomy.
+For the dromad body contract used in this pilot, rotate the complete east-facing
+body, maintaining scale, margins and ground contact. For sheeptaurs and similar
+horizontal-bodied hybrids, circle the human region and use a native smooth
+spatial rotation/warp fading into the species join. Fit the ellipse and waist
+pivot to each build. Keep the sheep barrel horizontal and retain rump, tail,
+belly and thigh shapes; do not rotate the whole sheep or cut out a hard torso
+rectangle. Check for distortion of the upper rump during the blend. Preserve
+source pixels outside the actual affected region and record any contact/socket
+changes for later engine placement; do not bake a head in to prove placement.
 
-Use ivory ragged fleece, gray cel-shadow blocks and bold black outlines. The
-user-approved version has two forelegs and two hindlegs with short wool-covered
-upper sections ending at rounded knees: no lower legs, feet or hooves. This is
-the chosen asset design, not a universal claim about the RimWorld renderer.
+### Conditional shortening for four-legged hybrids
 
-### Hulk/Fat thigh requirement
+Use the actual source and approved species anchor to decide whether a barrel
+needs shortening. The pilot used Standard Male as a compact visual reference;
+its approximate 120% comparison was an authored guide, not a universal texture
+bounds ratio. Already compact builds do not need shortening or lengthening.
 
-When Hulk- or Fat-based models include upper legs, explicitly ask for thick,
-substantial thighs proportionate to the heavy body. Broaden the thigh attachment
-to the barrel/pelvis and maintain that volume down to the rounded knee. Do not
-draw tiny detached-looking wool knobs beneath a massive torso. For sheeptaurs,
-keep two forelegs and two hindlegs; do not change their count to gain volume.
+Define a **minimum retained middle-belly span** before editing. Keep a substantial
+continuous belly between distinct front and rear leg masses. The accepted pilot
+used 75% of the source middle span and 85% of surrounding lower-body horizontal
+lengths as working controls. Retain that floor for this set; choose and record
+source-appropriate controls for a different design rather than blindly copying
+these percentages. If the target needs more reduction than the middle allows,
+distribute it organically across the rest of the species lower body. Never
+slide the rump/thigh masses together until the belly disappears, remove a strip
+or squash the full character to force a numeric target. Preserve torso identity,
+thigh volume, knee form, back/belly flow and source-supported topology.
 
-Use a targeted correction on the complete sprite when needed. A tested request:
+These rules belong to species proportion correction when warranted; they are
+not a mandatory shortening pass on every race. Review original/new views beside
+one another, including the joins, rump/tail contour and all leg masses.
 
-> Make the thighs substantially thicker and more substantial for this very heavy
-> body shape. Broaden each thigh where it joins the sheep barrel and carry that
-> strong volume down to the rounded wool-covered knee. They should read as stout
-> load-bearing upper thighs, not tiny woolly knobs. Keep their short length and
-> rounded knee ends, with no lower legs, feet or hooves. Preserve the torso,
-> barrel size, tail, facing, fleece palette, bold black outlines and gray shadows.
+## 5. Review, save and verify
 
-This is an adaptable correction example, not a verbatim historical prompt.
-Review all facings against the selected thicker profile; do not enlarge the
-whole sprite or stretch image width to simulate thicker thighs.
+Run a bounded structural review after generation/refinement and consequential
+native surgery, using the main skill's review contract. Independent review is
+used only when explicitly authorized and permitted by standing delegation rules;
+otherwise the main agent performs the review directly. Record what ran, exact
+reviewed hashes and the main agent's dispositions. A new shape edit invalidates
+the affected earlier review; unchanged evidence may be reused.
 
-## 4. Review shape before restoring details
+Check full torso and source build, strong outlines/shadows, cardinal facing,
+fore/hind roots, thick thighs, rounded knees, substantial belly, organic contour,
+self-occlusion, transparency, crop and separate-part ownership. A continuous
+mathematical curve alone does not prove a visibly organic shape. Resolve serious
+findings before readiness; do not invent an independent or native acceptance.
 
-Inspect full resolution and intended-size previews, beside the directional donor
-and complete species anchor. Check full torso presence, build, strong linework,
-species topology, fore/hind attachment, thigh mass, knee termination, facing,
-tail placement, self-occlusion, transparency and cropping. Correct a redesigned
-torso before restoring details; small patches cannot recover the missing design.
+Save layered PSD/native documents and final transparent S/E/N PNGs in the
+persistent private asset area. Reopen each delivered PSD and compare its
+composite with its PNG, verify hidden source recovery and unchanged protected
+pixels/hashes. Keep selected assets, source references and editable controls;
+remove superseded disposable proofs/logs through the authorized cleanup process.
+Do not retain every failed bitmap merely because it was generated. Preserve
+compact rejection/provenance records and explicit relocation information.
 
-Follow the skill's fast independent structural review with the permitted agent
-configuration and record the main agent's disposition. A later correction changes
-the reviewed bytes and needs its own review. Do not claim a prior review covers
-a new thickness edit. Keep generated, selected, restored, reviewed, registered
-and natively validated statuses distinct.
+## 6. Deliver and maintain truthful state
 
-If a generation is rejected, report the actual result and preserve provenance.
-Do not disguise a manually composited fallback as pure generated output or use
-an isolated incident to replace this procedure with lower-only generation.
+Lead the small HTML report with final artifacts and visualization variants,
+sorted race, sex, then Thin/Standard/Hulk/Fat. Put prompts, native commands,
+source hashes and review evidence behind compact links/details. Show restored
+final adult outputs, not cleaned templates substituted without labeling. Fit
+full images inside previews so asymmetric tails and broad builds are not cut off.
 
-## 5. Register and restore original source details locally
-
-Register the complete result to the intended canvas and neck/body anchors with
-translation and positive uniform scaling. Independently stretching width and
-height, mirroring or rotating small source patches can corrupt anatomy. ImageGen
-does not guarantee original pixel coordinates; inspect each facing separately.
-
-After shape review, restore visible retained source details using precise local
-raster alpha masks. Preserve each detail's own dark outline, orientation and
-highlights; inspect the blend and position at native and game-preview sizes.
-Use the corresponding original facing. Save source/target hashes, local masks,
-scale/translation and final outputs. Verify pixels outside restoration masks
-remain unchanged. Recheck placement if a later generation changes chest geometry.
-
-For sheeptaurs, restore only visible human nipples/areolae. Do not paste the
-human penis, vagina, scrotum or pubic hair onto the sheep barrel: that pelvic
-region was replaced. A north/back view requires no invisible chest restoration.
-For other bodies, restore only details that belong to the retained visible
-anatomy under the user's actual design instruction. Do not invent absent details.
-
-## 6. Deliver a small visual report and truthful state
-
-Provide complete male/female south/east/north transparent PNGs where requested,
-a comparison sheet and intended-size previews. Lead with final artifacts and
-visual variations. Put exact prompts, inputs, before/after images and review
-evidence behind compact links/details. Record every required view and unresolved
-item in the existing ledger. An authoring preview does not prove equipment fit,
-physical registration or game rendering.
-
-Validation recorded on 2026-10-22: the restored male Hulk east knee-form sprite
-was accepted; five counterpart views were generated and independently screened.
-The user preferred the subsequent thicker-thigh male east trial. A matching
-female east trial was generated. Thicker front/back views were not generated
-before the user closed this round for documentation. Do not label the whole
-thicker six-view set or native body/equipment integration complete.
+Use the project ledger and canonical asset index for current coverage; dated
+trial notes are historical evidence. The current organized pilot entry is
+`local/limbless-pilot-v1/index.html`, with `body-review-index.json`, `manifest.json`
+and `relocations.json` alongside it. Do not resurrect obsolete version folders
+as the current pipeline or claim old builder scripts still have deleted inputs.
+Body authoring does not prove equipment refit, engine head placement, combat,
+looting, save/load or game rendering; keep those separate requirements explicit.

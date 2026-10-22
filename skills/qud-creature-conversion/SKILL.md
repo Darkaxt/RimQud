@@ -1,6 +1,6 @@
 ---
 name: qud-creature-conversion
-description: Convert a Caves of Qud creature into a source-bound layered sprite through anatomy metadata, an unclothed front design, front-guided side/back generation and controlled refinement. Use for RimQud creature or NPC art authoring; not a renderer transplant or an automatic mod installer.
+description: Convert a Caves of Qud creature into a source-bound layered sprite through anatomy metadata, source-bound species anchors, male-first Mali generation, native PhotoCraft donor fitting and controlled refinement. Use for RimQud creature or NPC art authoring; not a renderer transplant or an automatic mod installer.
 ---
 
 # Qud creature conversion
@@ -37,18 +37,28 @@ deferral rules; tracking a task elsewhere does not satisfy its acceptance criter
 **Shape first.** For new or revised non-body assets, use
 [the Blender-to-2D object route](references/blender-to-2d.md): one editable model,
 body-fit proxies where needed, fixed cardinal renders, simple materials and
-outlines. ImageGen is an optional surface/style comparison; retain the direct
-render with manual pixel finishing if refinement damages shape or useful detail.
-Bodies keep the front-guided ImageGen route below. Existing usable object art
+outlines. Refine garments with ImageGen only after their 3D model is fitted to
+the actual body/head shape. Other objects may use optional surface/style comparison.
+Retain the direct render with manual pixel finishing if refinement damages shape
+or useful detail. Mali bodies use the male-first/native female route below;
+other bodies use their selected source-bound design anchor. Existing usable object art
 stays provisional: finish remaining conversions and confirmed structural fixes,
 then test the complete set in game before deciding further replacements. This
 change does not restart every ledger entry or waive the full generation gate.
 
 **For Chanfana Mali body conversions, read and follow
 [the complete-body conversion procedure](references/mali-body-conversion.md)
-before preparing inputs or generating.** Generate the human upper torso and
-species lower body together; do not revive the withdrawn lower-only/split-layer
-procedure. Preserve the donor's exaggerated build and strong dark linework.
+before preparing inputs or generating.** Finish the required male species bases
+first, then fit original female donors with the installed PhotoCraft skill.
+The final output contains the complete human torso and species body together;
+this does not require female ImageGen regeneration or every pixel from ImageGen.
+Do not count a lower-only wool layer as a complete body. Preserve the donor's
+exaggerated build and strong dark linework. Compatible Hulk/Fat geometry may be
+shared with the target donor correctly fitted; do not relabel final donor anatomy.
+Measure and apply the original side-view lean. Apply organic lower-body shortening
+only when the selected species/reference needs it, preserving a substantial belly
+span and distributing further reduction across the lower body. The reference
+records the approved pilot controls, not universal angles or length ratios.
 For Hulk- and Fat-based bodies with visible upper legs, explicitly request
 substantial thick thighs with broad body attachments, ending at rounded knees;
 tiny knee knobs do not suit these builds. Keep the selected species topology
@@ -95,8 +105,9 @@ Codex level. Keep the repository source authoritative. When changing this skill,
 also synchronize an existing installed copy bound to the same checkout, preserve
 its local workspace locator, and verify the deployed skill/reference hashes.
 The [conversion ledger](../../docs/conversion-ledger.md) governs current entry
-status. All entries were explicitly reset unfinished on 2026-10-20, including
-previously selected models. Work one entry at a time and append its actual
+status, together with the active task specification and implementation ledger.
+The 2026-10-20 reset is a historical event, not an instruction to reset later
+verified work. Work one entry at a time and append its actual
 inputs/hashes, prompts, corrections, extraction and review evidence as performed.
 Historical assets or a passing native batch never complete another entry.
 **Generation first:** do not perform native or formal integration validation
@@ -144,7 +155,7 @@ Build this input chain:
   turn equipment slots into anatomical coordinates or invent an animal species.
 - Resolve the unmutated race/body plan separately from the captured individual's
   mutation-altered tree. Do not make Irudad's extra arms/tail, Nima's extra arms
-  or Yrame's extra feet the baseline for ordinary humans. Existing named-mutant
+  or a named NPC's mutation-added feet the baseline for ordinary humans. Existing named-mutant
   drafts are historical inputs, not reusable race templates. Carry their exact
   mutation and attachment metadata forward to the separate framework.
 - Record attached part IDs/parents, type/variant, laterality, mutation manager,
@@ -156,7 +167,7 @@ Build this input chain:
   asset and its role: perspective, outline, shading or anatomical feature. A
   camel reference does not turn Qud camelfolk into an ordinary camel.
 
-## 2. Establish one unclothed front design
+## 2. Establish one source-bound unclothed design anchor
 
 **Lock the camera before construction or refinement.** Use the actual selected
 RimWorld reference's cardinal facing: south is straight front, north straight
@@ -196,17 +207,19 @@ Keep their body/head separate from removable clothing just as for adult template
 do not bake garments into the body. Male/female child labels do not require
 inventing body-shape differences unsupported by the selected references.
 
-Treat the estimated shape as an interpretation until checked. Preserve the front
-as the design anchor once selected. Avoid generating a new body per named farmer
+Treat the estimated shape as an interpretation until checked. Preserve the
+selected front or side as the design anchor; record which was approved. Avoid generating a new body per named farmer
 when they share a race and body plan.
 
-## 3. Propose side and back from that front
+## 3. Derive the other views from that anchor
 
-This section's generative turnaround applies to bodies. For items, equipment,
+This section's generative turnaround applies where body generation is needed.
+For Mali bodies, follow the male-first and native female-fitting reference;
+this section does not require regenerating female donors. For items, equipment,
 furniture and other objects, render their required views from the same Blender
 model under the object route above; do not have ImageGen invent those views.
 
-Supply ImageGen with the selected front and an explicit **race description and
+Supply ImageGen with the selected design anchor and an explicit **race description and
 anatomy summary**. Use the installed image-generation workflow. Request the same
 creature at the same physical scale in strict front, complete right profile and
 straight back views, with the locked camera above. Labels alone do not establish
@@ -278,19 +291,21 @@ attachment, front/back placement, side-leg orientation, clothing on a bare base,
 or changed proportions. Correct the source geometry or make a focused image edit
 using the appropriate image-editing workflow. Preserve the unchanged source.
 
-Compose the corrected views and ask for restrained, consistent shading/outline
-refinement while keeping anatomy, scale and pose. Do not try to correct a wrong
+For assets using generative refinement, compose the corrected views and ask
+for restrained, consistent shading/outline treatment while keeping anatomy,
+scale and pose. Native female donor fitting stays in PhotoCraft: repair its
+fit defects there without sending the original donor anatomy for regeneration. Do not try to correct a wrong
 body by repeatedly asking for a prettier image. If the same invariant keeps
 failing, return to the constructed geometry instead of extending a prompt loop.
 
-**Mandatory fast independent review after every refinement, before extraction
-or fitting.** Use a fresh agent with a bounded visual packet and no authoring
-conversation history; follow [the fast structural review contract](references/fast-structural-review.md).
-This applies to every ImageGen refinement/correction output, including retries,
-for bodies, equipment, furniture, scenery and tiles. The author's own inspection
-does not replace this review. Keep one reviewer active at a time and obey the
-applicable model/delegation policy. If a permitted reviewer cannot run, record
-the unmet review requirement and withhold advancement rather than claiming a pass.
+**Mandatory fast structural review after every refinement, before extraction
+or further fitting.** This also applies after consequential native donor/pose
+transformations. Follow [the fast structural review contract](references/fast-structural-review.md).
+Use an independent fresh agent only when explicitly authorized and permitted
+by the standing delegation rules. Otherwise the main author performs and records
+the bounded review directly. Missing worker availability does not prevent direct
+review; never invent an independent pass. This applies to bodies, equipment,
+furniture, scenery and tiles, including refinement/correction retries.
 
 Inspect structural quality at that same point. Apply this to every required view.
 Compare every required facing with the fixed construction and source metadata:
@@ -299,7 +314,7 @@ orientation. Inspect both the full refined output and its intended-size view;
 small display size does not excuse broken construction. For example, sandal
 straps must wrap over the foot's actual height/instep and connect to their intended
 anchors, rather than ending halfway up the foot as disconnected strips.
-The main author must read the independent findings, inspect flagged regions and
+The main author must read any independent findings, inspect flagged regions and
 record a reasoned disposition. Serious attachment, continuity, coverage, camera,
 anatomy or cross-view defects block advancement. Minor polish suggestions or
 ambiguous but physically possible projections do not automatically require a
@@ -309,9 +324,10 @@ the review when a subsequent refinement changes the reviewed output.
 If quality is too low to preserve the intended structure through ordinary
 registration and fitting, reject the output. For a Blender-authored object,
 correct its model when structure is wrong, or retain its direct renders and
-finish them manually when only ImageGen damaged the result. Optional refinement
-must not become a prerequisite or an open-ended retry loop. For body generation,
-reattempt contextual generation
+finish them manually when only ImageGen damaged the result. Refinement of
+non-garment objects is optional; the post-fit garment attempt and documented
+fallback follow section 6. Neither route permits an open-ended retry loop.
+For bodies actually using generation, reattempt contextual generation
 with the specific defects and corrected construction made explicit. Do not
 extract an unusable source or hide its defects with masks, deformation or reduced
 preview size. Preserve the rejected output, exact prompt, defect notes and retry
@@ -359,8 +375,10 @@ renderer validation, not a new body-authoring prerequisite.
 Read the actual item's blueprint, description, original sprite/palette, equipped
 part and laterality. Start with one real item, not a profession costume.
 The primary fitting/report composition shows only this item on the fixed
-unclothed model, with the body's own head/detail and this item's visibility
-layers. Do not include an unrelated robe, hat, weapon or other equipment as
+relevant recipient and its visibility layers: the headless body for body
+garments, the separate selected head for headgear, or the actual hand/grip
+reference for held items. A whole-character head/body composition is an optional
+diagnostic, not a fitting prerequisite. Do not include an unrelated robe, hat, weapon or other equipment as
 context: an older outfit layer can hide the actual fit or suggest a new defect.
 Generate these single-item previews from the current registered body and item
 parameters. Any additional outfit comparison must be separate, explicitly
@@ -399,12 +417,13 @@ inspection, not native validation or a new user-approval checkpoint.
 For garments, follow [the approved apparel-fitting recipe](references/apparel-fitting.md)
 and the Blender object route before constructing a replacement. Its production
 sequence is: fixed race/body → registered Blender fit proxy → complete garment
-model and direct renders → optional contextual style comparison → structural
+model and direct renders → contextual ImageGen refinement attempt → structural
 inspection and selection of the intact source →
 registered regional fitting where needed → curved body visibility →
 independent body/equipment tint → authoring review in every required facing.
 
-ImageGen may refine the item in context. Do not ask it for a second supposedly
+For garments, refine only after that 3D fit, select the shape-preserving result
+or record the actual limitation and manual fallback. Do not ask ImageGen for a second supposedly
 exact garment isolation: that redraws proportions and loses registration.
 Preserve original body pixels. Classify colored mannequin pixels as ownership
 reference, explicitly complete occluded cloth before fitting, and retain full
@@ -560,8 +579,8 @@ a different ground background. Keep the continuous substrate independent of
 plant silhouettes; preserve registered plant contact/scale. These authoring
 requirements do not move native validation ahead of section 7's generation gate.
 
-Do not repeat the earlier fixed-mutant-body approach. The historical Yrame
-three-foot proposals and four-foot patch illustrate why baseline species art
-and mutation assembly must remain separate. Retain rejected proposals as history;
-generate the unmutated human race base and leave added feet to the mutation
-framework, with their source metadata preserved.
+Do not repeat the earlier fixed-mutant-body approach or force a human body onto
+a source-confirmed nonhuman race. Distinguish intrinsic species topology, the
+user-selected sheeptaur interpretation and genuine mutation-added parts. Preserve
+the accepted race body; keep mutation overlays separate with their source metadata.
+Historical Yrame drafts do not establish a universal human baseline.

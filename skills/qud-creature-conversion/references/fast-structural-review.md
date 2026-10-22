@@ -1,11 +1,16 @@
-# Fast independent structural review
+# Fast structural review
 
 Run after every ImageGen refinement or correction result, including retries,
-before extraction, fitting or generation-ready credit. This is a short art
+and after consequential native donor, proportion or pose edits. Review before
+extraction, further fitting or generation-ready credit. This is a short art
 inspection, not native/game validation. Do not turn it into an open-ended audit
 or a new approval gate.
 
-Use a fresh agent without the authoring conversation. Give it only the asset ID,
+Independent mode applies only when explicitly authorized and permitted by the
+standing delegation rules. Otherwise the main author performs this bounded
+inspection directly and records that mode. Unavailable workers do not block a
+direct review. When authorized, use a fresh agent without the authoring
+conversation. Give it only the asset ID,
 exact image paths/hashes, source-supported anatomy/parts, authored per-view fit
 contract, required views/states, unchanged manual/body reference, and intended
 display size. Include the refined image as a target; do not give the author's
@@ -19,6 +24,9 @@ The reviewer must view the actual pixels, including every required facing and
 state. Inspect a relevant close-up when a suspected defect is unclear. Look for:
 
 - anatomy/part count and body-family fidelity;
+- original donor linework, build and correct target anatomy after native fitting;
+- source-measured side lean, preserved belly span, distinct fore/hind leg masses,
+  organic joins and no double contours or collapsed lower body;
 - actual emergence and contact surfaces, rather than a point inside alpha;
 - complete continuous geometry and taper behind occluders;
 - skull/body clearance for non-root segments and physically consistent overlap;

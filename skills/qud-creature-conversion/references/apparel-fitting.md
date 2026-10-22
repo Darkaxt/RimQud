@@ -4,8 +4,10 @@ Workflow version: **regional-curved-v1**, approved by the user on 2026-10-20.
 New/revised garments now begin with [blender-first-v1](blender-to-2d.md): a
 registered recipient proxy, complete garment model, depth/material masks and
 direct cardinal renders. The regional/curved ownership rules below still apply.
-ImageGen is optional; the generative preparation below applies only when that
-candidate is actually selected. A complete Blender garment needs no AI isolation
+Perform contextual ImageGen texture refinement after the 3D garment has been
+fitted to the actual selected body/head shape. Preserve that fit and its facings;
+if the attempt is unavailable or degrades them, record the outcome and retain
+the direct render with manual finishing. A complete Blender garment needs no AI isolation
 or painted reconstruction of material already present in its hidden mesh.
 This authoring recipe replaces generative garment re-isolation, baked limb
 cutouts, whole-image-only fitting as a universal solution, and polygon cuff tops.
@@ -36,9 +38,10 @@ images or labeled fit controls may supply the explanation. After the contextual
 refinement, compare every facing with that contract before extraction; a usable
 surface or correct anchor point alone does not establish structural fit.
 
-## Optional contextual refinement and full cloth preparation
+## Contextual refinement after 3D fitting and full cloth preparation
 
-1. Construct one actual garment and overlay it on the registered body. A red
+1. Construct the complete garment in Blender, fit it to the actual recipient
+   body/head proxy and overlay its cardinal renders on the registered source. A red
    recoloring of the body may preserve its shading and outlines as a segmentation
    key; keep the untouched body as the authoritative anatomical source.
 2. Provide that reference, garment construction and item description for an initial
@@ -51,10 +54,13 @@ surface or correct anchor point alone does not establish structural fit.
    generation with explicit corrections; retain both attempts and the decision.
    Do not confuse this with a second call to isolate the item. Persistent failure
    returns to editable construction; extraction/fitting cannot conceal the defect.
-3. Derive cloth from that same output programmatically. Do not make a second
+3. If the refined candidate is selected, derive cloth from that same output.
+   Otherwise use the complete direct garment render and record the fallback. Do not make a second
    ImageGen call to isolate it: a new drawing changes cuffs, proportions and lines.
    Exclude mannequin RGB, backdrop and body contours from actual visible fabric.
-4. Complete cloth concealed by the body **before fitting**. Keying cannot recover
+4. Keep complete cloth concealed by the body **before final 2D fitting**.
+   The Blender mesh supplies hidden material; reconstruct only missing pixels
+   in a selected refinement, without changing the already fitted 3D shape. Keying cannot recover
    hidden material. Record authored continuation separately, using visible fabric
    and explicit garment-side envelopes. Inspect closed holes and exterior-connected
    notches. A real neckline remains an opening; a hand-shaped missing region used
