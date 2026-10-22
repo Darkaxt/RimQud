@@ -65,6 +65,15 @@ preparation, the documented local opaque-square reference is the tested fallback
 when pixel-cleaned references prove unsuitable; read the route evidence and
 limits in the complete-body procedure before choosing inputs.
 
+**The renderer owns head placement.** Author bodies, heads and headgear as
+separate assets. Body conversion does not require an offline head composition,
+per-body head placement or an accepted head-to-body preview. Fit hats, horns and
+other head equipment to the selected head model once; reuse that fit across
+Thin, Standard, Hulk and Fat bodies that share the head. Refit for a changed
+head model or geometry, not merely a different body build. Runtime selection,
+placement and integrated appearance belong to renderer integration and native
+validation; do not promote them into body-authoring blockers.
+
 **First define the creature without mutations.** Create the reusable unmutated
 race body before any named NPC's mutation-specific appearance. Derive ordinary
 age/sex/body variants from that base, then fit actual equipped items separately.
@@ -316,30 +325,34 @@ Inspect alpha in the actual saved image or browser: RGB values in fully
 transparent pixels can make a tool preview misleading. A selected refined sheet
 is artwork, not proof of registered layers or native integration.
 
-## 5. Register and split the selected base
+## 5. Register assets according to their layer ownership
 
-Use shared feet-contact, scale and head/neck attachment landmarks across views.
-Normalize every facing to the same horizontal canvas pivot and ground baseline
-before calling the layers generation-ready. Current human canvases are 512 × 1024,
-with contact at (256, 950). Translate body, head and masks together; keep render
-offsets consistent with that normalized contact. Do not use ImageGen placement,
-equal sheet columns or independently centered alpha bounds as registration.
-An asymmetric side profile can extend forward while its foot/body anchor remains
-fixed. Show center/ground guides in a separate report plate, never in production
-textures. Clothing must inherit that body's canvas, scale and anchor.
-Retain transparent margins; do not independently fit bounding boxes, since ears,
-muzzles or humps would change apparent body scale. Respect Qud's rectangular
-cells when converting image coordinates to physical render dimensions.
+Register each selected asset's required facings at a consistent physical scale,
+canvas pivot and contact or attachment datum. Use the current specification's
+coordinates; the earlier 512 × 1024/contact (256, 950) frame is a historical
+example. Do not treat generated placement, equal sheet columns or independently
+centered alpha bounds as registration. An asymmetric profile may extend forward
+while its body/contact anchor stays fixed. Preserve transparent margins and
+account for Qud's rectangular cells when mapping image pixels to world units.
+Keep center/ground guides in report plates, not production textures.
 
-Separate body (including limbs and intrinsic body features) from head/neck, plus
-any necessary explicit tint/detail masks. Map actual Qud parts to the existing
-supported render contract. RimWorld's ordinary humanlike tree does not supply
-standard independent arm/leg nodes; Qud slots are not render bones.
+For a headless body, register that body and its own masks without adding,
+positioning or translating a head. Keep the separate head model's dimensions
+and pivot for its headgear fits. The renderer owns the eventual head/body
+connection and integrated depth. Do not require an offline neck-seam composite,
+move approved body PNGs to satisfy one, or duplicate headgear fitting per build.
+Body garments use body anchors; head equipment uses head-model anchors.
 
-The constructed input masks do **not** automatically segment a refined image.
-Re-establish the refined boundaries and registration. Preserve overlap pixels at
-the neck seam so independent layers do not expose gaps. Record intentional
-occlusion and per-facing layer order. Unsupported anatomy retains native art.
+Split a complete-figure source only when that source actually contains the
+parts and the selected asset contract requires separation. This does not apply
+to an already headless Mali body or authorize adding anatomy merely to split it
+again. Where extraction is required, input masks do not automatically segment
+the refined output: inspect its actual ownership boundaries and retain the
+source-supported hidden coverage. Record intentional occlusion and layer order.
+Map Qud parts to the supported renderer contract; slots are not render bones,
+and ordinary RimWorld humanlike nodes do not supply independent arms/legs.
+Unsupported anatomy retains native art. Runtime seam checks belong to integrated
+renderer validation, not a new body-authoring prerequisite.
 
 ## 6. Fit one garment or held item at a time
 

@@ -48,9 +48,12 @@ Fat chest volume, broad belly folds and back folds. Keep these deliberately
 exaggerated silhouettes. Do not substitute generic slim anatomy, shrink the
 chest/belly or blur away strong black contours and graphic gray shadows.
 
-Check the selected mod's actual body/head placement definitions and dependencies
-when establishing anchors. Do not infer final head coordinates from a PNG's
-bounding box alone. Missing registration remains unfinished work.
+Inspect the selected mod's dependencies and head-selection definitions to
+identify the actual head assets. Register the body itself and retain its
+attachment metadata, but leave head placement to the renderer. Studying runtime
+placement or composing a head onto every body is not a prerequisite for body
+conversion or headgear authoring. Verify actual placement during the renderer
+integration/native-validation stage, not as an invented authoring gate.
 
 ### Separate anatomy and texture ownership
 
@@ -65,13 +68,22 @@ Heads are another texture. Select the actual eligible source head through the
 installed parent mods' definitions, dependencies and selection rules; record its
 source, facing and hash. If those rules select from a pool, distinguish the
 authored fixture choice from a uniquely mandated head. Do not invent or silently
-substitute a generic head. Keep head selection, placement and rendering separate
-from body authoring, and do not add a head to a body-only turnaround merely to
-make it look finished. A composite preview requires an explicit request and
-must identify the separate layers. Head work must not repaint, reshape, rescale
-or overwrite approved body PNGs. Record their hashes before and after that work
-and verify that they are unchanged. Headless bodies can be delivered while head
-selection or placement remains unresolved.
+substitute a generic head. Head placement is engine-owned. Keep body-only
+turnarounds headless; do not add a head merely to make them look finished or
+require manual head/body composites before accepting a body asset. A requested
+composite is a labeled diagnostic with separate layers, not a new pipeline gate.
+Head work must not repaint, reshape, rescale or overwrite approved body PNGs.
+Record their hashes before and after that work and verify that they are
+unchanged. Headless bodies can be delivered while runtime head placement remains
+unfinished under its own integration criterion.
+
+Fit head equipment to the selected head model independently of the body build.
+Reuse its editable head proxy, dimensions, pivot and per-facing fit for every
+Thin, Standard, Hulk or Fat body sharing that head. A missing body variant does
+not block a head-only hat or horn fit. Change the fit when the head geometry or
+selected head model changes; do not regenerate heads or duplicate headgear fits
+merely because the recipient body type changes. The renderer later selects and
+positions the separate body/head/headgear assets and owns their runtime depth.
 
 ## 2. Prepare only the requested local cleanup
 

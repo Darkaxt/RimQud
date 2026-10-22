@@ -19,6 +19,12 @@ palette, slot/laterality and silhouette. Select the proper registered age/sex/bo
 family and source-bound donor style reference; body shape is not a profession.
 Keep mutation anatomy and outfit precedence explicit, separate from base art.
 
+For hats, horns and other head equipment, resolve the selected head model as
+the fit recipient. Author its fit once per head geometry, independently of
+Thin/Standard/Hulk/Fat body builds. Missing body variants or unfinished runtime
+head placement do not block a head-only fit. The engine later positions the
+separate head and its equipment; do not bake either into a body texture.
+
 Lock the body, cardinal camera, physical scale, common canvas and contact. The
 current examples use 512×1024 at contact (256,950); these are authoring coordinates,
 not a universal native sprite size. West mirrors east only when permitted.

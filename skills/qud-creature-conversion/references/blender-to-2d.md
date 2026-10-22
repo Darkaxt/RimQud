@@ -45,6 +45,11 @@ source step, required view/state, or final native acceptance.
    feet/instep/heel and other coverage surfaces. Unknown depth is authored.
    Reuse this proxy for subsequent complements on that exact body version;
    recheck it when the body changes. Child proxies remain featureless mannequins.
+   For head equipment, the recipient is the selected head model, not the body
+   build. Bind the head proxy and fit to that head's geometry/hash, dimensions
+   and pivot; reuse them across bodies sharing it. Do not require per-body head
+   placement or a whole-body preview to author hats or horns. The renderer owns
+   final head/body placement and integrated depth.
 4. Fit the object to the proxy: straps wrap over the full instep and meet sole
    anchors; garments cover the intended shoulder/hump/limbs; roots emerge from
    the intended surface; grips contact the actual hand. Give the model enough
