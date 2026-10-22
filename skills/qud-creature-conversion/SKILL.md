@@ -55,6 +55,16 @@ tiny knee knobs do not suit these builds. Keep the selected species topology
 and user-approved simplification. Restore only the original details that belong
 on visible retained anatomy, using local raster edits after shape review.
 
+**Keep the body asset contract intact.** A headless/armless body must remain so.
+Do not inject a head, hands, arms, extra appendages or other unrequested anatomy
+into its texture, or add a placeholder head to its presentation without an
+explicit request. Heads and other independently rendered parts use separate
+source textures selected through the actual parent-mod definitions. Work on
+those parts must leave the approved body PNGs unchanged. For Mali input
+preparation, the documented local opaque-square reference is the tested fallback
+when pixel-cleaned references prove unsuitable; read the route evidence and
+limits in the complete-body procedure before choosing inputs.
+
 **First define the creature without mutations.** Create the reusable unmutated
 race body before any named NPC's mutation-specific appearance. Derive ordinary
 age/sex/body variants from that base, then fit actual equipped items separately.

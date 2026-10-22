@@ -29,6 +29,15 @@ actual inputs. The later knee and thigh edits are explicit user changes.
 
 ## 1. Inspect and retain the actual directional donors
 
+For new Mali-based races, reuse the prepared private library at
+`local/mali-imagegen-templates/v1/templates/` under the bound RimQud checkout.
+Use its manifest to verify exact selected input hashes, sex/build and facing.
+Reuse the selected verified preparation: pixel-cleaned by default, or the
+documented local-square fallback below. Do not recreate an existing preparation
+or substitute a whole-torso placeholder. This library contains sex-matched adult
+references; age variation uses render scales (.30 child, .50 teen, 1.00 adult,
+.70 senior), with no age-specific textures.
+
 Read the original adult south/front, east/right-profile and north/back textures
 for each selected sex/build. Preserve originals untouched and record paths,
 hashes and input roles in the existing ledger. Keep private donor artwork and
@@ -42,6 +51,27 @@ chest/belly or blur away strong black contours and graphic gray shadows.
 Check the selected mod's actual body/head placement definitions and dependencies
 when establishing anchors. Do not infer final head coordinates from a PNG's
 bounding box alone. Missing registration remains unfinished work.
+
+### Separate anatomy and texture ownership
+
+The complete-body instruction means the requested human torso and species lower
+body together. It does not authorize a complete character with an added head.
+Keep the selected headless/armless donor contract throughout generation,
+restoration, registration and delivery. Do not inject heads, hands, arms,
+mutation appendages or other unrequested anatomy into the body texture.
+Preserve intrinsic species features only as required by the approved design.
+
+Heads are another texture. Select the actual eligible source head through the
+installed parent mods' definitions, dependencies and selection rules; record its
+source, facing and hash. If those rules select from a pool, distinguish the
+authored fixture choice from a uniquely mandated head. Do not invent or silently
+substitute a generic head. Keep head selection, placement and rendering separate
+from body authoring, and do not add a head to a body-only turnaround merely to
+make it look finished. A composite preview requires an explicit request and
+must identify the separate layers. Head work must not repaint, reshape, rescale
+or overwrite approved body PNGs. Record their hashes before and after that work
+and verify that they are unchanged. Headless bodies can be delivered while head
+selection or placement remains unresolved.
 
 ## 2. Prepare only the requested local cleanup
 
@@ -58,6 +88,36 @@ or whole torso. Visible gray covers are reference preparation, not an ImageGen
 edit-region mask. Submit the actual cleaned directional texture, not a colored
 placement guide or an empty upper-body canvas. Record which cleanup route was
 used; do not silently replace one with the other.
+
+### Tested local-square fallback
+
+Keep opaque local-square references available alongside pixel-cleaned inputs.
+When the pixel-cleaned preparation proves unsuitable, use the documented
+square-mask route for an otherwise permitted generation request, recording the
+chosen route rather than repeatedly rebuilding the pixel-cleaned reference.
+Use only small fully opaque gray rectangles over the sensitive details that
+need covering; preserve the donor's silhouette, torso design, linework, shading
+and original alpha outside those regions. A rear view with no details to cover
+may remain unchanged. These reference covers are not edit-region masks and must
+not appear in the delivered body.
+
+Observed on 2026-10-22: the female standard east / female stocky north square
+trial returned 2/2 images without rejection, versus 0/2 for the earlier
+pixel-template attempts. This was a more successful practical fallback in that
+trial. The north reference had identical RGBA pixels across the two routes, so
+its success cannot specifically be attributed to changed masking. The first
+stocky north output still failed structural review and required correction;
+later standard female south/north square requests were rejected. Preserve these
+outcomes separately: a returned image does not establish structural acceptance
+or completion of the required facing set. The trial evidence is
+`evidence/limbless-pilot-v1/square-template-trial-result-v1.json`; subsequent
+requests are retained under
+`local/limbless-pilot-v1/continued-v2/female-completion-v1/`.
+
+This fallback is input preparation for permitted content, not permission to
+evade a safety rejection. Record the actual rejection and leave the affected
+view unresolved rather than disguising the request or switching providers to
+bypass it.
 
 ## 3. Generate one complete sprite per call
 
