@@ -32,6 +32,11 @@ state. Inspect a relevant close-up when a suspected defect is unclear. Look for:
 - skull/body clearance for non-root segments and physically consistent overlap;
 - fore/aft direction, roots, tips, near/far surfaces and self-occlusion across views;
 - garment openings, strap endpoints, grips, detached fragments and foreign lines;
+- quad barding's continuous torso/back flow, source-belly strap contact and
+  foreground-leg occlusion in every facing, including hidden-side rear straps;
+- strong reference-matched exterior and internal garment linework, physical
+  material scale versus foreshortening, and material-course continuity at both
+  full resolution and intended sprite size;
 - cardinal camera, scale/pivot, edge/crop integrity and unintended backgrounds;
 - neutral/tint separation and source identity, when visible evidence permits it.
 - for environmental art: connected seams, unintended ground rectangles or mattes,
@@ -43,6 +48,22 @@ a mathematically continuous hidden centerline. Require the visible contact and
 occluding contours to explain that geometry. Similar symmetric front/back
 silhouettes and one visible horn in exact profile can be physically valid; do not
 flag those alone. Do not invent native anatomy from absent metadata.
+
+Compare a suspected added neck wedge or missing/restored body detail with the
+unchanged original and its pre-edit donor before assigning a cause. A source
+neck stump is not an injected feature merely because the garment exposes it.
+For a suspected pose/restoration regression, inspect the actual layer contents,
+recorded transform and before/after images; do not assume a user-recalled angle
+or an omitted layer without evidence. Record an uncertain original placement as
+uncertain rather than certifying it from file equality alone.
+
+Separate a bounded correction pass from acceptance of the whole garment. A
+strap-only pass does not resolve shoulder, ink or material findings. A successful
+native batch, intact mesh or uniform ring measurement does not establish visual
+success. Inspect the current final export, every required facing and small-scale
+proof; retain unresolved findings and main-author dispositions. Do not apply a
+review of older hashes to revised images or claim an ImageGen refinement that
+has not actually run.
 
 Return a compact finding list: asset, view/state, approximate region, concrete
 observation, confidence, severity, evidence image and correction principle. State

@@ -33,6 +33,51 @@ to mail barding over the animal back and flanks. Keep upper-leg and tail clearan
 explicit in each view. Close unintended triangular torso/barrel notches with a
 connected fitted 3D panel; a masking patch does not repair that construction.
 
+### Connected mail, physical rings and belly girths
+
+For quadruped barding, flow the garment from the human back onto the animal
+back with continuous curvature and material courses. Filling a triangular gap
+alone can still leave the appearance of two pieces abutted together. Inspect
+south and north as well as the side: shoulder coverage, the chest transition,
+lower arch, leg clearances and hem must agree with the original recipient.
+Do not raise the collar or square the shoulders merely to cover a proxy mismatch.
+
+Mail must read as interlinked metal rings rather than isolated oval prints.
+Keep one physical ring diameter and wire thickness across torso, barrel and
+junction panels. Measure the saved construction, not just UV settings; stretched
+UVs or a stretched fill panel must not enlarge the rings. Projection and surface
+orientation may change apparent size, so distinguish foreshortening from actual
+size drift. Check readable links and course continuity at intended sprite size;
+fixed dimensions alone do not prove a convincing material.
+
+Place leather girths in the actual belly span between fore- and hind-leg roots.
+Fit their complete curves to the underside and their upper ends to the barding;
+do not leave vertical tabs hanging over the legs or floating below the belly.
+Check the rear view for far-side straps incorrectly drawn across hind legs.
+The source belly and leg roots govern placement, not approximate cage bounds.
+Use body ownership for genuine occlusion only after correcting the strap fit.
+
+### Source ownership and proxy diagnostics
+
+Keep complete equipment, visible equipment, semantic material colors, body
+ownership and final contextual proofs separate. A colored ownership mask selects
+pixels from the unchanged original body; its diagnostic red is never production
+body color. Clip its regions by the original alpha. Avoid copying opaque rounded
+proxy-leg patches onto the garment: these create white caps and cut its hem.
+Where foreground legs occlude straps but the garment covers those leg roots,
+compose source body, fitted straps, original foreground legs, then the visible
+garment and its intentional ink. Determine ownership per item/view rather than
+using that example as a universal layer stack.
+
+An approximate 3D leg volume can cut false wedges or stray rows into a depth
+render even when the garment mesh is intact. Inspect item-only and holdout passes
+to trace such cuts before editing the source body or erasing garment pixels.
+Retain full cloth; use the correct source ownership for leg occlusion and adjust
+only the implicated proxy/visibility pass. Show mask-on, mask-off and colored
+ownership proofs on the actual body. Verify body hashes and source overlay RGB,
+inspect transparency, and reopen the saved layered document. These checks do not
+replace visual review of contact, edge quality or complete wrapping.
+
 For hats, horns and other head equipment, resolve the selected head model as
 the fit recipient. Author its fit once per head geometry, independently of
 Thin/Standard/Hulk/Fat body builds. Missing body variants or unfinished runtime

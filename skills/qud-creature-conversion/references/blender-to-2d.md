@@ -83,6 +83,21 @@ black borders or a source-supported mark. Save direct renders before edits.
 Make line weight readable at intended size. Lighting must not bake unrelated
 colors into neutral equipment; retain Qud primary/detail tint ownership.
 
+For the Mali-style assets, preserve bold black exterior contours and selective
+internal lines at necklines, hems, overlaps and major folds. Choose their weight
+against the actual donor at matched scale, including a small sprite preview.
+Do not outline every ring or every polygon: dense pale highlights and wire noise
+can overwhelm the intended flat shading. An exterior alpha stroke alone does
+not supply the missing internal form lines. Render a clean shell contour
+separately from dense ring geometry when needed, then assemble and inspect the
+finished equipment-only PNG; do not present a pale material pass as final art.
+Check on a contrasting background so black-on-black cannot conceal missing ink.
+
+For quad barding, use the specific construction/material/girth and source-mask
+checks in [apparel fitting](apparel-fitting.md). A proxy is an approximation:
+inspect its holdout against the original sprite before accepting clipped hems,
+uncovered shoulder crescents or apparent new openings as source anatomy.
+
 For garments, perform contextual ImageGen texture refinement after the model
 is fitted over the actual selected body/head shape. For other objects, ImageGen
 may compare a restrained 2D texture/style treatment of the rendered views. Preserve exact inputs/prompt/output. Do not ask it to reconstruct

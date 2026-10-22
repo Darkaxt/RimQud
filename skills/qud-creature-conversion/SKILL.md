@@ -46,6 +46,16 @@ stays provisional: finish remaining conversions and confirmed structural fixes,
 then test the complete set in game before deciding further replacements. This
 change does not restart every ledger entry or waive the full generation gate.
 
+**Art-style finishing is required, not optional polish.** Match the selected
+reference's strong black silhouette and selective neckline, hem, overlap and
+major-fold lines at intended display size. Pale ring fragments, realistic metal
+lighting or a smooth render do not replace that linework. Review the complete
+equipment-only export as well as its original-body composition on a contrasting
+background; a separate ink pass is an intermediate until assembled into the
+delivered equipment texture. For fitted garments, read the construction,
+physical material scale and source-ownership checks in
+[apparel fitting](references/apparel-fitting.md).
+
 **For Chanfana Mali body conversions, read and follow
 [the complete-body conversion procedure](references/mali-body-conversion.md)
 before preparing inputs or generating.** Finish the required male species bases
