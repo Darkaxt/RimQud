@@ -4334,22 +4334,27 @@
       "stage": 1,
       "specification": "2026-10-24 detailed fitting meshes and garments",
       "requirement": "Detailed source-bound body mesh trial",
-      "acceptance": "Editable detailed Dromad Male Fat and Female Standard fitting meshes match the accepted source body proportions, lean and anatomy in south/east/north; geometry adds meaningful volume/creases and has source hashes, measured projection comparisons and honest hidden-depth limits.",
+      "acceptance": "Editable detailed Dromad Male Fat and Female Standard fitting meshes match the accepted source body proportions, lean and anatomy in south/east/north; geometry adds meaningful volume/creases and has source hashes, measured projection comparisons and honest hidden-depth limits. User clarification: pectorals, belly fat, love handles, neck bulge and rounded hump must read as real anatomical masses, recognizable at 45 degrees without side-by-side source dependence; interactive rotation is required. A ribbed silhouette envelope fails.",
       "status": "ACTIVE",
       "evidence": [
         "local/limbless-pilot-v1/equipment/detailed-body-fit-trial-v4/receipt.json",
         "local/limbless-pilot-v1/equipment/detailed-body-fit-trial-v4/projection-verification.json",
         "evidence/limbless-pilot-v1/detailed-fitting-mesh-independent-review-20261024.json",
-        "evidence/limbless-pilot-v1/volumetric-fitting-mesh-review-v4-20261024.json"
+        "evidence/limbless-pilot-v1/volumetric-fitting-mesh-review-v4-20261024.json",
+        "local/limbless-pilot-v1/equipment/anatomical-body-trial-v2/receipt.json",
+        "local/limbless-pilot-v1/equipment/anatomical-body-trial-v2/projection-verification.json",
+        "local/limbless-pilot-v1/equipment/anatomical-body-trial-v2/index.html",
+        "evidence/limbless-pilot-v1/anatomical-sculpt-review-v2-20261024.json",
+        "evidence/limbless-pilot-v1/anatomical-sculpt-viewer-verification-20261024.json"
       ],
-      "remaining": "Two editable .blend/.glb trials generated and native topology/export checks passed, but both independently need changes: female upper-chest notch; male neck ledge/circular ridges; pointed humps. Not approved as detailed fitting templates. Correct continuous anatomical volume before clothing fit acceptance.",
+      "remaining": "Explicit pectorals, belly folds/love handles, neck bulge and rounded hump now read through eight-angle rotation; independent review approves anatomical-study use only. Side depth/lean and anatomical detail remain approximate; further per-anatomy corrections and final source-fidelity approval are required before these are clothing-fit references. Horizontal-row cage corrections were rejected for flattening the sculpt.",
       "blockers": [
         {
-          "requirement": "Source-faithful detailed fitting geometry and independent all-view approval",
+          "requirement": "Full source-faithful fitting volume and clothing-use approval",
           "kind": "internal",
-          "reason": "Current v4 geometry has visible anatomical ledges/ridges despite clean topology.",
-          "resolution_condition": "Correct volumes and pass exact-version all-view independent review.",
-          "dependent_work": "Detailed garment fitting and promotion of these meshes."
+          "reason": "Selected v2 is approved for anatomical study only; source side projection overlap is0.80/0.82, with known depth/lean and contour differences.",
+          "resolution_condition": "Correct actual anatomical part proportions while preserving 45-degree readability, then obtain exact-version source-fidelity/fitting approval.",
+          "dependent_work": "Final garment fitting, promotion and native rerun."
         }
       ],
       "depends_on": []
@@ -4359,7 +4364,7 @@
       "stage": 1,
       "specification": "2026-10-24 detailed fitting meshes and garments",
       "requirement": "Robe and female garment drape/material correction",
-      "acceptance": "Correct the pictured male Fat robe and female garments: cloth drape bridges body folds, preserves natural chest/waist volume, has real construction folds/seams and readable fabric material with strong selective ink. Full coverage and closed shoulders, source bodies unchanged; exact all-view independent approval before selection.",
+      "acceptance": "Correct the pictured male Fat robe and female garments: cloth drape bridges body folds, preserves natural chest/waist volume, has real construction folds/seams and readable fabric material with strong selective ink. Full coverage and closed shoulders, source bodies unchanged; exact all-view independent approval before selection. User-painted T-shirt example governs the fit principle: pectorals, belly folds and hump remain legible through cloth with tension/gathers and appropriate ease; the intentionally undersized example is not a mandate for skin-tight fitting. Body is a reusable 3D anatomical reference; garments are separate meshes with adjustable ease/tightness, tension, fold bridging and drape.",
       "status": "ACTIVE",
       "evidence": [],
       "remaining": "Garment trial topology repaired but significant body intersections remain. No garment selection changed. Correct fit/drape, seams and fabric detail, including female recipients, then obtain all-view approval.",
