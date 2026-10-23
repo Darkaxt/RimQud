@@ -10,6 +10,21 @@ def read(p):return json.loads(p.read_text())
 def save(p,d):p.write_text(json.dumps(d,indent=2)+'\n')
 def ref(p):return dict(path=p.relative_to(ROOT).as_posix(),sha256=hashlib.sha256(p.read_bytes()).hexdigest())
 def main():
+    # This historical report builder must never restore its earlier main-author
+    # completion claim over unresolved current acceptance requirements.
+    approval=read(E/'independent-conversion-approval-review.json')
+    if approval.get('state')!='COMPLETE' or not approval.get('entries') or any(x.get('decision')!='APPROVED' for x in approval['entries']):
+        raise SystemExit('Stage1 closure refused: independent approval is incomplete or conversions require changes.')
+    for entry in approval['entries']:
+        if not entry.get('reviewed_images'):
+            raise SystemExit('Stage1 closure refused: an approval has no reviewed-image evidence.')
+        for image in entry['reviewed_images']:
+            if ref(ROOT/image['path'])!=image:
+                raise SystemExit('Stage1 closure refused: reviewed output changed: '+image['path'])
+    current=read(E/'implementation-ledger.json')
+    pending=[x['id'] for x in current['requirements'] if x['stage']==1 and (x['status']!='COMPLETE' or x['blockers'])]
+    if pending:
+        raise SystemExit('Stage1 closure refused: unresolved acceptance rows: '+', '.join(pending))
     verify.main()
     v=read(E/'stage1-current-authoring-verification.json')
     g=BASE/'equipment/closed-shoulder-fits-v1'

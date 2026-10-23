@@ -1,0 +1,3095 @@
+{
+  "review": "Independent complete bounded weapon state correction review",
+  "scope": "Four unchanged source conversions plus nine recipient fits; offline Stage1 flat equipment-plane proofs only. No game launch, runtime integration, Stage2 advancement or native PSD mechanics certification.",
+  "decision_meaning": "APPROVED means exact reviewed authoring assets and conditional state contract pass this bounded review. Runtime flags, life-stage scaling, recoil and aim overrides still require Stage2 implementation and verification, as explicitly recorded in the source contract.",
+  "supersedes": "The missing native pose-state contract findings for these 13 entries in the initial inventory are resolved for Stage1 authoring by this proof set.",
+  "inputs": [
+    {
+      "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/source-state-contracts.json",
+      "sha256": "3adf3e32271ee7419f235ce9cce1eced314668cc4fe2d06c8fab16c10327cb2e"
+    },
+    {
+      "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/recipient-index.json",
+      "sha256": "d5d622a622402657383d383cc25d20767724bcfc90670d2776c122dbef682b92"
+    },
+    {
+      "path": "tools/prepare_rimworld_weapon_state_proofs.py",
+      "sha256": "e1059f7e4c68ece6963c24cd7bdf491b12bccff770e6cc22b8696819fc1f9612"
+    },
+    {
+      "path": "evidence/limbless-pilot-v1/independent-conversion-approval-review.json",
+      "sha256": "bbd1e37118f5a37dc8ba4844872d260cec322fc27bf9afbfa8245933be6ba2f6"
+    }
+  ],
+  "native_evidence": [
+    {
+      "path": "E:/Tools/REA/work/rimqud-hand-rendering-20261022/Verse.PawnRenderUtility.cs",
+      "sha256": "ecd4daebbcb5449d954f26ece6baaf26522edf91df6547459e70ece39b529a05"
+    },
+    {
+      "path": "E:/Tools/REA/work/rimqud-hand-rendering-20261022/ShowMeYourHands.HandDrawer.cs",
+      "sha256": "86cd800beb6ac89eff806d42437f9565f5d0ddd74f5689c2a7be91bc9dc0bf40"
+    },
+    {
+      "path": "E:/Tools/REA/work/rimqud-hand-rendering-20261022/ShowMeYourHands.PawnRenderer_DrawEquipmentAiming.cs",
+      "sha256": "bce9efcf20925389e92c1da9a55bd83eb07724a5fa0d16cee540445760a7f485"
+    },
+    {
+      "path": "local/limbless-pilot-v1/sources/references/rimworld-weapon-pose/extraction.json",
+      "sha256": "157f826cfda926b37be653152962bad26b9ee5448d5266c5f3ba043a91b10475"
+    },
+    {
+      "path": "local/limbless-pilot-v1/sources/references/rimworld-weapon-pose/royalty-extraction.json",
+      "sha256": "6557ac37b29c2c62c57d753c35057c7a16d5faad573388b4eec91e2c74a84c40"
+    },
+    {
+      "path": "local/limbless-pilot-v1/sources/references/rimworld-weapon-pose/Longsword.png",
+      "sha256": "354435cab7416e253faa2c60994fb2b822e700f8fbbebde0ea72b3b3bf84f5fd"
+    },
+    {
+      "path": "local/limbless-pilot-v1/sources/references/rimworld-weapon-pose/Club.png",
+      "sha256": "18a0075e85d9af7f9258f7baa5beb3f62cd4046ab2cea920b8c543c824473e62"
+    },
+    {
+      "path": "local/limbless-pilot-v1/sources/references/rimworld-weapon-pose/Warhammer.png",
+      "sha256": "129b9baaa72c508f557dac5add02bea24e9b74526557aa3c9eaa35e2b97d309d"
+    }
+  ],
+  "native_assessment": {
+    "code": "Inspected native DrawCarriedWeapon, DrawEquipmentAiming, DrawEquipmentAndApparelExtras, CarryWeaponOpenly and SMYH per-item grip placement. Rest conditional hide, carry 143 N/E/S and 217 W with EqLoc, aim target/override radial .4, and 200<angle<340 flip branch are distinct. No vanilla one/two-hand angle branch inferred.",
+    "axis": "Actually inspected extracted Longsword/Club/Warhammer rasters: handle-to-working-end baseline points east (90 from north). Canonical Qud source rasters point approximately northeast (45.005728 from north). Native -65 and Qud -20.005728 preserve visible bearing in both unflipped and mirrored branches, rather than copying a raw angle.",
+    "grips": "Native analogue main-hand offset establishes reference actor grip position; Qud source primary/support anchors retain their actual handle span. Hammer has two separate actor palms; other items one. Source item beauty contains no actor palm.",
+    "conditions": "Proof frames are adult default examples. Source contracts explicitly retain forced carry/job/duty/lord/component, carrying suppression, life-stage distance factor, target/verb override and recoil obligations; this is a contract review, not a claim these were run in-game."
+  },
+  "entries": [
+    {
+      "kind": "weapon_source_conversion",
+      "item": "vibro-blade",
+      "decision": "APPROVED",
+      "evidence": [
+        {
+          "path": "art/pilot/limbless-v1/weapons/vibro-blade/blender-v4/receipt.json",
+          "sha256": "c14f4820d766fd1c0d9304728d8302c8f7ef84565b8d942108e1a489242913d0",
+          "declared_hash_matches": true,
+          "reuses_prior_pixel_review": true
+        },
+        {
+          "path": "art/pilot/limbless-v1/weapons/vibro-blade/blender-v4/vibro-blade.blend",
+          "sha256": "b15b96e9cc760409157d2beb65f7a1b1872dc208c89baebb186ef02f75d7071e",
+          "declared_hash_matches": true,
+          "reuses_prior_pixel_review": true
+        },
+        {
+          "path": "art/pilot/limbless-v1/weapons/vibro-blade/blender-v4/controls.json",
+          "sha256": "23a9a123dd81c797ed23d9b70ac8fc30e3270ef38b8d47249fd42995daa67f72",
+          "declared_hash_matches": true,
+          "reuses_prior_pixel_review": true
+        },
+        {
+          "path": "art/pilot/limbless-v1/weapons/vibro-blade/blender-v4/source-south.png",
+          "sha256": "0fd39db63b5ea22d2a6f2fcb58dc580d6880534b51ea1c1591f3d6bbaabe62b2",
+          "declared_hash_matches": true,
+          "reuses_prior_pixel_review": true
+        },
+        {
+          "path": "art/pilot/limbless-v1/weapons/vibro-blade/blender-v4/material-primary-source-south.png",
+          "sha256": "0892b8c0a70ffcb521b8232f5e00e5988372ed58ea1f6700ac45aca12a8d013a",
+          "declared_hash_matches": true,
+          "reuses_prior_pixel_review": false
+        },
+        {
+          "path": "art/pilot/limbless-v1/weapons/vibro-blade/blender-v4/material-detail-source-south.png",
+          "sha256": "3ec112f4bb6ba99024dcff875283f3addfb9a61f376799c724d7179e8b0e5ed3",
+          "declared_hash_matches": true,
+          "reuses_prior_pixel_review": false
+        },
+        {
+          "path": "art/pilot/limbless-v1/weapons/vibro-blade/blender-v4/mask-primary-source-south.png",
+          "sha256": "89bb79f4b040a8b8ae5e26bfbc7dbd447eb0856a85a7562fb07ab5ddccd49dd7",
+          "declared_hash_matches": true,
+          "reuses_prior_pixel_review": true
+        },
+        {
+          "path": "art/pilot/limbless-v1/weapons/vibro-blade/blender-v4/mask-detail-source-south.png",
+          "sha256": "5cac846be919ac288cdf2d6d0f1c93dc5a536ac0e6225a2297b9db427f9c1b9c",
+          "declared_hash_matches": true,
+          "reuses_prior_pixel_review": true
+        },
+        {
+          "path": "art/pilot/limbless-v1/weapons/vibro-blade/blender-v4/mask-ownership-source-south.png",
+          "sha256": "af079342f6e3dc9903382a390cc3496d699ff01b44be02235dacd82faccd4154",
+          "declared_hash_matches": true,
+          "reuses_prior_pixel_review": true
+        },
+        {
+          "path": "local/limbless-pilot-v1/sources/references/rimworld-weapon-pose/Longsword.png",
+          "sha256": "354435cab7416e253faa2c60994fb2b822e700f8fbbebde0ea72b3b3bf84f5fd",
+          "declared_hash_matches": true,
+          "reuses_prior_pixel_review": false
+        }
+      ],
+      "reviewed_current_pixels": [
+        {
+          "path": "art/pilot/limbless-v1/weapons/vibro-blade/blender-v4/source-south.png",
+          "sha256": "0fd39db63b5ea22d2a6f2fcb58dc580d6880534b51ea1c1591f3d6bbaabe62b2"
+        },
+        {
+          "path": "local/limbless-pilot-v1/sources/references/rimworld-weapon-pose/Longsword.png",
+          "sha256": "354435cab7416e253faa2c60994fb2b822e700f8fbbebde0ea72b3b3bf84f5fd"
+        }
+      ],
+      "unchanged_component_review": "Canonical beauty and source role/ownership components match seven exact prior independently reviewed hashes per item; prior source-shape/material review reused only for those unchanged components. Current canonical beauty visually rechecked. Editable model references freshly hashed.",
+      "findings": [
+        {
+          "severity": "none",
+          "confidence": "high",
+          "region": "Source shape and roles",
+          "observation": "Long tapered blade, small guard and distinct handle remain intact. Full locked canonical item is retained separately from occluded compositions; primary/detail/ownership masks remain bound to it."
+        },
+        {
+          "severity": "none",
+          "confidence": "high",
+          "region": "Conditional native state contract",
+          "observation": "Rest, drafted carry and target-driven active aim are explicitly distinct; axis calibration and native flip preserve the visible reference bearing. This resolves the former idle/combat-only contract gap."
+        }
+      ],
+      "required_correction": null
+    },
+    {
+      "kind": "weapon_source_conversion",
+      "item": "shillelagh",
+      "decision": "APPROVED",
+      "evidence": [
+        {
+          "path": "art/pilot/limbless-v1/weapons/shillelagh/blender-v4/receipt.json",
+          "sha256": "b6f759e8c7992066d7b0003a5a13efadb5b90282708c16202b4d20a54dfaf072",
+          "declared_hash_matches": true,
+          "reuses_prior_pixel_review": true
+        },
+        {
+          "path": "art/pilot/limbless-v1/weapons/shillelagh/blender-v4/shillelagh.blend",
+          "sha256": "f5cfba5dc864cbc7e1fcdb0042eb6a532961849069a3bc3d6724c548aaa87395",
+          "declared_hash_matches": true,
+          "reuses_prior_pixel_review": true
+        },
+        {
+          "path": "art/pilot/limbless-v1/weapons/shillelagh/blender-v4/controls.json",
+          "sha256": "d71835b47feb327451ad44ef40faf801e1cdacbab8c9d966928740952d6a35ea",
+          "declared_hash_matches": true,
+          "reuses_prior_pixel_review": true
+        },
+        {
+          "path": "art/pilot/limbless-v1/weapons/shillelagh/blender-v4/source-south.png",
+          "sha256": "cbbbf6f8846f010231ed1c65d45c723f06ba8571a3c91f593a9adfcb68310975",
+          "declared_hash_matches": true,
+          "reuses_prior_pixel_review": true
+        },
+        {
+          "path": "art/pilot/limbless-v1/weapons/shillelagh/blender-v4/material-primary-source-south.png",
+          "sha256": "4f4dfd2a9e1d3caad453eb1306c47cd782fe3bb09bf16a557f7c84b2aaa62d06",
+          "declared_hash_matches": true,
+          "reuses_prior_pixel_review": false
+        },
+        {
+          "path": "art/pilot/limbless-v1/weapons/shillelagh/blender-v4/material-detail-source-south.png",
+          "sha256": "eb81d483454df3320c3744944cb4fed54b7c0d78125d97a108d01816a0b926c8",
+          "declared_hash_matches": true,
+          "reuses_prior_pixel_review": false
+        },
+        {
+          "path": "art/pilot/limbless-v1/weapons/shillelagh/blender-v4/mask-primary-source-south.png",
+          "sha256": "0a40b9473d1e9ce6f775aafab19f65a73f99fea674c26e5d595d20dabd7b7373",
+          "declared_hash_matches": true,
+          "reuses_prior_pixel_review": true
+        },
+        {
+          "path": "art/pilot/limbless-v1/weapons/shillelagh/blender-v4/mask-detail-source-south.png",
+          "sha256": "7363d300d229350b80f369a95ed3dc257245dc47a082749707b78d113297841f",
+          "declared_hash_matches": true,
+          "reuses_prior_pixel_review": true
+        },
+        {
+          "path": "art/pilot/limbless-v1/weapons/shillelagh/blender-v4/mask-ownership-source-south.png",
+          "sha256": "d318992f36f29d5a86371b83120b75bb79e8b883fda18cecc9589e2246c94919",
+          "declared_hash_matches": true,
+          "reuses_prior_pixel_review": true
+        },
+        {
+          "path": "local/limbless-pilot-v1/sources/references/rimworld-weapon-pose/Club.png",
+          "sha256": "18a0075e85d9af7f9258f7baa5beb3f62cd4046ab2cea920b8c543c824473e62",
+          "declared_hash_matches": true,
+          "reuses_prior_pixel_review": false
+        }
+      ],
+      "reviewed_current_pixels": [
+        {
+          "path": "art/pilot/limbless-v1/weapons/shillelagh/blender-v4/source-south.png",
+          "sha256": "cbbbf6f8846f010231ed1c65d45c723f06ba8571a3c91f593a9adfcb68310975"
+        },
+        {
+          "path": "local/limbless-pilot-v1/sources/references/rimworld-weapon-pose/Club.png",
+          "sha256": "18a0075e85d9af7f9258f7baa5beb3f62cd4046ab2cea920b8c543c824473e62"
+        }
+      ],
+      "unchanged_component_review": "Canonical beauty and source role/ownership components match seven exact prior independently reviewed hashes per item; prior source-shape/material review reused only for those unchanged components. Current canonical beauty visually rechecked. Editable model references freshly hashed.",
+      "findings": [
+        {
+          "severity": "none",
+          "confidence": "high",
+          "region": "Source shape and roles",
+          "observation": "Rounded knotted club and layered material shading remain intact. Full locked canonical item is retained separately from occluded compositions; primary/detail/ownership masks remain bound to it."
+        },
+        {
+          "severity": "none",
+          "confidence": "high",
+          "region": "Conditional native state contract",
+          "observation": "Rest, drafted carry and target-driven active aim are explicitly distinct; axis calibration and native flip preserve the visible reference bearing. This resolves the former idle/combat-only contract gap."
+        }
+      ],
+      "required_correction": null
+    },
+    {
+      "kind": "weapon_source_conversion",
+      "item": "iron-vinereaper",
+      "decision": "APPROVED",
+      "evidence": [
+        {
+          "path": "art/pilot/limbless-v1/weapons/iron-vinereaper/blender-v4/receipt.json",
+          "sha256": "c73e8d0c97ae9d6ed9d17130c706ea42585bf51d5f456dff1a7fa405625aed9d",
+          "declared_hash_matches": true,
+          "reuses_prior_pixel_review": true
+        },
+        {
+          "path": "art/pilot/limbless-v1/weapons/iron-vinereaper/blender-v4/iron-vinereaper.blend",
+          "sha256": "1bfd1e4e4a5efbfdfb85c29fb41a366fa214db6d87a7baeeae5ab0ebdb07138a",
+          "declared_hash_matches": true,
+          "reuses_prior_pixel_review": true
+        },
+        {
+          "path": "art/pilot/limbless-v1/weapons/iron-vinereaper/blender-v4/controls.json",
+          "sha256": "9bcb677507b7cf91358639b045bf2b2ef25a50dc7010f76d6b5d501cb6985563",
+          "declared_hash_matches": true,
+          "reuses_prior_pixel_review": true
+        },
+        {
+          "path": "art/pilot/limbless-v1/weapons/iron-vinereaper/blender-v4/source-south.png",
+          "sha256": "ee5f8ed3f2b222f035d2dd6b1cd1d4713952f22ba8fbdd6cc7f87befeadd3746",
+          "declared_hash_matches": true,
+          "reuses_prior_pixel_review": true
+        },
+        {
+          "path": "art/pilot/limbless-v1/weapons/iron-vinereaper/blender-v4/material-primary-source-south.png",
+          "sha256": "8e08fd5df346b684dc3b3c8f8f7d053d02e58bdf4aabe86db45ddcb88656d016",
+          "declared_hash_matches": true,
+          "reuses_prior_pixel_review": false
+        },
+        {
+          "path": "art/pilot/limbless-v1/weapons/iron-vinereaper/blender-v4/material-detail-source-south.png",
+          "sha256": "1efcd4048b5e31052814f3c53ef47851e738cd02e98742b0a88a88b4267c460a",
+          "declared_hash_matches": true,
+          "reuses_prior_pixel_review": false
+        },
+        {
+          "path": "art/pilot/limbless-v1/weapons/iron-vinereaper/blender-v4/mask-primary-source-south.png",
+          "sha256": "d452abb11d8d87fe8b164f6b8f07718b4b1b6bd04096bedd8bcdf5ec4ccef94e",
+          "declared_hash_matches": true,
+          "reuses_prior_pixel_review": true
+        },
+        {
+          "path": "art/pilot/limbless-v1/weapons/iron-vinereaper/blender-v4/mask-detail-source-south.png",
+          "sha256": "95c2858532143c4cd23b66b90888d35670f5d0dafffaadcc24ce4461a3311606",
+          "declared_hash_matches": true,
+          "reuses_prior_pixel_review": true
+        },
+        {
+          "path": "art/pilot/limbless-v1/weapons/iron-vinereaper/blender-v4/mask-ownership-source-south.png",
+          "sha256": "5bad42533f6f8c1057d53bdab9356761874ba6bd08ed2ab7870041b42aa09c16",
+          "declared_hash_matches": true,
+          "reuses_prior_pixel_review": true
+        },
+        {
+          "path": "local/limbless-pilot-v1/sources/references/rimworld-weapon-pose/Longsword.png",
+          "sha256": "354435cab7416e253faa2c60994fb2b822e700f8fbbebde0ea72b3b3bf84f5fd",
+          "declared_hash_matches": true,
+          "reuses_prior_pixel_review": false
+        }
+      ],
+      "reviewed_current_pixels": [
+        {
+          "path": "art/pilot/limbless-v1/weapons/iron-vinereaper/blender-v4/source-south.png",
+          "sha256": "ee5f8ed3f2b222f035d2dd6b1cd1d4713952f22ba8fbdd6cc7f87befeadd3746"
+        },
+        {
+          "path": "local/limbless-pilot-v1/sources/references/rimworld-weapon-pose/Longsword.png",
+          "sha256": "354435cab7416e253faa2c60994fb2b822e700f8fbbebde0ea72b3b3bf84f5fd"
+        }
+      ],
+      "unchanged_component_review": "Canonical beauty and source role/ownership components match seven exact prior independently reviewed hashes per item; prior source-shape/material review reused only for those unchanged components. Current canonical beauty visually rechecked. Editable model references freshly hashed.",
+      "findings": [
+        {
+          "severity": "none",
+          "confidence": "high",
+          "region": "Source shape and roles",
+          "observation": "Forked working end and continuous handle remain intact. Full locked canonical item is retained separately from occluded compositions; primary/detail/ownership masks remain bound to it."
+        },
+        {
+          "severity": "none",
+          "confidence": "high",
+          "region": "Conditional native state contract",
+          "observation": "Rest, drafted carry and target-driven active aim are explicitly distinct; axis calibration and native flip preserve the visible reference bearing. This resolves the former idle/combat-only contract gap."
+        }
+      ],
+      "required_correction": null
+    },
+    {
+      "kind": "weapon_source_conversion",
+      "item": "steel-war-hammer-two-handed",
+      "decision": "APPROVED",
+      "evidence": [
+        {
+          "path": "art/pilot/limbless-v1/weapons/steel-war-hammer-two-handed/blender-v1/receipt.json",
+          "sha256": "d4380b429e3a0a007c5a46d0e363463bde3cef7e1c41b1790ee63cace0288c3f",
+          "declared_hash_matches": true,
+          "reuses_prior_pixel_review": true
+        },
+        {
+          "path": "art/pilot/limbless-v1/weapons/steel-war-hammer-two-handed/blender-v1/steel-war-hammer-two-handed.blend",
+          "sha256": "5549800f517680d6243ee76f0eb82a07544550a7d60ba7246e34397ad538ac0e",
+          "declared_hash_matches": true,
+          "reuses_prior_pixel_review": true
+        },
+        {
+          "path": "art/pilot/limbless-v1/weapons/steel-war-hammer-two-handed/blender-v1/controls.json",
+          "sha256": "edf9e35d5e4dfe1ea3c82d232e6ff125abe7dd0d24f7c1f2c0b08a04b4aa04cf",
+          "declared_hash_matches": true,
+          "reuses_prior_pixel_review": true
+        },
+        {
+          "path": "art/pilot/limbless-v1/weapons/steel-war-hammer-two-handed/blender-v1/source-south.png",
+          "sha256": "3fa1a9a43e50ebd5b3e9ce144519a496f0526a4c1af230fc70ceec6be0db0b77",
+          "declared_hash_matches": true,
+          "reuses_prior_pixel_review": true
+        },
+        {
+          "path": "art/pilot/limbless-v1/weapons/steel-war-hammer-two-handed/blender-v1/material-primary-source-south.png",
+          "sha256": "e1a89c4198feb09a29e254a330bb5d12aed1123c1c5e7053a7aa9aa13947b8eb",
+          "declared_hash_matches": true,
+          "reuses_prior_pixel_review": false
+        },
+        {
+          "path": "art/pilot/limbless-v1/weapons/steel-war-hammer-two-handed/blender-v1/material-detail-source-south.png",
+          "sha256": "db4889b5b01786c0010529033f9a99d4741c94248fdbd86818f7899c76b192ae",
+          "declared_hash_matches": true,
+          "reuses_prior_pixel_review": false
+        },
+        {
+          "path": "art/pilot/limbless-v1/weapons/steel-war-hammer-two-handed/blender-v1/mask-primary-source-south.png",
+          "sha256": "71347b6407d4757fcebcf616c57c91c5eaefc2d672ef20269fee8bd7cfeba5fe",
+          "declared_hash_matches": true,
+          "reuses_prior_pixel_review": true
+        },
+        {
+          "path": "art/pilot/limbless-v1/weapons/steel-war-hammer-two-handed/blender-v1/mask-detail-source-south.png",
+          "sha256": "3969d1f220dd7616f0c49b605fb70aa525aee15ffdacb06a5f71ab284448c949",
+          "declared_hash_matches": true,
+          "reuses_prior_pixel_review": true
+        },
+        {
+          "path": "art/pilot/limbless-v1/weapons/steel-war-hammer-two-handed/blender-v1/mask-ownership-source-south.png",
+          "sha256": "d4bf371dafa6974c1010fdc4b6319dc0c1e908a8877b3a6f0ea5113fdce710df",
+          "declared_hash_matches": true,
+          "reuses_prior_pixel_review": true
+        },
+        {
+          "path": "local/limbless-pilot-v1/sources/references/rimworld-weapon-pose/Warhammer.png",
+          "sha256": "129b9baaa72c508f557dac5add02bea24e9b74526557aa3c9eaa35e2b97d309d",
+          "declared_hash_matches": true,
+          "reuses_prior_pixel_review": false
+        }
+      ],
+      "reviewed_current_pixels": [
+        {
+          "path": "art/pilot/limbless-v1/weapons/steel-war-hammer-two-handed/blender-v1/source-south.png",
+          "sha256": "3fa1a9a43e50ebd5b3e9ce144519a496f0526a4c1af230fc70ceec6be0db0b77"
+        },
+        {
+          "path": "local/limbless-pilot-v1/sources/references/rimworld-weapon-pose/Warhammer.png",
+          "sha256": "129b9baaa72c508f557dac5add02bea24e9b74526557aa3c9eaa35e2b97d309d"
+        }
+      ],
+      "unchanged_component_review": "Canonical beauty and source role/ownership components match seven exact prior independently reviewed hashes per item; prior source-shape/material review reused only for those unchanged components. Current canonical beauty visually rechecked. Editable model references freshly hashed.",
+      "findings": [
+        {
+          "severity": "none",
+          "confidence": "high",
+          "region": "Source shape and roles",
+          "observation": "Broad asymmetric hammer head and long two-grip shaft remain intact. Full locked canonical item is retained separately from occluded compositions; primary/detail/ownership masks remain bound to it."
+        },
+        {
+          "severity": "none",
+          "confidence": "high",
+          "region": "Conditional native state contract",
+          "observation": "Rest, drafted carry and target-driven active aim are explicitly distinct; axis calibration and native flip preserve the visible reference bearing. This resolves the former idle/combat-only contract gap."
+        }
+      ],
+      "required_correction": null
+    },
+    {
+      "kind": "weapon_recipient_fit",
+      "recipient": "human-male-thin",
+      "item": "iron-vinereaper",
+      "decision": "APPROVED",
+      "reviewed_full_frames": [
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-thin/iron-vinereaper/rest-south.png",
+          "sha256": "50b5bb298694de0412624510ac8e0252fb0f5abc8c97329ac65d52fc55fc8375",
+          "state": "rest",
+          "facing": "south",
+          "depth": "near",
+          "hand_count": 0
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-thin/iron-vinereaper/rest-east.png",
+          "sha256": "4f7f6b9d705077eabd44fc30a9cad9731f8a3f3c962d22dd7d31ed7bd1d11e4a",
+          "state": "rest",
+          "facing": "east",
+          "depth": "near",
+          "hand_count": 0
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-thin/iron-vinereaper/rest-north.png",
+          "sha256": "05ad31d0222506472fe64b76c17f4151e01e0a4e5b4a082cbb44bf9be4dcd074",
+          "state": "rest",
+          "facing": "north",
+          "depth": "far",
+          "hand_count": 0
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-thin/iron-vinereaper/rest-west.png",
+          "sha256": "2b30578dcb1f998398ec7818f4da0d17fe1e6fe04d459bd56085b0e0e33e4936",
+          "state": "rest",
+          "facing": "west",
+          "depth": "far",
+          "hand_count": 0
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-thin/iron-vinereaper/drafted-carry-south.png",
+          "sha256": "67fbcfcb751c0390e4fb2ce64bc67c37e8d25dd86e735311581551ebe84cffab",
+          "state": "drafted-carry",
+          "facing": "south",
+          "depth": "near",
+          "hand_count": 1
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-thin/iron-vinereaper/drafted-carry-east.png",
+          "sha256": "a88c038a7b5a18f05c3c4444bdaa95ebae761010d12bfc1c56f123514c5847e0",
+          "state": "drafted-carry",
+          "facing": "east",
+          "depth": "near",
+          "hand_count": 1
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-thin/iron-vinereaper/drafted-carry-north.png",
+          "sha256": "8a6c3fc264941673114b118dd83e3d3ba9741abf8b4ec39c357e9f2228857d7d",
+          "state": "drafted-carry",
+          "facing": "north",
+          "depth": "far",
+          "hand_count": 1
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-thin/iron-vinereaper/drafted-carry-west.png",
+          "sha256": "8f46db94088afe0abf529cccb980e1d30c937475251b2dd7a2704438e346ac70",
+          "state": "drafted-carry",
+          "facing": "west",
+          "depth": "far",
+          "hand_count": 1
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-thin/iron-vinereaper/active-aim-south.png",
+          "sha256": "ed790a61f82cc121a7133878cc970a48ca48159fd835f4754cf995d8f9186775",
+          "state": "active-aim",
+          "facing": "south",
+          "depth": "near",
+          "hand_count": 1
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-thin/iron-vinereaper/active-aim-east.png",
+          "sha256": "d39f1fb40873d97df288655f6b4e5414451c5d99bb7bd6fcbe376f3a74550673",
+          "state": "active-aim",
+          "facing": "east",
+          "depth": "near",
+          "hand_count": 1
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-thin/iron-vinereaper/active-aim-north.png",
+          "sha256": "2bd9ae6c2f40a2d457f6be788c9cf7f95793a138d4277d42eb751474f5ce3062",
+          "state": "active-aim",
+          "facing": "north",
+          "depth": "far",
+          "hand_count": 1
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-thin/iron-vinereaper/active-aim-west.png",
+          "sha256": "5a6dd6628fa32be8b7235959a8f2170494297b8d711e536bbc09490df0cbdae1",
+          "state": "active-aim",
+          "facing": "west",
+          "depth": "far",
+          "hand_count": 1
+        }
+      ],
+      "reviewed_sheets": [
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-thin/iron-vinereaper/state-views.png",
+          "sha256": "a9f211b51f243b1e1f20d5cc22afee2178b1d38e9e3d578e9bc69e1ee76298f7"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-thin/iron-vinereaper/small-states.png",
+          "sha256": "70489adfd8023fd77a415e51ff0e76f5b0063eb6a30f5af3d33cd21a86fdc9b2"
+        }
+      ],
+      "component_inventory": [
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-thin/iron-vinereaper/active-aim-east.png",
+          "sha256": "d39f1fb40873d97df288655f6b4e5414451c5d99bb7bd6fcbe376f3a74550673"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-thin/iron-vinereaper/active-aim-east.psd",
+          "sha256": "e098edf2c719ddd58b03077e1338047d8997689be507f80a466d3c7f9f8646be"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-thin/iron-vinereaper/active-aim-north.png",
+          "sha256": "2bd9ae6c2f40a2d457f6be788c9cf7f95793a138d4277d42eb751474f5ce3062"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-thin/iron-vinereaper/active-aim-north.psd",
+          "sha256": "a7a196297273c81b88e7644db2a58fc1531e210432cd6af2bafea791eb6bf5da"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-thin/iron-vinereaper/active-aim-south.png",
+          "sha256": "ed790a61f82cc121a7133878cc970a48ca48159fd835f4754cf995d8f9186775"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-thin/iron-vinereaper/active-aim-south.psd",
+          "sha256": "45a4883c84b703cf93da4471640d5da73e50ccdc8a5e1feacd66702b7c69e6cc"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-thin/iron-vinereaper/active-aim-west.png",
+          "sha256": "5a6dd6628fa32be8b7235959a8f2170494297b8d711e536bbc09490df0cbdae1"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-thin/iron-vinereaper/active-aim-west.psd",
+          "sha256": "a4c543533dd1f115878df4f2a7768ada0ac2ffe6f91ba9fac5f3bfba83602dfe"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-thin/iron-vinereaper/controls.json",
+          "sha256": "3af75391ab3371b58ab798aeda3678c0e3fe9600be81fcba480afd74169224c8"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-thin/iron-vinereaper/drafted-carry-east.png",
+          "sha256": "a88c038a7b5a18f05c3c4444bdaa95ebae761010d12bfc1c56f123514c5847e0"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-thin/iron-vinereaper/drafted-carry-east.psd",
+          "sha256": "95d8fb20c6cdaa190d58778b317af417fd62efe77c51f9102d3b35284792c56d"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-thin/iron-vinereaper/drafted-carry-north.png",
+          "sha256": "8a6c3fc264941673114b118dd83e3d3ba9741abf8b4ec39c357e9f2228857d7d"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-thin/iron-vinereaper/drafted-carry-north.psd",
+          "sha256": "a69142b5f295fa71e8b5b701ae98da40d52dde02b063b2a26660ebdf5ff3b989"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-thin/iron-vinereaper/drafted-carry-south.png",
+          "sha256": "67fbcfcb751c0390e4fb2ce64bc67c37e8d25dd86e735311581551ebe84cffab"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-thin/iron-vinereaper/drafted-carry-south.psd",
+          "sha256": "d5eeecf81781084074d600ccdbfd41fe6b8d0c8a3ca76495fbd29f469dc26a79"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-thin/iron-vinereaper/drafted-carry-west.png",
+          "sha256": "8f46db94088afe0abf529cccb980e1d30c937475251b2dd7a2704438e346ac70"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-thin/iron-vinereaper/drafted-carry-west.psd",
+          "sha256": "8ce5862b8c8ed6289f5fab84ec76871fe052f6bc856beee577ddda3e01e24237"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-thin/iron-vinereaper/reopened-active-aim-east.png",
+          "sha256": "d39f1fb40873d97df288655f6b4e5414451c5d99bb7bd6fcbe376f3a74550673"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-thin/iron-vinereaper/reopened-active-aim-north.png",
+          "sha256": "2bd9ae6c2f40a2d457f6be788c9cf7f95793a138d4277d42eb751474f5ce3062"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-thin/iron-vinereaper/reopened-active-aim-south.png",
+          "sha256": "ed790a61f82cc121a7133878cc970a48ca48159fd835f4754cf995d8f9186775"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-thin/iron-vinereaper/reopened-active-aim-west.png",
+          "sha256": "5a6dd6628fa32be8b7235959a8f2170494297b8d711e536bbc09490df0cbdae1"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-thin/iron-vinereaper/reopened-drafted-carry-east.png",
+          "sha256": "a88c038a7b5a18f05c3c4444bdaa95ebae761010d12bfc1c56f123514c5847e0"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-thin/iron-vinereaper/reopened-drafted-carry-north.png",
+          "sha256": "8a6c3fc264941673114b118dd83e3d3ba9741abf8b4ec39c357e9f2228857d7d"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-thin/iron-vinereaper/reopened-drafted-carry-south.png",
+          "sha256": "67fbcfcb751c0390e4fb2ce64bc67c37e8d25dd86e735311581551ebe84cffab"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-thin/iron-vinereaper/reopened-drafted-carry-west.png",
+          "sha256": "8f46db94088afe0abf529cccb980e1d30c937475251b2dd7a2704438e346ac70"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-thin/iron-vinereaper/reopened-rest-east.png",
+          "sha256": "4f7f6b9d705077eabd44fc30a9cad9731f8a3f3c962d22dd7d31ed7bd1d11e4a"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-thin/iron-vinereaper/reopened-rest-north.png",
+          "sha256": "05ad31d0222506472fe64b76c17f4151e01e0a4e5b4a082cbb44bf9be4dcd074"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-thin/iron-vinereaper/reopened-rest-south.png",
+          "sha256": "50b5bb298694de0412624510ac8e0252fb0f5abc8c97329ac65d52fc55fc8375"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-thin/iron-vinereaper/reopened-rest-west.png",
+          "sha256": "2b30578dcb1f998398ec7818f4da0d17fe1e6fe04d459bd56085b0e0e33e4936"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-thin/iron-vinereaper/rest-east.png",
+          "sha256": "4f7f6b9d705077eabd44fc30a9cad9731f8a3f3c962d22dd7d31ed7bd1d11e4a"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-thin/iron-vinereaper/rest-east.psd",
+          "sha256": "b4c739ff210133577cebf9439a11fbc11d9714f454fcc9329e6a4edcee83109a"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-thin/iron-vinereaper/rest-north.png",
+          "sha256": "05ad31d0222506472fe64b76c17f4151e01e0a4e5b4a082cbb44bf9be4dcd074"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-thin/iron-vinereaper/rest-north.psd",
+          "sha256": "3c6223d4a3656eb31e6380de5dc15368cda1ab085155998c07e38f0704d24624"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-thin/iron-vinereaper/rest-south.png",
+          "sha256": "50b5bb298694de0412624510ac8e0252fb0f5abc8c97329ac65d52fc55fc8375"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-thin/iron-vinereaper/rest-south.psd",
+          "sha256": "02f9a64a89f82a89e3d829329e36ebb974cf513889999a84d83dc11da211d4b1"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-thin/iron-vinereaper/rest-west.png",
+          "sha256": "2b30578dcb1f998398ec7818f4da0d17fe1e6fe04d459bd56085b0e0e33e4936"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-thin/iron-vinereaper/rest-west.psd",
+          "sha256": "7d8a4a4cff6608a89139280b7447ee4c3a7f6129c07a08dcd4f0e4bfb59bd3fc"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-thin/iron-vinereaper/small-states.png",
+          "sha256": "70489adfd8023fd77a415e51ff0e76f5b0063eb6a30f5af3d33cd21a86fdc9b2"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-thin/iron-vinereaper/state-views.png",
+          "sha256": "a9f211b51f243b1e1f20d5cc22afee2178b1d38e9e3d578e9bc69e1ee76298f7"
+        }
+      ],
+      "findings": [
+        {
+          "severity": "none",
+          "confidence": "high",
+          "region": "Rest / carry / aim",
+          "observation": "All four ordinary-rest frames have no weapon or weapon palms. Carry has the shallow source-calibrated native bearing; cardinal active-aim examples change bearing and location coherently. No clipping at the full canvas edges."
+        },
+        {
+          "severity": "none",
+          "confidence": "high",
+          "region": "Grip/contact and depth",
+          "observation": "Single palm remains centered on the handle in near views; far contact is occluded by original body silhouette. S/E near and N/W far are consistently represented; complete hidden item remains retained in the PSD recipe and unchanged canonical source."
+        },
+        {
+          "severity": "none",
+          "confidence": "high",
+          "region": "Recipient and intended size",
+          "observation": "Human body silhouette remains recognizable and unchanged by the weapon proof. Source weapon silhouette and main/support contact survive small-size inspection where exposed. Wider recipients legitimately obscure more of the far item; complete invisibility in stocky north carry is body occlusion, not deletion."
+        }
+      ],
+      "required_correction": null,
+      "limits": "All 12 original 1280 PNGs and full/small sheets visually inspected. PSD/reopened files inventoried with exact hashes; native readback mechanics and full source preservation audit owned separately by parent."
+    },
+    {
+      "kind": "weapon_recipient_fit",
+      "recipient": "human-male-standard",
+      "item": "iron-vinereaper",
+      "decision": "APPROVED",
+      "reviewed_full_frames": [
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/iron-vinereaper/rest-south.png",
+          "sha256": "8112be1cbd522c92dc67da39b0133ffd3d386433d996f08bf95d90400a4df212",
+          "state": "rest",
+          "facing": "south",
+          "depth": "near",
+          "hand_count": 0
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/iron-vinereaper/rest-east.png",
+          "sha256": "d22fb18ebb43375389749d0f2d94397add3ad9ac530de2bdce92fae32476a8df",
+          "state": "rest",
+          "facing": "east",
+          "depth": "near",
+          "hand_count": 0
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/iron-vinereaper/rest-north.png",
+          "sha256": "ec7476f2b1b32343d5f0537bf264aea906745011704f8b315043df0abf34fc63",
+          "state": "rest",
+          "facing": "north",
+          "depth": "far",
+          "hand_count": 0
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/iron-vinereaper/rest-west.png",
+          "sha256": "26f2eb82a2bd28166c3a5d719cf8c427690acccab6c9876988740accd5dec264",
+          "state": "rest",
+          "facing": "west",
+          "depth": "far",
+          "hand_count": 0
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/iron-vinereaper/drafted-carry-south.png",
+          "sha256": "99c28b2943e56ca744aaa5358476ce8218d689c9798b0a810883d0f97127f8a6",
+          "state": "drafted-carry",
+          "facing": "south",
+          "depth": "near",
+          "hand_count": 1
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/iron-vinereaper/drafted-carry-east.png",
+          "sha256": "11f5e33b612bef4d7a11dee544c9788f48740ae0e4eb5f7068af56eed1cbc7c9",
+          "state": "drafted-carry",
+          "facing": "east",
+          "depth": "near",
+          "hand_count": 1
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/iron-vinereaper/drafted-carry-north.png",
+          "sha256": "63d48d54a238290971bd24d0bb02d134f3b47594d09478d50f52492753c31249",
+          "state": "drafted-carry",
+          "facing": "north",
+          "depth": "far",
+          "hand_count": 1
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/iron-vinereaper/drafted-carry-west.png",
+          "sha256": "d8113a68e545668604fe82fb7cc59ee9d839883c898e4bce77e4f6c17b233379",
+          "state": "drafted-carry",
+          "facing": "west",
+          "depth": "far",
+          "hand_count": 1
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/iron-vinereaper/active-aim-south.png",
+          "sha256": "9cb654cc03126e0aa3d121056de23d3adae133861a0e42c000d5750be8d32080",
+          "state": "active-aim",
+          "facing": "south",
+          "depth": "near",
+          "hand_count": 1
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/iron-vinereaper/active-aim-east.png",
+          "sha256": "b1fd05e497f85d9b7a3b652584c59de85c98f5cfebf071cbe1d56509f27d278f",
+          "state": "active-aim",
+          "facing": "east",
+          "depth": "near",
+          "hand_count": 1
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/iron-vinereaper/active-aim-north.png",
+          "sha256": "38041a29e7bfec78dd61d97a1f0bcdb60859a17221410d4c81706e76ecac9f42",
+          "state": "active-aim",
+          "facing": "north",
+          "depth": "far",
+          "hand_count": 1
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/iron-vinereaper/active-aim-west.png",
+          "sha256": "ec0d29fb5dbcd9591decaba005918ad6acc86282653c4be9252df855e98d2b5f",
+          "state": "active-aim",
+          "facing": "west",
+          "depth": "far",
+          "hand_count": 1
+        }
+      ],
+      "reviewed_sheets": [
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/iron-vinereaper/state-views.png",
+          "sha256": "de511b2338d852f7a6535978a280b5dbc8a9b84df64efbb70c8af054c4cffed1"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/iron-vinereaper/small-states.png",
+          "sha256": "991e133556551a425d1b08ddf62069eaf095f5516d7b048f95c56f8f33d82bc0"
+        }
+      ],
+      "component_inventory": [
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/iron-vinereaper/active-aim-east.png",
+          "sha256": "b1fd05e497f85d9b7a3b652584c59de85c98f5cfebf071cbe1d56509f27d278f"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/iron-vinereaper/active-aim-east.psd",
+          "sha256": "9dac6a99740a48c62c7ab7454dbddbefcb60c6bbe340c6b096c45090195ba1dc"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/iron-vinereaper/active-aim-north.png",
+          "sha256": "38041a29e7bfec78dd61d97a1f0bcdb60859a17221410d4c81706e76ecac9f42"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/iron-vinereaper/active-aim-north.psd",
+          "sha256": "4f8c80d6ee4fa845fb94f3378a529ed4b964bb51a30b71728b9c7367bf363ad1"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/iron-vinereaper/active-aim-south.png",
+          "sha256": "9cb654cc03126e0aa3d121056de23d3adae133861a0e42c000d5750be8d32080"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/iron-vinereaper/active-aim-south.psd",
+          "sha256": "ec4149d1bdd9aefc44cd37c65a479b4362576abba243d8dbc13116afaf28c592"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/iron-vinereaper/active-aim-west.png",
+          "sha256": "ec0d29fb5dbcd9591decaba005918ad6acc86282653c4be9252df855e98d2b5f"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/iron-vinereaper/active-aim-west.psd",
+          "sha256": "0ab2d0e0eb4fdcc00bfbddd6d62934fe9dc93d661f9d305ac46adb9744203280"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/iron-vinereaper/controls.json",
+          "sha256": "58e0c8e66793d8b56caf7bf61c9fd08e20f302001821602bd91aed7117dfb235"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/iron-vinereaper/drafted-carry-east.png",
+          "sha256": "11f5e33b612bef4d7a11dee544c9788f48740ae0e4eb5f7068af56eed1cbc7c9"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/iron-vinereaper/drafted-carry-east.psd",
+          "sha256": "3fa724b2ae9769fb0dbb3f1846bd4daee34c87589278c909f58ef5fd88e62611"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/iron-vinereaper/drafted-carry-north.png",
+          "sha256": "63d48d54a238290971bd24d0bb02d134f3b47594d09478d50f52492753c31249"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/iron-vinereaper/drafted-carry-north.psd",
+          "sha256": "4bad8ed1e4543cefde200a048dcc865381d8a64562d77b3a6d15104981b1e998"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/iron-vinereaper/drafted-carry-south.png",
+          "sha256": "99c28b2943e56ca744aaa5358476ce8218d689c9798b0a810883d0f97127f8a6"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/iron-vinereaper/drafted-carry-south.psd",
+          "sha256": "83f1710f2e636e3dddba03e4a7a9c03eaa76e4e9e8a996177b95f7c137f81461"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/iron-vinereaper/drafted-carry-west.png",
+          "sha256": "d8113a68e545668604fe82fb7cc59ee9d839883c898e4bce77e4f6c17b233379"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/iron-vinereaper/drafted-carry-west.psd",
+          "sha256": "fdc6bdf737d547c7befa05dbf9a4d9008a7ba7acc20d941883163db8d53195c4"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/iron-vinereaper/reopened-active-aim-east.png",
+          "sha256": "b1fd05e497f85d9b7a3b652584c59de85c98f5cfebf071cbe1d56509f27d278f"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/iron-vinereaper/reopened-active-aim-north.png",
+          "sha256": "38041a29e7bfec78dd61d97a1f0bcdb60859a17221410d4c81706e76ecac9f42"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/iron-vinereaper/reopened-active-aim-south.png",
+          "sha256": "9cb654cc03126e0aa3d121056de23d3adae133861a0e42c000d5750be8d32080"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/iron-vinereaper/reopened-active-aim-west.png",
+          "sha256": "ec0d29fb5dbcd9591decaba005918ad6acc86282653c4be9252df855e98d2b5f"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/iron-vinereaper/reopened-drafted-carry-east.png",
+          "sha256": "11f5e33b612bef4d7a11dee544c9788f48740ae0e4eb5f7068af56eed1cbc7c9"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/iron-vinereaper/reopened-drafted-carry-north.png",
+          "sha256": "63d48d54a238290971bd24d0bb02d134f3b47594d09478d50f52492753c31249"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/iron-vinereaper/reopened-drafted-carry-south.png",
+          "sha256": "99c28b2943e56ca744aaa5358476ce8218d689c9798b0a810883d0f97127f8a6"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/iron-vinereaper/reopened-drafted-carry-west.png",
+          "sha256": "d8113a68e545668604fe82fb7cc59ee9d839883c898e4bce77e4f6c17b233379"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/iron-vinereaper/reopened-rest-east.png",
+          "sha256": "d22fb18ebb43375389749d0f2d94397add3ad9ac530de2bdce92fae32476a8df"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/iron-vinereaper/reopened-rest-north.png",
+          "sha256": "ec7476f2b1b32343d5f0537bf264aea906745011704f8b315043df0abf34fc63"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/iron-vinereaper/reopened-rest-south.png",
+          "sha256": "8112be1cbd522c92dc67da39b0133ffd3d386433d996f08bf95d90400a4df212"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/iron-vinereaper/reopened-rest-west.png",
+          "sha256": "26f2eb82a2bd28166c3a5d719cf8c427690acccab6c9876988740accd5dec264"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/iron-vinereaper/rest-east.png",
+          "sha256": "d22fb18ebb43375389749d0f2d94397add3ad9ac530de2bdce92fae32476a8df"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/iron-vinereaper/rest-east.psd",
+          "sha256": "d825b5f447dc3ebcb37421032f438170ad2b79ad2ac7af469b8e426fa78a3cfb"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/iron-vinereaper/rest-north.png",
+          "sha256": "ec7476f2b1b32343d5f0537bf264aea906745011704f8b315043df0abf34fc63"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/iron-vinereaper/rest-north.psd",
+          "sha256": "b040ba720a0db3d32e97e759fa4492ac15ac048b7d376931229f875ca53cde50"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/iron-vinereaper/rest-south.png",
+          "sha256": "8112be1cbd522c92dc67da39b0133ffd3d386433d996f08bf95d90400a4df212"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/iron-vinereaper/rest-south.psd",
+          "sha256": "383b5122bb17a2b2f3305f92736603398d468489de4d9f4b5f5483551eef0470"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/iron-vinereaper/rest-west.png",
+          "sha256": "26f2eb82a2bd28166c3a5d719cf8c427690acccab6c9876988740accd5dec264"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/iron-vinereaper/rest-west.psd",
+          "sha256": "56520ea957c14a93259e01b0d90e98b51b00d3f12193505e421f7bac6a44e98a"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/iron-vinereaper/small-states.png",
+          "sha256": "991e133556551a425d1b08ddf62069eaf095f5516d7b048f95c56f8f33d82bc0"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/iron-vinereaper/state-views.png",
+          "sha256": "de511b2338d852f7a6535978a280b5dbc8a9b84df64efbb70c8af054c4cffed1"
+        }
+      ],
+      "findings": [
+        {
+          "severity": "none",
+          "confidence": "high",
+          "region": "Rest / carry / aim",
+          "observation": "All four ordinary-rest frames have no weapon or weapon palms. Carry has the shallow source-calibrated native bearing; cardinal active-aim examples change bearing and location coherently. No clipping at the full canvas edges."
+        },
+        {
+          "severity": "none",
+          "confidence": "high",
+          "region": "Grip/contact and depth",
+          "observation": "Single palm remains centered on the handle in near views; far contact is occluded by original body silhouette. S/E near and N/W far are consistently represented; complete hidden item remains retained in the PSD recipe and unchanged canonical source."
+        },
+        {
+          "severity": "none",
+          "confidence": "high",
+          "region": "Recipient and intended size",
+          "observation": "Human body silhouette remains recognizable and unchanged by the weapon proof. Source weapon silhouette and main/support contact survive small-size inspection where exposed. Wider recipients legitimately obscure more of the far item; complete invisibility in stocky north carry is body occlusion, not deletion."
+        }
+      ],
+      "required_correction": null,
+      "limits": "All 12 original 1280 PNGs and full/small sheets visually inspected. PSD/reopened files inventoried with exact hashes; native readback mechanics and full source preservation audit owned separately by parent."
+    },
+    {
+      "kind": "weapon_recipient_fit",
+      "recipient": "human-female-standard",
+      "item": "iron-vinereaper",
+      "decision": "APPROVED",
+      "reviewed_full_frames": [
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-standard/iron-vinereaper/rest-south.png",
+          "sha256": "c92f7a2ab2c157b2d2f13280ada5805fbce4b056e2f6bda613e8ad8c145d3a30",
+          "state": "rest",
+          "facing": "south",
+          "depth": "near",
+          "hand_count": 0
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-standard/iron-vinereaper/rest-east.png",
+          "sha256": "52dc66ff4039724fef520705c2d482606df909a330a410cd9c9ec642630c4027",
+          "state": "rest",
+          "facing": "east",
+          "depth": "near",
+          "hand_count": 0
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-standard/iron-vinereaper/rest-north.png",
+          "sha256": "7029bb85d295e5bd46261f3094840adf23e0f61be83b199b5b5fafb6e1c0820f",
+          "state": "rest",
+          "facing": "north",
+          "depth": "far",
+          "hand_count": 0
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-standard/iron-vinereaper/rest-west.png",
+          "sha256": "4ab029ef347aded0aa01d79786cafb6ed7ad2362797bf95c68871a6f144b36b5",
+          "state": "rest",
+          "facing": "west",
+          "depth": "far",
+          "hand_count": 0
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-standard/iron-vinereaper/drafted-carry-south.png",
+          "sha256": "ba0c269c740545d91878956d1fd848658062866978249ce629b2989b7d4e21b6",
+          "state": "drafted-carry",
+          "facing": "south",
+          "depth": "near",
+          "hand_count": 1
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-standard/iron-vinereaper/drafted-carry-east.png",
+          "sha256": "bd3e53959ceb049ba4b8dd409f579095b51a2bf73e272cdfb3e91dadf86d51d1",
+          "state": "drafted-carry",
+          "facing": "east",
+          "depth": "near",
+          "hand_count": 1
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-standard/iron-vinereaper/drafted-carry-north.png",
+          "sha256": "6ef6b7216906f9808c53800fec3352a668d37ebd9f8a6c7e3c6da3acffceffe7",
+          "state": "drafted-carry",
+          "facing": "north",
+          "depth": "far",
+          "hand_count": 1
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-standard/iron-vinereaper/drafted-carry-west.png",
+          "sha256": "0537d96f353d7c53c6ec3a63dee4a28ff4970f2814c22c695e81f4b278055b4a",
+          "state": "drafted-carry",
+          "facing": "west",
+          "depth": "far",
+          "hand_count": 1
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-standard/iron-vinereaper/active-aim-south.png",
+          "sha256": "d3c068ba57a576cdb56d92962a15b37362990d777a676530e398255948aba6c2",
+          "state": "active-aim",
+          "facing": "south",
+          "depth": "near",
+          "hand_count": 1
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-standard/iron-vinereaper/active-aim-east.png",
+          "sha256": "1f06757d39c3177a6c42e5e5d3845f45388ec9c875f3db76eb798b2dc22910d6",
+          "state": "active-aim",
+          "facing": "east",
+          "depth": "near",
+          "hand_count": 1
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-standard/iron-vinereaper/active-aim-north.png",
+          "sha256": "9933a2fbbb0d3d4bf4ce4815f44fa8c964d8417ca2238870e478b71b19cab2ee",
+          "state": "active-aim",
+          "facing": "north",
+          "depth": "far",
+          "hand_count": 1
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-standard/iron-vinereaper/active-aim-west.png",
+          "sha256": "c41e870e002a3e9085cc4681d1ea434eb466deca65e1af31876af20f9862e271",
+          "state": "active-aim",
+          "facing": "west",
+          "depth": "far",
+          "hand_count": 1
+        }
+      ],
+      "reviewed_sheets": [
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-standard/iron-vinereaper/state-views.png",
+          "sha256": "8b36cdb71a11fab099e51c0abab4bec8918b03d91d3417656f581ecf114e5067"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-standard/iron-vinereaper/small-states.png",
+          "sha256": "ed2302f7a2990b4071b923e7f28b1730a574fc4ee8b6fc488544e44e40a57873"
+        }
+      ],
+      "component_inventory": [
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-standard/iron-vinereaper/active-aim-east.png",
+          "sha256": "1f06757d39c3177a6c42e5e5d3845f45388ec9c875f3db76eb798b2dc22910d6"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-standard/iron-vinereaper/active-aim-east.psd",
+          "sha256": "c4e5b1133dc125ebb33424b13b356d51a0a896f7c1817616c497e5cf068d7230"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-standard/iron-vinereaper/active-aim-north.png",
+          "sha256": "9933a2fbbb0d3d4bf4ce4815f44fa8c964d8417ca2238870e478b71b19cab2ee"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-standard/iron-vinereaper/active-aim-north.psd",
+          "sha256": "e88f94a957d6e616c7b541dfd761713699a9635c7a4c912f1d857e52fd9f4ceb"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-standard/iron-vinereaper/active-aim-south.png",
+          "sha256": "d3c068ba57a576cdb56d92962a15b37362990d777a676530e398255948aba6c2"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-standard/iron-vinereaper/active-aim-south.psd",
+          "sha256": "286bea4617638e57b8c37f52d8ed24a497e998967386709dfaaec3fd8884b17e"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-standard/iron-vinereaper/active-aim-west.png",
+          "sha256": "c41e870e002a3e9085cc4681d1ea434eb466deca65e1af31876af20f9862e271"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-standard/iron-vinereaper/active-aim-west.psd",
+          "sha256": "a877e5d27536ba366022570be4d978cc617a255d792ed7e6f055285c085b5243"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-standard/iron-vinereaper/controls.json",
+          "sha256": "6b39f849445fac7148fd3a46f3c28debc386840c1e78295d0a951c4cc306c3c9"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-standard/iron-vinereaper/drafted-carry-east.png",
+          "sha256": "bd3e53959ceb049ba4b8dd409f579095b51a2bf73e272cdfb3e91dadf86d51d1"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-standard/iron-vinereaper/drafted-carry-east.psd",
+          "sha256": "9e9a510cd90b38049a2f66dc2034259870a5b1cd324884459a0d4b667ea5e84a"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-standard/iron-vinereaper/drafted-carry-north.png",
+          "sha256": "6ef6b7216906f9808c53800fec3352a668d37ebd9f8a6c7e3c6da3acffceffe7"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-standard/iron-vinereaper/drafted-carry-north.psd",
+          "sha256": "6265cb097221636a3f68331bd122f66ccfa77e19842c91af1fcf6dfb58156554"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-standard/iron-vinereaper/drafted-carry-south.png",
+          "sha256": "ba0c269c740545d91878956d1fd848658062866978249ce629b2989b7d4e21b6"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-standard/iron-vinereaper/drafted-carry-south.psd",
+          "sha256": "c0fcf5a0fa48f76065af1365f21cd6ef1b2e5c660944def4ea7f61638c6a3677"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-standard/iron-vinereaper/drafted-carry-west.png",
+          "sha256": "0537d96f353d7c53c6ec3a63dee4a28ff4970f2814c22c695e81f4b278055b4a"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-standard/iron-vinereaper/drafted-carry-west.psd",
+          "sha256": "c5b6033e03e5c7852cca408ec58f2bb5ba8e6365ddfd6f1cfacd31911ee15ed5"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-standard/iron-vinereaper/reopened-active-aim-east.png",
+          "sha256": "1f06757d39c3177a6c42e5e5d3845f45388ec9c875f3db76eb798b2dc22910d6"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-standard/iron-vinereaper/reopened-active-aim-north.png",
+          "sha256": "9933a2fbbb0d3d4bf4ce4815f44fa8c964d8417ca2238870e478b71b19cab2ee"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-standard/iron-vinereaper/reopened-active-aim-south.png",
+          "sha256": "d3c068ba57a576cdb56d92962a15b37362990d777a676530e398255948aba6c2"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-standard/iron-vinereaper/reopened-active-aim-west.png",
+          "sha256": "c41e870e002a3e9085cc4681d1ea434eb466deca65e1af31876af20f9862e271"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-standard/iron-vinereaper/reopened-drafted-carry-east.png",
+          "sha256": "bd3e53959ceb049ba4b8dd409f579095b51a2bf73e272cdfb3e91dadf86d51d1"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-standard/iron-vinereaper/reopened-drafted-carry-north.png",
+          "sha256": "6ef6b7216906f9808c53800fec3352a668d37ebd9f8a6c7e3c6da3acffceffe7"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-standard/iron-vinereaper/reopened-drafted-carry-south.png",
+          "sha256": "ba0c269c740545d91878956d1fd848658062866978249ce629b2989b7d4e21b6"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-standard/iron-vinereaper/reopened-drafted-carry-west.png",
+          "sha256": "0537d96f353d7c53c6ec3a63dee4a28ff4970f2814c22c695e81f4b278055b4a"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-standard/iron-vinereaper/reopened-rest-east.png",
+          "sha256": "52dc66ff4039724fef520705c2d482606df909a330a410cd9c9ec642630c4027"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-standard/iron-vinereaper/reopened-rest-north.png",
+          "sha256": "7029bb85d295e5bd46261f3094840adf23e0f61be83b199b5b5fafb6e1c0820f"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-standard/iron-vinereaper/reopened-rest-south.png",
+          "sha256": "c92f7a2ab2c157b2d2f13280ada5805fbce4b056e2f6bda613e8ad8c145d3a30"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-standard/iron-vinereaper/reopened-rest-west.png",
+          "sha256": "4ab029ef347aded0aa01d79786cafb6ed7ad2362797bf95c68871a6f144b36b5"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-standard/iron-vinereaper/rest-east.png",
+          "sha256": "52dc66ff4039724fef520705c2d482606df909a330a410cd9c9ec642630c4027"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-standard/iron-vinereaper/rest-east.psd",
+          "sha256": "d2bd14ea1476f2eba784e44f70f66194e958c6a31af7216bb0f871a53075af02"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-standard/iron-vinereaper/rest-north.png",
+          "sha256": "7029bb85d295e5bd46261f3094840adf23e0f61be83b199b5b5fafb6e1c0820f"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-standard/iron-vinereaper/rest-north.psd",
+          "sha256": "66f4f9a3fd1414cec62b626a625c121d30578724074e17e8f47cce12b4b9f81e"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-standard/iron-vinereaper/rest-south.png",
+          "sha256": "c92f7a2ab2c157b2d2f13280ada5805fbce4b056e2f6bda613e8ad8c145d3a30"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-standard/iron-vinereaper/rest-south.psd",
+          "sha256": "a3a5a40c248338de7cb3ab4aea15f7d818d98026df2c17dfffde9181413e36ec"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-standard/iron-vinereaper/rest-west.png",
+          "sha256": "4ab029ef347aded0aa01d79786cafb6ed7ad2362797bf95c68871a6f144b36b5"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-standard/iron-vinereaper/rest-west.psd",
+          "sha256": "c13bb93b6ec17175d1e2d1d61cc2e7a61980a40b92e956271bf30fef83baeef3"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-standard/iron-vinereaper/small-states.png",
+          "sha256": "ed2302f7a2990b4071b923e7f28b1730a574fc4ee8b6fc488544e44e40a57873"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-standard/iron-vinereaper/state-views.png",
+          "sha256": "8b36cdb71a11fab099e51c0abab4bec8918b03d91d3417656f581ecf114e5067"
+        }
+      ],
+      "findings": [
+        {
+          "severity": "none",
+          "confidence": "high",
+          "region": "Rest / carry / aim",
+          "observation": "All four ordinary-rest frames have no weapon or weapon palms. Carry has the shallow source-calibrated native bearing; cardinal active-aim examples change bearing and location coherently. No clipping at the full canvas edges."
+        },
+        {
+          "severity": "none",
+          "confidence": "high",
+          "region": "Grip/contact and depth",
+          "observation": "Single palm remains centered on the handle in near views; far contact is occluded by original body silhouette. S/E near and N/W far are consistently represented; complete hidden item remains retained in the PSD recipe and unchanged canonical source."
+        },
+        {
+          "severity": "none",
+          "confidence": "high",
+          "region": "Recipient and intended size",
+          "observation": "Human body silhouette remains recognizable and unchanged by the weapon proof. Source weapon silhouette and main/support contact survive small-size inspection where exposed. Wider recipients legitimately obscure more of the far item; complete invisibility in stocky north carry is body occlusion, not deletion."
+        }
+      ],
+      "required_correction": null,
+      "limits": "All 12 original 1280 PNGs and full/small sheets visually inspected. PSD/reopened files inventoried with exact hashes; native readback mechanics and full source preservation audit owned separately by parent."
+    },
+    {
+      "kind": "weapon_recipient_fit",
+      "recipient": "human-female-stocky",
+      "item": "iron-vinereaper",
+      "decision": "APPROVED",
+      "reviewed_full_frames": [
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-stocky/iron-vinereaper/rest-south.png",
+          "sha256": "ebbc128393f154f74405cf3c5db03fef3b264d06f566e8ef49bab758de1890ff",
+          "state": "rest",
+          "facing": "south",
+          "depth": "near",
+          "hand_count": 0
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-stocky/iron-vinereaper/rest-east.png",
+          "sha256": "b9883cd6839da6e1f8c41dfcbcb8e046466027a91d3a19aabed426176b372d1d",
+          "state": "rest",
+          "facing": "east",
+          "depth": "near",
+          "hand_count": 0
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-stocky/iron-vinereaper/rest-north.png",
+          "sha256": "f0cc893cd318ba481f574733da4bd60da9eb7aba7dc5fdd99ca73e614bf2001b",
+          "state": "rest",
+          "facing": "north",
+          "depth": "far",
+          "hand_count": 0
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-stocky/iron-vinereaper/rest-west.png",
+          "sha256": "11a5d2551991dcf4a8b5420ab22b99aa657e1cb01fdf7fc45d573fd41cdb9ce5",
+          "state": "rest",
+          "facing": "west",
+          "depth": "far",
+          "hand_count": 0
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-stocky/iron-vinereaper/drafted-carry-south.png",
+          "sha256": "98d9e7797fbaf58e16c2027724031ac6bb15f10a207bc17d9b700760f3545d9d",
+          "state": "drafted-carry",
+          "facing": "south",
+          "depth": "near",
+          "hand_count": 1
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-stocky/iron-vinereaper/drafted-carry-east.png",
+          "sha256": "cd27a03eec5d981d2e5074843ee64ee20f8fdcfe594bf8e2271c7083b4382ccb",
+          "state": "drafted-carry",
+          "facing": "east",
+          "depth": "near",
+          "hand_count": 1
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-stocky/iron-vinereaper/drafted-carry-north.png",
+          "sha256": "9c916d14c0c475fe402c2b19c8346035f3a326c7cb48cc8f34ac3450564f3738",
+          "state": "drafted-carry",
+          "facing": "north",
+          "depth": "far",
+          "hand_count": 1
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-stocky/iron-vinereaper/drafted-carry-west.png",
+          "sha256": "fd5ab99d8ebbc2c9e61f1e7ff577dc8c6960615c42ee8bf496f12acb0a5f6b61",
+          "state": "drafted-carry",
+          "facing": "west",
+          "depth": "far",
+          "hand_count": 1
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-stocky/iron-vinereaper/active-aim-south.png",
+          "sha256": "f3c00e1acc0064480f776182dc654d0964c5fde295bf38ba7eab69ae2cadf76e",
+          "state": "active-aim",
+          "facing": "south",
+          "depth": "near",
+          "hand_count": 1
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-stocky/iron-vinereaper/active-aim-east.png",
+          "sha256": "dc09ea7663c4e0a8aa5fa301b7bbe49de21d2cefd3ae31f1334f7bbc14e1f064",
+          "state": "active-aim",
+          "facing": "east",
+          "depth": "near",
+          "hand_count": 1
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-stocky/iron-vinereaper/active-aim-north.png",
+          "sha256": "a4c016d1d9128b8fbb27a1936236dd03beec175946060d6bbc6cd14ae25939e5",
+          "state": "active-aim",
+          "facing": "north",
+          "depth": "far",
+          "hand_count": 1
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-stocky/iron-vinereaper/active-aim-west.png",
+          "sha256": "473ebc06a60bdeca1e3490d3f96876c732c59380a0aaa8ec0643cd89b2833f67",
+          "state": "active-aim",
+          "facing": "west",
+          "depth": "far",
+          "hand_count": 1
+        }
+      ],
+      "reviewed_sheets": [
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-stocky/iron-vinereaper/state-views.png",
+          "sha256": "62bfc79e43f34ea8fc1f82e87cd9a862249ce658da31c459fe1f774c9fe3ee7e"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-stocky/iron-vinereaper/small-states.png",
+          "sha256": "540b13339de1508ffc97f057ac63561ecfcde9539551e28feac87cc7f1f6207d"
+        }
+      ],
+      "component_inventory": [
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-stocky/iron-vinereaper/active-aim-east.png",
+          "sha256": "dc09ea7663c4e0a8aa5fa301b7bbe49de21d2cefd3ae31f1334f7bbc14e1f064"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-stocky/iron-vinereaper/active-aim-east.psd",
+          "sha256": "2cad8429a9df23ef099ad53f7c9e5d2385b1e1bcb80f76d23617d0a3fae8c47b"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-stocky/iron-vinereaper/active-aim-north.png",
+          "sha256": "a4c016d1d9128b8fbb27a1936236dd03beec175946060d6bbc6cd14ae25939e5"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-stocky/iron-vinereaper/active-aim-north.psd",
+          "sha256": "52c4fad4295a57bdcddeeee29fc4c71a47f04585f53c9b73b4c385a3bff02f24"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-stocky/iron-vinereaper/active-aim-south.png",
+          "sha256": "f3c00e1acc0064480f776182dc654d0964c5fde295bf38ba7eab69ae2cadf76e"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-stocky/iron-vinereaper/active-aim-south.psd",
+          "sha256": "c7364375ef50977276ddb436a6f238a69e7949b63c0a652a355bdce759ea6984"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-stocky/iron-vinereaper/active-aim-west.png",
+          "sha256": "473ebc06a60bdeca1e3490d3f96876c732c59380a0aaa8ec0643cd89b2833f67"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-stocky/iron-vinereaper/active-aim-west.psd",
+          "sha256": "cc94d636edd82b9975e6a1f3f93880007d1506c0849ab839cbfbf916a782e913"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-stocky/iron-vinereaper/controls.json",
+          "sha256": "96f10c1d2f058f91ae0e330d74136eb616193c41fd3fd578c0f0a9dd935f1ca0"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-stocky/iron-vinereaper/drafted-carry-east.png",
+          "sha256": "cd27a03eec5d981d2e5074843ee64ee20f8fdcfe594bf8e2271c7083b4382ccb"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-stocky/iron-vinereaper/drafted-carry-east.psd",
+          "sha256": "3b3b236717b771236746e3422f011d19221e00c9dadf8a2e1462c79344473c74"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-stocky/iron-vinereaper/drafted-carry-north.png",
+          "sha256": "9c916d14c0c475fe402c2b19c8346035f3a326c7cb48cc8f34ac3450564f3738"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-stocky/iron-vinereaper/drafted-carry-north.psd",
+          "sha256": "3cc59b4d54cdfda080d316a015a438daf6b8037b014171ecf5461f3852cae797"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-stocky/iron-vinereaper/drafted-carry-south.png",
+          "sha256": "98d9e7797fbaf58e16c2027724031ac6bb15f10a207bc17d9b700760f3545d9d"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-stocky/iron-vinereaper/drafted-carry-south.psd",
+          "sha256": "851794c2febf30b635130e44a391ad3e2e5d96ad38ce83a41c6196724406a844"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-stocky/iron-vinereaper/drafted-carry-west.png",
+          "sha256": "fd5ab99d8ebbc2c9e61f1e7ff577dc8c6960615c42ee8bf496f12acb0a5f6b61"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-stocky/iron-vinereaper/drafted-carry-west.psd",
+          "sha256": "e786e2a3688521b778d114ac884518c23acc7bbbb8bd792d6cdb682ab505a245"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-stocky/iron-vinereaper/reopened-active-aim-east.png",
+          "sha256": "dc09ea7663c4e0a8aa5fa301b7bbe49de21d2cefd3ae31f1334f7bbc14e1f064"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-stocky/iron-vinereaper/reopened-active-aim-north.png",
+          "sha256": "a4c016d1d9128b8fbb27a1936236dd03beec175946060d6bbc6cd14ae25939e5"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-stocky/iron-vinereaper/reopened-active-aim-south.png",
+          "sha256": "f3c00e1acc0064480f776182dc654d0964c5fde295bf38ba7eab69ae2cadf76e"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-stocky/iron-vinereaper/reopened-active-aim-west.png",
+          "sha256": "473ebc06a60bdeca1e3490d3f96876c732c59380a0aaa8ec0643cd89b2833f67"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-stocky/iron-vinereaper/reopened-drafted-carry-east.png",
+          "sha256": "cd27a03eec5d981d2e5074843ee64ee20f8fdcfe594bf8e2271c7083b4382ccb"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-stocky/iron-vinereaper/reopened-drafted-carry-north.png",
+          "sha256": "9c916d14c0c475fe402c2b19c8346035f3a326c7cb48cc8f34ac3450564f3738"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-stocky/iron-vinereaper/reopened-drafted-carry-south.png",
+          "sha256": "98d9e7797fbaf58e16c2027724031ac6bb15f10a207bc17d9b700760f3545d9d"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-stocky/iron-vinereaper/reopened-drafted-carry-west.png",
+          "sha256": "fd5ab99d8ebbc2c9e61f1e7ff577dc8c6960615c42ee8bf496f12acb0a5f6b61"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-stocky/iron-vinereaper/reopened-rest-east.png",
+          "sha256": "b9883cd6839da6e1f8c41dfcbcb8e046466027a91d3a19aabed426176b372d1d"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-stocky/iron-vinereaper/reopened-rest-north.png",
+          "sha256": "f0cc893cd318ba481f574733da4bd60da9eb7aba7dc5fdd99ca73e614bf2001b"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-stocky/iron-vinereaper/reopened-rest-south.png",
+          "sha256": "ebbc128393f154f74405cf3c5db03fef3b264d06f566e8ef49bab758de1890ff"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-stocky/iron-vinereaper/reopened-rest-west.png",
+          "sha256": "11a5d2551991dcf4a8b5420ab22b99aa657e1cb01fdf7fc45d573fd41cdb9ce5"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-stocky/iron-vinereaper/rest-east.png",
+          "sha256": "b9883cd6839da6e1f8c41dfcbcb8e046466027a91d3a19aabed426176b372d1d"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-stocky/iron-vinereaper/rest-east.psd",
+          "sha256": "c528c6a61060646c4a8eed5afb6d379f335509c960647aa2d506306621b273b1"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-stocky/iron-vinereaper/rest-north.png",
+          "sha256": "f0cc893cd318ba481f574733da4bd60da9eb7aba7dc5fdd99ca73e614bf2001b"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-stocky/iron-vinereaper/rest-north.psd",
+          "sha256": "da1573e083941a4dd2f3a64d39115ee46ec602ca54675b217bf47e1520c70324"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-stocky/iron-vinereaper/rest-south.png",
+          "sha256": "ebbc128393f154f74405cf3c5db03fef3b264d06f566e8ef49bab758de1890ff"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-stocky/iron-vinereaper/rest-south.psd",
+          "sha256": "0800b727393de182a32d6ac93ac7abe126c8ec18fd7e588b063290fb14a7fed4"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-stocky/iron-vinereaper/rest-west.png",
+          "sha256": "11a5d2551991dcf4a8b5420ab22b99aa657e1cb01fdf7fc45d573fd41cdb9ce5"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-stocky/iron-vinereaper/rest-west.psd",
+          "sha256": "a75a557a317b27f9da54eda1b11448235fce02bbc2400f761178de41fbef390e"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-stocky/iron-vinereaper/small-states.png",
+          "sha256": "540b13339de1508ffc97f057ac63561ecfcde9539551e28feac87cc7f1f6207d"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-female-stocky/iron-vinereaper/state-views.png",
+          "sha256": "62bfc79e43f34ea8fc1f82e87cd9a862249ce658da31c459fe1f774c9fe3ee7e"
+        }
+      ],
+      "findings": [
+        {
+          "severity": "none",
+          "confidence": "high",
+          "region": "Rest / carry / aim",
+          "observation": "All four ordinary-rest frames have no weapon or weapon palms. Carry has the shallow source-calibrated native bearing; cardinal active-aim examples change bearing and location coherently. No clipping at the full canvas edges."
+        },
+        {
+          "severity": "none",
+          "confidence": "high",
+          "region": "Grip/contact and depth",
+          "observation": "Single palm remains centered on the handle in near views; far contact is occluded by original body silhouette. S/E near and N/W far are consistently represented; complete hidden item remains retained in the PSD recipe and unchanged canonical source."
+        },
+        {
+          "severity": "none",
+          "confidence": "high",
+          "region": "Recipient and intended size",
+          "observation": "Human body silhouette remains recognizable and unchanged by the weapon proof. Source weapon silhouette and main/support contact survive small-size inspection where exposed. Wider recipients legitimately obscure more of the far item; complete invisibility in stocky north carry is body occlusion, not deletion."
+        }
+      ],
+      "required_correction": null,
+      "limits": "All 12 original 1280 PNGs and full/small sheets visually inspected. PSD/reopened files inventoried with exact hashes; native readback mechanics and full source preservation audit owned separately by parent."
+    },
+    {
+      "kind": "weapon_recipient_fit",
+      "recipient": "dromad-male-standard",
+      "item": "shillelagh",
+      "decision": "APPROVED",
+      "reviewed_full_frames": [
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-standard/shillelagh/rest-south.png",
+          "sha256": "3a59237db92f58ee02feca244beb1c6e0918ba38af97247f670bb0e66553d7ab",
+          "state": "rest",
+          "facing": "south",
+          "depth": "near",
+          "hand_count": 0
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-standard/shillelagh/rest-east.png",
+          "sha256": "6542bcd300be0a846eea55b88bb6d2dbc4212ae59f84bc43754952ce3381bfd7",
+          "state": "rest",
+          "facing": "east",
+          "depth": "near",
+          "hand_count": 0
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-standard/shillelagh/rest-north.png",
+          "sha256": "c4b2d6d765fda2d7f012be833b857e6a7bffd83b734e08e8227151a8209290bd",
+          "state": "rest",
+          "facing": "north",
+          "depth": "far",
+          "hand_count": 0
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-standard/shillelagh/rest-west.png",
+          "sha256": "c06f6ba03336b0441c02d1abfaf039bcccc6f09eec71ef3c2fe24239564a41e3",
+          "state": "rest",
+          "facing": "west",
+          "depth": "far",
+          "hand_count": 0
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-standard/shillelagh/drafted-carry-south.png",
+          "sha256": "839cb74ac31746fc72c3e7d1be13c783ed5582e66ac8f118ddb4808644ec17c5",
+          "state": "drafted-carry",
+          "facing": "south",
+          "depth": "near",
+          "hand_count": 1
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-standard/shillelagh/drafted-carry-east.png",
+          "sha256": "a3d9d12421ef587cddf860ffc1eef29b5b0b1d9ef62b90ba89ee6734886be8d2",
+          "state": "drafted-carry",
+          "facing": "east",
+          "depth": "near",
+          "hand_count": 1
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-standard/shillelagh/drafted-carry-north.png",
+          "sha256": "b8b9a5b40ce2dde6c633c2b2fa49da242867520b9af12b720a146a8fb67ad3ac",
+          "state": "drafted-carry",
+          "facing": "north",
+          "depth": "far",
+          "hand_count": 1
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-standard/shillelagh/drafted-carry-west.png",
+          "sha256": "73b773f64cd1768194a733a65cb1c4918d4c90934fcbeda68ce56624e93ee3b1",
+          "state": "drafted-carry",
+          "facing": "west",
+          "depth": "far",
+          "hand_count": 1
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-standard/shillelagh/active-aim-south.png",
+          "sha256": "ff45f16917309565901a611913e5c23acb941abe9eae7d1325eb78eff79f62fc",
+          "state": "active-aim",
+          "facing": "south",
+          "depth": "near",
+          "hand_count": 1
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-standard/shillelagh/active-aim-east.png",
+          "sha256": "b27ae55350cf89e04cd5a5ce197728a1cc6d2a069630f1ea6974b716a350d7a2",
+          "state": "active-aim",
+          "facing": "east",
+          "depth": "near",
+          "hand_count": 1
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-standard/shillelagh/active-aim-north.png",
+          "sha256": "3d6427f2ed0f2f04762f6ed1dea55e112c014a196335e3757c717443cf012261",
+          "state": "active-aim",
+          "facing": "north",
+          "depth": "far",
+          "hand_count": 1
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-standard/shillelagh/active-aim-west.png",
+          "sha256": "49bbb58f5d77dd1b983d94261981f58a1aa53832ce77ad6b2e51dab89cf1843a",
+          "state": "active-aim",
+          "facing": "west",
+          "depth": "far",
+          "hand_count": 1
+        }
+      ],
+      "reviewed_sheets": [
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-standard/shillelagh/state-views.png",
+          "sha256": "fdee735d2989cb9e090312fac3f13de405b1b0e33e57a32bec0fabf71c243754"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-standard/shillelagh/small-states.png",
+          "sha256": "6cd77aeceeb1b39d5eb7c59d261dac05c012e82441d7931d1a36945608c65667"
+        }
+      ],
+      "component_inventory": [
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-standard/shillelagh/active-aim-east.png",
+          "sha256": "b27ae55350cf89e04cd5a5ce197728a1cc6d2a069630f1ea6974b716a350d7a2"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-standard/shillelagh/active-aim-east.psd",
+          "sha256": "bfe62747d8513690149355a8986e5cca0be3c8fb50fab67b54940c26d21d55ce"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-standard/shillelagh/active-aim-north.png",
+          "sha256": "3d6427f2ed0f2f04762f6ed1dea55e112c014a196335e3757c717443cf012261"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-standard/shillelagh/active-aim-north.psd",
+          "sha256": "153eabb97ae95bd72eb5f3c13b466e6211b8f7283e94a741f513e0b7ee06c475"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-standard/shillelagh/active-aim-south.png",
+          "sha256": "ff45f16917309565901a611913e5c23acb941abe9eae7d1325eb78eff79f62fc"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-standard/shillelagh/active-aim-south.psd",
+          "sha256": "1937fee92a6ca3934dd63329648a6fc3ac674ce118807c521d776d07205a5a21"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-standard/shillelagh/active-aim-west.png",
+          "sha256": "49bbb58f5d77dd1b983d94261981f58a1aa53832ce77ad6b2e51dab89cf1843a"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-standard/shillelagh/active-aim-west.psd",
+          "sha256": "8cd1555677065524b40606b5383d20b72367f74f2e2b97d581dba5c0b383c20b"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-standard/shillelagh/controls.json",
+          "sha256": "afdc95243058b109bc9cc496e448ac1c7ba03380dddba7aceded865c0dc91cc7"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-standard/shillelagh/drafted-carry-east.png",
+          "sha256": "a3d9d12421ef587cddf860ffc1eef29b5b0b1d9ef62b90ba89ee6734886be8d2"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-standard/shillelagh/drafted-carry-east.psd",
+          "sha256": "c1420bc1f0dd53b664bdd54417e224eb5c3d97598356c275daaea28e9215561b"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-standard/shillelagh/drafted-carry-north.png",
+          "sha256": "b8b9a5b40ce2dde6c633c2b2fa49da242867520b9af12b720a146a8fb67ad3ac"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-standard/shillelagh/drafted-carry-north.psd",
+          "sha256": "8b9d029854fa86c642ac9c08a67b6edcba083fdff0dea86e92f98f5a0205f448"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-standard/shillelagh/drafted-carry-south.png",
+          "sha256": "839cb74ac31746fc72c3e7d1be13c783ed5582e66ac8f118ddb4808644ec17c5"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-standard/shillelagh/drafted-carry-south.psd",
+          "sha256": "510c032a6154cac47dfe68679cb3064a0904aa280ff154f2124295a45428da43"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-standard/shillelagh/drafted-carry-west.png",
+          "sha256": "73b773f64cd1768194a733a65cb1c4918d4c90934fcbeda68ce56624e93ee3b1"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-standard/shillelagh/drafted-carry-west.psd",
+          "sha256": "5c9fb58f76f4909c87c88cdaea356d1e95ffe1331fe4a994c5901548c538edaa"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-standard/shillelagh/reopened-active-aim-east.png",
+          "sha256": "b27ae55350cf89e04cd5a5ce197728a1cc6d2a069630f1ea6974b716a350d7a2"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-standard/shillelagh/reopened-active-aim-north.png",
+          "sha256": "3d6427f2ed0f2f04762f6ed1dea55e112c014a196335e3757c717443cf012261"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-standard/shillelagh/reopened-active-aim-south.png",
+          "sha256": "ff45f16917309565901a611913e5c23acb941abe9eae7d1325eb78eff79f62fc"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-standard/shillelagh/reopened-active-aim-west.png",
+          "sha256": "49bbb58f5d77dd1b983d94261981f58a1aa53832ce77ad6b2e51dab89cf1843a"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-standard/shillelagh/reopened-drafted-carry-east.png",
+          "sha256": "a3d9d12421ef587cddf860ffc1eef29b5b0b1d9ef62b90ba89ee6734886be8d2"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-standard/shillelagh/reopened-drafted-carry-north.png",
+          "sha256": "b8b9a5b40ce2dde6c633c2b2fa49da242867520b9af12b720a146a8fb67ad3ac"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-standard/shillelagh/reopened-drafted-carry-south.png",
+          "sha256": "839cb74ac31746fc72c3e7d1be13c783ed5582e66ac8f118ddb4808644ec17c5"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-standard/shillelagh/reopened-drafted-carry-west.png",
+          "sha256": "73b773f64cd1768194a733a65cb1c4918d4c90934fcbeda68ce56624e93ee3b1"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-standard/shillelagh/reopened-rest-east.png",
+          "sha256": "6542bcd300be0a846eea55b88bb6d2dbc4212ae59f84bc43754952ce3381bfd7"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-standard/shillelagh/reopened-rest-north.png",
+          "sha256": "c4b2d6d765fda2d7f012be833b857e6a7bffd83b734e08e8227151a8209290bd"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-standard/shillelagh/reopened-rest-south.png",
+          "sha256": "3a59237db92f58ee02feca244beb1c6e0918ba38af97247f670bb0e66553d7ab"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-standard/shillelagh/reopened-rest-west.png",
+          "sha256": "c06f6ba03336b0441c02d1abfaf039bcccc6f09eec71ef3c2fe24239564a41e3"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-standard/shillelagh/rest-east.png",
+          "sha256": "6542bcd300be0a846eea55b88bb6d2dbc4212ae59f84bc43754952ce3381bfd7"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-standard/shillelagh/rest-east.psd",
+          "sha256": "52d67d611b487c339208c2694b21cfaa63848d5f1b163910f389fc7bfb45f9d0"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-standard/shillelagh/rest-north.png",
+          "sha256": "c4b2d6d765fda2d7f012be833b857e6a7bffd83b734e08e8227151a8209290bd"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-standard/shillelagh/rest-north.psd",
+          "sha256": "8a1cc2cd4bf7059c48b02e3c617f24806d958fbc546fa2c2d177debb19be988b"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-standard/shillelagh/rest-south.png",
+          "sha256": "3a59237db92f58ee02feca244beb1c6e0918ba38af97247f670bb0e66553d7ab"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-standard/shillelagh/rest-south.psd",
+          "sha256": "008d268cfae51064e7346625de8dc833618a47f0e8d976af692013a3a99ed39f"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-standard/shillelagh/rest-west.png",
+          "sha256": "c06f6ba03336b0441c02d1abfaf039bcccc6f09eec71ef3c2fe24239564a41e3"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-standard/shillelagh/rest-west.psd",
+          "sha256": "9d0c57c09a998ee2926e540150cf60d4047b9f2e333e91df87188ca1ad52aa53"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-standard/shillelagh/small-states.png",
+          "sha256": "6cd77aeceeb1b39d5eb7c59d261dac05c012e82441d7931d1a36945608c65667"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-standard/shillelagh/state-views.png",
+          "sha256": "fdee735d2989cb9e090312fac3f13de405b1b0e33e57a32bec0fabf71c243754"
+        }
+      ],
+      "findings": [
+        {
+          "severity": "none",
+          "confidence": "high",
+          "region": "Rest / carry / aim",
+          "observation": "All four ordinary-rest frames have no weapon or weapon palms. Carry has the shallow source-calibrated native bearing; cardinal active-aim examples change bearing and location coherently. No clipping at the full canvas edges."
+        },
+        {
+          "severity": "none",
+          "confidence": "high",
+          "region": "Grip/contact and depth",
+          "observation": "Single palm remains centered on the handle in near views; far contact is occluded by original body silhouette. S/E near and N/W far are consistently represented; complete hidden item remains retained in the PSD recipe and unchanged canonical source."
+        },
+        {
+          "severity": "none",
+          "confidence": "high",
+          "region": "Recipient and intended size",
+          "observation": "Dromad body silhouette remains recognizable and unchanged by the weapon proof. Source weapon silhouette and main/support contact survive small-size inspection where exposed. Wider recipients legitimately obscure more of the far item; complete invisibility in stocky north carry is body occlusion, not deletion."
+        }
+      ],
+      "required_correction": null,
+      "limits": "All 12 original 1280 PNGs and full/small sheets visually inspected. PSD/reopened files inventoried with exact hashes; native readback mechanics and full source preservation audit owned separately by parent."
+    },
+    {
+      "kind": "weapon_recipient_fit",
+      "recipient": "dromad-male-fat",
+      "item": "shillelagh",
+      "decision": "APPROVED",
+      "reviewed_full_frames": [
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-fat/shillelagh/rest-south.png",
+          "sha256": "e3cc4a63c6dc71bf06fc1f877c7441a287d2f4c9ed0f15f9dea30bfba9de6ab4",
+          "state": "rest",
+          "facing": "south",
+          "depth": "near",
+          "hand_count": 0
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-fat/shillelagh/rest-east.png",
+          "sha256": "275f3e6458d7687422e4647e0a4d2b8a3de12fabb538a9d95c12c4be48a856e7",
+          "state": "rest",
+          "facing": "east",
+          "depth": "near",
+          "hand_count": 0
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-fat/shillelagh/rest-north.png",
+          "sha256": "206ce97a33fc07bd8df9b91826558ffa85b68eaa4648d2fb8cdfcbdcbbc00d61",
+          "state": "rest",
+          "facing": "north",
+          "depth": "far",
+          "hand_count": 0
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-fat/shillelagh/rest-west.png",
+          "sha256": "f0801b973432c88b28648b30196cff76d5cb47315ea38c27af5ad27273b6d565",
+          "state": "rest",
+          "facing": "west",
+          "depth": "far",
+          "hand_count": 0
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-fat/shillelagh/drafted-carry-south.png",
+          "sha256": "387497686b21e82fe5a26d132b4f70e5551ef1cb8bb8457c6bfcfff734bc8d4e",
+          "state": "drafted-carry",
+          "facing": "south",
+          "depth": "near",
+          "hand_count": 1
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-fat/shillelagh/drafted-carry-east.png",
+          "sha256": "be946eae1d673ac57398de9187df3ed64a7ed8caf5798192874fec2511b2b9e0",
+          "state": "drafted-carry",
+          "facing": "east",
+          "depth": "near",
+          "hand_count": 1
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-fat/shillelagh/drafted-carry-north.png",
+          "sha256": "89f2fb48b2296d54f9dece5d499961048920ac6a6a0bb08ab705b48ad0928c88",
+          "state": "drafted-carry",
+          "facing": "north",
+          "depth": "far",
+          "hand_count": 1
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-fat/shillelagh/drafted-carry-west.png",
+          "sha256": "d55744efc9d5cbf194b85d467eaa53214fcf32d26bdedb06f98f2d9b2b8c1881",
+          "state": "drafted-carry",
+          "facing": "west",
+          "depth": "far",
+          "hand_count": 1
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-fat/shillelagh/active-aim-south.png",
+          "sha256": "87b756b5a95a4df861333bc2d99451e3a076138f67aa0e87d5f730eca7b14706",
+          "state": "active-aim",
+          "facing": "south",
+          "depth": "near",
+          "hand_count": 1
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-fat/shillelagh/active-aim-east.png",
+          "sha256": "e8705186882c7b8d40bc4430d4018b7219ddf4abf3e52b3fc80dd72d1d4751de",
+          "state": "active-aim",
+          "facing": "east",
+          "depth": "near",
+          "hand_count": 1
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-fat/shillelagh/active-aim-north.png",
+          "sha256": "c5ef19cc6ff7d63e172428fb7196ab2e52a7553c949a3504cdf731507a794ab7",
+          "state": "active-aim",
+          "facing": "north",
+          "depth": "far",
+          "hand_count": 1
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-fat/shillelagh/active-aim-west.png",
+          "sha256": "4cf175fe4aa635417916a0e04e80139e323c780b3fb5f978cee8dc5072aedc3f",
+          "state": "active-aim",
+          "facing": "west",
+          "depth": "far",
+          "hand_count": 1
+        }
+      ],
+      "reviewed_sheets": [
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-fat/shillelagh/state-views.png",
+          "sha256": "549698645ce617c50062441e65530499ef2a431c7d5a90e196508b1ada3ba013"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-fat/shillelagh/small-states.png",
+          "sha256": "72670d82054280a4e165db9eff86494572beecd65f3d7e93ba76e6b6f5ce2fda"
+        }
+      ],
+      "component_inventory": [
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-fat/shillelagh/active-aim-east.png",
+          "sha256": "e8705186882c7b8d40bc4430d4018b7219ddf4abf3e52b3fc80dd72d1d4751de"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-fat/shillelagh/active-aim-east.psd",
+          "sha256": "91f14b46d7e456282efd678781acee39b237bd33f6a174a7b6e00c4a7ee8a6d5"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-fat/shillelagh/active-aim-north.png",
+          "sha256": "c5ef19cc6ff7d63e172428fb7196ab2e52a7553c949a3504cdf731507a794ab7"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-fat/shillelagh/active-aim-north.psd",
+          "sha256": "b85500096922a82333d6ab3675fa18df2f80029d13c1afb49acd3bdc211e0988"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-fat/shillelagh/active-aim-south.png",
+          "sha256": "87b756b5a95a4df861333bc2d99451e3a076138f67aa0e87d5f730eca7b14706"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-fat/shillelagh/active-aim-south.psd",
+          "sha256": "10516ae1df99d4af31854d135c2496cd59c243631d0c5657b095716de2c8ffd5"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-fat/shillelagh/active-aim-west.png",
+          "sha256": "4cf175fe4aa635417916a0e04e80139e323c780b3fb5f978cee8dc5072aedc3f"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-fat/shillelagh/active-aim-west.psd",
+          "sha256": "365db9d431672585e8bb83e987fa816e4065e463013d9a41541a635f3f01f866"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-fat/shillelagh/controls.json",
+          "sha256": "b5f01e9ccbe2f8018f1b5deae3cfa3c4db6ccb144e278bc983a5c1e47e34a48f"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-fat/shillelagh/drafted-carry-east.png",
+          "sha256": "be946eae1d673ac57398de9187df3ed64a7ed8caf5798192874fec2511b2b9e0"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-fat/shillelagh/drafted-carry-east.psd",
+          "sha256": "17c3dd429fb5c51f79cb20f20697d050ce522b1ccfdb487af592369a427c7140"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-fat/shillelagh/drafted-carry-north.png",
+          "sha256": "89f2fb48b2296d54f9dece5d499961048920ac6a6a0bb08ab705b48ad0928c88"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-fat/shillelagh/drafted-carry-north.psd",
+          "sha256": "c9f3e4ebf8de69083dc45dc48f61c59e3cb2573ab8254f29f3e71c75f55fd933"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-fat/shillelagh/drafted-carry-south.png",
+          "sha256": "387497686b21e82fe5a26d132b4f70e5551ef1cb8bb8457c6bfcfff734bc8d4e"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-fat/shillelagh/drafted-carry-south.psd",
+          "sha256": "6300956c617d7b6afb40135f1a21cfafcacbebf3475c4a4a7670b3f6dccba73b"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-fat/shillelagh/drafted-carry-west.png",
+          "sha256": "d55744efc9d5cbf194b85d467eaa53214fcf32d26bdedb06f98f2d9b2b8c1881"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-fat/shillelagh/drafted-carry-west.psd",
+          "sha256": "1415e03a12317ffb58d1f8b8ea978fb847b780851c95b931007cfc24c09d7831"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-fat/shillelagh/reopened-active-aim-east.png",
+          "sha256": "e8705186882c7b8d40bc4430d4018b7219ddf4abf3e52b3fc80dd72d1d4751de"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-fat/shillelagh/reopened-active-aim-north.png",
+          "sha256": "c5ef19cc6ff7d63e172428fb7196ab2e52a7553c949a3504cdf731507a794ab7"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-fat/shillelagh/reopened-active-aim-south.png",
+          "sha256": "87b756b5a95a4df861333bc2d99451e3a076138f67aa0e87d5f730eca7b14706"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-fat/shillelagh/reopened-active-aim-west.png",
+          "sha256": "4cf175fe4aa635417916a0e04e80139e323c780b3fb5f978cee8dc5072aedc3f"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-fat/shillelagh/reopened-drafted-carry-east.png",
+          "sha256": "be946eae1d673ac57398de9187df3ed64a7ed8caf5798192874fec2511b2b9e0"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-fat/shillelagh/reopened-drafted-carry-north.png",
+          "sha256": "89f2fb48b2296d54f9dece5d499961048920ac6a6a0bb08ab705b48ad0928c88"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-fat/shillelagh/reopened-drafted-carry-south.png",
+          "sha256": "387497686b21e82fe5a26d132b4f70e5551ef1cb8bb8457c6bfcfff734bc8d4e"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-fat/shillelagh/reopened-drafted-carry-west.png",
+          "sha256": "d55744efc9d5cbf194b85d467eaa53214fcf32d26bdedb06f98f2d9b2b8c1881"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-fat/shillelagh/reopened-rest-east.png",
+          "sha256": "275f3e6458d7687422e4647e0a4d2b8a3de12fabb538a9d95c12c4be48a856e7"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-fat/shillelagh/reopened-rest-north.png",
+          "sha256": "206ce97a33fc07bd8df9b91826558ffa85b68eaa4648d2fb8cdfcbdcbbc00d61"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-fat/shillelagh/reopened-rest-south.png",
+          "sha256": "e3cc4a63c6dc71bf06fc1f877c7441a287d2f4c9ed0f15f9dea30bfba9de6ab4"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-fat/shillelagh/reopened-rest-west.png",
+          "sha256": "f0801b973432c88b28648b30196cff76d5cb47315ea38c27af5ad27273b6d565"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-fat/shillelagh/rest-east.png",
+          "sha256": "275f3e6458d7687422e4647e0a4d2b8a3de12fabb538a9d95c12c4be48a856e7"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-fat/shillelagh/rest-east.psd",
+          "sha256": "1f960e9630c249d066833555e1742b8e129f85faeb9fd2ed38c3ee92ee0d004f"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-fat/shillelagh/rest-north.png",
+          "sha256": "206ce97a33fc07bd8df9b91826558ffa85b68eaa4648d2fb8cdfcbdcbbc00d61"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-fat/shillelagh/rest-north.psd",
+          "sha256": "4dfd551f2de394fb3da1013e4512ca1152b16af89c3337e9b7679dd509db787a"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-fat/shillelagh/rest-south.png",
+          "sha256": "e3cc4a63c6dc71bf06fc1f877c7441a287d2f4c9ed0f15f9dea30bfba9de6ab4"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-fat/shillelagh/rest-south.psd",
+          "sha256": "2934525cedbd478e6fd2f06b0366485e22e550b9557294b1c2517cd1a279da80"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-fat/shillelagh/rest-west.png",
+          "sha256": "f0801b973432c88b28648b30196cff76d5cb47315ea38c27af5ad27273b6d565"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-fat/shillelagh/rest-west.psd",
+          "sha256": "139dcba42bbe3ff5b8d3b18e335076aa8b0beec0470e70c5bde62227b87230ae"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-fat/shillelagh/small-states.png",
+          "sha256": "72670d82054280a4e165db9eff86494572beecd65f3d7e93ba76e6b6f5ce2fda"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/dromad-male-fat/shillelagh/state-views.png",
+          "sha256": "549698645ce617c50062441e65530499ef2a431c7d5a90e196508b1ada3ba013"
+        }
+      ],
+      "findings": [
+        {
+          "severity": "none",
+          "confidence": "high",
+          "region": "Rest / carry / aim",
+          "observation": "All four ordinary-rest frames have no weapon or weapon palms. Carry has the shallow source-calibrated native bearing; cardinal active-aim examples change bearing and location coherently. No clipping at the full canvas edges."
+        },
+        {
+          "severity": "none",
+          "confidence": "high",
+          "region": "Grip/contact and depth",
+          "observation": "Single palm remains centered on the handle in near views; far contact is occluded by original body silhouette. S/E near and N/W far are consistently represented; complete hidden item remains retained in the PSD recipe and unchanged canonical source."
+        },
+        {
+          "severity": "none",
+          "confidence": "high",
+          "region": "Recipient and intended size",
+          "observation": "Dromad body silhouette remains recognizable and unchanged by the weapon proof. Source weapon silhouette and main/support contact survive small-size inspection where exposed. Wider recipients legitimately obscure more of the far item; complete invisibility in stocky north carry is body occlusion, not deletion."
+        }
+      ],
+      "required_correction": null,
+      "limits": "All 12 original 1280 PNGs and full/small sheets visually inspected. PSD/reopened files inventoried with exact hashes; native readback mechanics and full source preservation audit owned separately by parent."
+    },
+    {
+      "kind": "weapon_recipient_fit",
+      "recipient": "sheeptaur-female-standard",
+      "item": "vibro-blade",
+      "decision": "APPROVED",
+      "reviewed_full_frames": [
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-standard/vibro-blade/rest-south.png",
+          "sha256": "4391b56a5a104a01c49e918e802770423a83147d4ed6e7db22dc638c1d31bd9d",
+          "state": "rest",
+          "facing": "south",
+          "depth": "near",
+          "hand_count": 0
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-standard/vibro-blade/rest-east.png",
+          "sha256": "b191354e9e4c5452974fcb70bb7236cd9ed961c17f922937fe1ccfbd160a60ce",
+          "state": "rest",
+          "facing": "east",
+          "depth": "near",
+          "hand_count": 0
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-standard/vibro-blade/rest-north.png",
+          "sha256": "aa41483d3d17ffa864931fe7e76759c05a1013f088d052c8bd5bebd835b80b50",
+          "state": "rest",
+          "facing": "north",
+          "depth": "far",
+          "hand_count": 0
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-standard/vibro-blade/rest-west.png",
+          "sha256": "bf900dcb25efc5831b92b67cc605c620d41f8db80f5edf9f5544bc507a9da52e",
+          "state": "rest",
+          "facing": "west",
+          "depth": "far",
+          "hand_count": 0
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-standard/vibro-blade/drafted-carry-south.png",
+          "sha256": "c371da4d0784a4adf91113c89934faeeb8a118d662fcd3b641b80a8593300858",
+          "state": "drafted-carry",
+          "facing": "south",
+          "depth": "near",
+          "hand_count": 1
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-standard/vibro-blade/drafted-carry-east.png",
+          "sha256": "c081c202666b8de76d7508621885723b22069f3f781b11327cfecbd4f92f6e29",
+          "state": "drafted-carry",
+          "facing": "east",
+          "depth": "near",
+          "hand_count": 1
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-standard/vibro-blade/drafted-carry-north.png",
+          "sha256": "ac9eae72352f18709b57a6d591bb58dadaeda3e9249b4d26fab997b87ff78baa",
+          "state": "drafted-carry",
+          "facing": "north",
+          "depth": "far",
+          "hand_count": 1
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-standard/vibro-blade/drafted-carry-west.png",
+          "sha256": "bd61915f8931e188c107e8d1f7e876ac7b6fc4283a21ad272752624fa7b9ab6c",
+          "state": "drafted-carry",
+          "facing": "west",
+          "depth": "far",
+          "hand_count": 1
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-standard/vibro-blade/active-aim-south.png",
+          "sha256": "b60d6160ef8805dc72423dd879e34069fded32fa8260e5efb5f221666bdea6ca",
+          "state": "active-aim",
+          "facing": "south",
+          "depth": "near",
+          "hand_count": 1
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-standard/vibro-blade/active-aim-east.png",
+          "sha256": "13ad0a6c8bde0071e16ff7a3566c227d6a1feefea35fcb6780a201c36ba7ef1e",
+          "state": "active-aim",
+          "facing": "east",
+          "depth": "near",
+          "hand_count": 1
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-standard/vibro-blade/active-aim-north.png",
+          "sha256": "0f81a53fc3f2907f4e599505985de9ab47ec7fb1eadb6b41a67d944f300bb548",
+          "state": "active-aim",
+          "facing": "north",
+          "depth": "far",
+          "hand_count": 1
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-standard/vibro-blade/active-aim-west.png",
+          "sha256": "96f638b90170d55b50be06f12435e7c9fa3d4c4a1277160bb85d23f0d83a707b",
+          "state": "active-aim",
+          "facing": "west",
+          "depth": "far",
+          "hand_count": 1
+        }
+      ],
+      "reviewed_sheets": [
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-standard/vibro-blade/state-views.png",
+          "sha256": "88dfc6589c514012092076c9109e75e6ec0e442bef54fb4e69e2a2de15b5481d"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-standard/vibro-blade/small-states.png",
+          "sha256": "5d549c42f381dfd5c13ee44f588bcccb64af90d29ecce1e34fc4799c807f15f1"
+        }
+      ],
+      "component_inventory": [
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-standard/vibro-blade/active-aim-east.png",
+          "sha256": "13ad0a6c8bde0071e16ff7a3566c227d6a1feefea35fcb6780a201c36ba7ef1e"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-standard/vibro-blade/active-aim-east.psd",
+          "sha256": "9b65595b929c59bbee617d2ebe7f9f7c484e157c9da93db05f316d46d3c6087e"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-standard/vibro-blade/active-aim-north.png",
+          "sha256": "0f81a53fc3f2907f4e599505985de9ab47ec7fb1eadb6b41a67d944f300bb548"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-standard/vibro-blade/active-aim-north.psd",
+          "sha256": "e1bee742fc2df86867046ea7eeb399a55b290c340544d222a89d4ebc31705674"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-standard/vibro-blade/active-aim-south.png",
+          "sha256": "b60d6160ef8805dc72423dd879e34069fded32fa8260e5efb5f221666bdea6ca"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-standard/vibro-blade/active-aim-south.psd",
+          "sha256": "2424606897746ddbef7f5eff29a72a379c3bb5a70417bde1506f93029d758b77"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-standard/vibro-blade/active-aim-west.png",
+          "sha256": "96f638b90170d55b50be06f12435e7c9fa3d4c4a1277160bb85d23f0d83a707b"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-standard/vibro-blade/active-aim-west.psd",
+          "sha256": "509cdd53e98992e187e813c9bcbca8c08cbf5761dc61b8fc780248a855cfb2af"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-standard/vibro-blade/controls.json",
+          "sha256": "6a34733c8c6e1a7f5806d4578ad691d6af728965c1866503ef6a1c81d1974803"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-standard/vibro-blade/drafted-carry-east.png",
+          "sha256": "c081c202666b8de76d7508621885723b22069f3f781b11327cfecbd4f92f6e29"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-standard/vibro-blade/drafted-carry-east.psd",
+          "sha256": "effc68c017c9021e341b7310228b8ca4e513b7841bb8e6c5a131c8f71f3130c0"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-standard/vibro-blade/drafted-carry-north.png",
+          "sha256": "ac9eae72352f18709b57a6d591bb58dadaeda3e9249b4d26fab997b87ff78baa"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-standard/vibro-blade/drafted-carry-north.psd",
+          "sha256": "1afc6260fd61641f5edbcc87c76d0ab190a56fdaa6a70f498da5dd3b7554a182"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-standard/vibro-blade/drafted-carry-south.png",
+          "sha256": "c371da4d0784a4adf91113c89934faeeb8a118d662fcd3b641b80a8593300858"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-standard/vibro-blade/drafted-carry-south.psd",
+          "sha256": "56c8f809c5dfac0a15292f807354876f764ba7e922301b4940bbc2fe75fe830f"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-standard/vibro-blade/drafted-carry-west.png",
+          "sha256": "bd61915f8931e188c107e8d1f7e876ac7b6fc4283a21ad272752624fa7b9ab6c"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-standard/vibro-blade/drafted-carry-west.psd",
+          "sha256": "71fe28cbf4b7363f07fb320686afade67618a3d62ddafa65bf4859c2feaeacf7"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-standard/vibro-blade/reopened-active-aim-east.png",
+          "sha256": "13ad0a6c8bde0071e16ff7a3566c227d6a1feefea35fcb6780a201c36ba7ef1e"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-standard/vibro-blade/reopened-active-aim-north.png",
+          "sha256": "0f81a53fc3f2907f4e599505985de9ab47ec7fb1eadb6b41a67d944f300bb548"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-standard/vibro-blade/reopened-active-aim-south.png",
+          "sha256": "b60d6160ef8805dc72423dd879e34069fded32fa8260e5efb5f221666bdea6ca"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-standard/vibro-blade/reopened-active-aim-west.png",
+          "sha256": "96f638b90170d55b50be06f12435e7c9fa3d4c4a1277160bb85d23f0d83a707b"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-standard/vibro-blade/reopened-drafted-carry-east.png",
+          "sha256": "c081c202666b8de76d7508621885723b22069f3f781b11327cfecbd4f92f6e29"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-standard/vibro-blade/reopened-drafted-carry-north.png",
+          "sha256": "ac9eae72352f18709b57a6d591bb58dadaeda3e9249b4d26fab997b87ff78baa"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-standard/vibro-blade/reopened-drafted-carry-south.png",
+          "sha256": "c371da4d0784a4adf91113c89934faeeb8a118d662fcd3b641b80a8593300858"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-standard/vibro-blade/reopened-drafted-carry-west.png",
+          "sha256": "bd61915f8931e188c107e8d1f7e876ac7b6fc4283a21ad272752624fa7b9ab6c"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-standard/vibro-blade/reopened-rest-east.png",
+          "sha256": "b191354e9e4c5452974fcb70bb7236cd9ed961c17f922937fe1ccfbd160a60ce"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-standard/vibro-blade/reopened-rest-north.png",
+          "sha256": "aa41483d3d17ffa864931fe7e76759c05a1013f088d052c8bd5bebd835b80b50"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-standard/vibro-blade/reopened-rest-south.png",
+          "sha256": "4391b56a5a104a01c49e918e802770423a83147d4ed6e7db22dc638c1d31bd9d"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-standard/vibro-blade/reopened-rest-west.png",
+          "sha256": "bf900dcb25efc5831b92b67cc605c620d41f8db80f5edf9f5544bc507a9da52e"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-standard/vibro-blade/rest-east.png",
+          "sha256": "b191354e9e4c5452974fcb70bb7236cd9ed961c17f922937fe1ccfbd160a60ce"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-standard/vibro-blade/rest-east.psd",
+          "sha256": "4a2bd670757f68d08d7d06f5255070e5108ce646016aa25ee788d8828c02a654"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-standard/vibro-blade/rest-north.png",
+          "sha256": "aa41483d3d17ffa864931fe7e76759c05a1013f088d052c8bd5bebd835b80b50"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-standard/vibro-blade/rest-north.psd",
+          "sha256": "0e78c7307223f920d0aaabe87381022ebcec249abea0149e715154429df4e8bb"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-standard/vibro-blade/rest-south.png",
+          "sha256": "4391b56a5a104a01c49e918e802770423a83147d4ed6e7db22dc638c1d31bd9d"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-standard/vibro-blade/rest-south.psd",
+          "sha256": "1c67f98e84fdb21213f46b142704bfde314042c002a6b9e56dde705833f8b19d"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-standard/vibro-blade/rest-west.png",
+          "sha256": "bf900dcb25efc5831b92b67cc605c620d41f8db80f5edf9f5544bc507a9da52e"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-standard/vibro-blade/rest-west.psd",
+          "sha256": "ac9ff37bda29c9930cd0b2710ec128e0af3dc5613434350c36318f44823ed5ee"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-standard/vibro-blade/small-states.png",
+          "sha256": "5d549c42f381dfd5c13ee44f588bcccb64af90d29ecce1e34fc4799c807f15f1"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-standard/vibro-blade/state-views.png",
+          "sha256": "88dfc6589c514012092076c9109e75e6ec0e442bef54fb4e69e2a2de15b5481d"
+        }
+      ],
+      "findings": [
+        {
+          "severity": "none",
+          "confidence": "high",
+          "region": "Rest / carry / aim",
+          "observation": "All four ordinary-rest frames have no weapon or weapon palms. Carry has the shallow source-calibrated native bearing; cardinal active-aim examples change bearing and location coherently. No clipping at the full canvas edges."
+        },
+        {
+          "severity": "none",
+          "confidence": "high",
+          "region": "Grip/contact and depth",
+          "observation": "Single palm remains centered on the handle in near views; far contact is occluded by original body silhouette. S/E near and N/W far are consistently represented; complete hidden item remains retained in the PSD recipe and unchanged canonical source."
+        },
+        {
+          "severity": "none",
+          "confidence": "high",
+          "region": "Recipient and intended size",
+          "observation": "Sheeptaur body silhouette remains recognizable and unchanged by the weapon proof. Source weapon silhouette and main/support contact survive small-size inspection where exposed. Wider recipients legitimately obscure more of the far item; complete invisibility in stocky north carry is body occlusion, not deletion."
+        }
+      ],
+      "required_correction": null,
+      "limits": "All 12 original 1280 PNGs and full/small sheets visually inspected. PSD/reopened files inventoried with exact hashes; native readback mechanics and full source preservation audit owned separately by parent."
+    },
+    {
+      "kind": "weapon_recipient_fit",
+      "recipient": "sheeptaur-female-fat",
+      "item": "vibro-blade",
+      "decision": "APPROVED",
+      "reviewed_full_frames": [
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-fat/vibro-blade/rest-south.png",
+          "sha256": "74a693aee603a64aefafffe64d7ed0bddfec3aed72a3596aaa24b07315e5b83b",
+          "state": "rest",
+          "facing": "south",
+          "depth": "near",
+          "hand_count": 0
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-fat/vibro-blade/rest-east.png",
+          "sha256": "0589492816c5550bdc6dd68dab6f29daa4e66425b0e81f9b720d07466aafa013",
+          "state": "rest",
+          "facing": "east",
+          "depth": "near",
+          "hand_count": 0
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-fat/vibro-blade/rest-north.png",
+          "sha256": "af6f4c384007cb81186cfc8bd7345c5e8245d99995535b65b556247d1240e166",
+          "state": "rest",
+          "facing": "north",
+          "depth": "far",
+          "hand_count": 0
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-fat/vibro-blade/rest-west.png",
+          "sha256": "7cce020dd19380d009312af3ede3e37f3e2fcb547bc635391662f54408716ca7",
+          "state": "rest",
+          "facing": "west",
+          "depth": "far",
+          "hand_count": 0
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-fat/vibro-blade/drafted-carry-south.png",
+          "sha256": "773a2c926e9746e654b599f928f522c666f12bff704efd377b09ab6e7774fab2",
+          "state": "drafted-carry",
+          "facing": "south",
+          "depth": "near",
+          "hand_count": 1
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-fat/vibro-blade/drafted-carry-east.png",
+          "sha256": "83162cb226afc8589c28bd18700d75cc595300e3b4234618a234e40948b678d3",
+          "state": "drafted-carry",
+          "facing": "east",
+          "depth": "near",
+          "hand_count": 1
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-fat/vibro-blade/drafted-carry-north.png",
+          "sha256": "3033a51f42c179826e2a0f3e71c49bcf0c31350347a8df447f26edc52ec7d388",
+          "state": "drafted-carry",
+          "facing": "north",
+          "depth": "far",
+          "hand_count": 1
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-fat/vibro-blade/drafted-carry-west.png",
+          "sha256": "44cf71e7ac7bf2a9c9d23da606bae8dcf5327bbaf8c296cad3f7b236520051c4",
+          "state": "drafted-carry",
+          "facing": "west",
+          "depth": "far",
+          "hand_count": 1
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-fat/vibro-blade/active-aim-south.png",
+          "sha256": "0fb8938f81e21ffb8de2646b5884ca1fa6aad89b71ccd0c54508c4e428e7e93e",
+          "state": "active-aim",
+          "facing": "south",
+          "depth": "near",
+          "hand_count": 1
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-fat/vibro-blade/active-aim-east.png",
+          "sha256": "9d19da4209503379f0784dfa51dfe4c931333597ebab872d8ca6abb6ab93283c",
+          "state": "active-aim",
+          "facing": "east",
+          "depth": "near",
+          "hand_count": 1
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-fat/vibro-blade/active-aim-north.png",
+          "sha256": "4a06b36f680fd602c4df5a18f7aab8a73ff401282337fe8e07766fb75a207b1e",
+          "state": "active-aim",
+          "facing": "north",
+          "depth": "far",
+          "hand_count": 1
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-fat/vibro-blade/active-aim-west.png",
+          "sha256": "0128cfc78c444e7fec1c2d756d1e88d01fffc52b5459e2f5ca05dfc7c2eaa12e",
+          "state": "active-aim",
+          "facing": "west",
+          "depth": "far",
+          "hand_count": 1
+        }
+      ],
+      "reviewed_sheets": [
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-fat/vibro-blade/state-views.png",
+          "sha256": "266b0b517eac41060ab376679c403828572e7ef9c33596616b6888a585b56cdf"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-fat/vibro-blade/small-states.png",
+          "sha256": "da3374152fb825de15a467be3e70fa31304c7ac353b72e658bda9cd05681d8a9"
+        }
+      ],
+      "component_inventory": [
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-fat/vibro-blade/active-aim-east.png",
+          "sha256": "9d19da4209503379f0784dfa51dfe4c931333597ebab872d8ca6abb6ab93283c"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-fat/vibro-blade/active-aim-east.psd",
+          "sha256": "958e0ee8aab53a8b7aee9f4188948d02816300c59a6675aa52452e479b817d48"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-fat/vibro-blade/active-aim-north.png",
+          "sha256": "4a06b36f680fd602c4df5a18f7aab8a73ff401282337fe8e07766fb75a207b1e"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-fat/vibro-blade/active-aim-north.psd",
+          "sha256": "c9dcd2612bdd25dc8c11c107fae1615368ade7ab73d9fc5a2dce49f0612cf860"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-fat/vibro-blade/active-aim-south.png",
+          "sha256": "0fb8938f81e21ffb8de2646b5884ca1fa6aad89b71ccd0c54508c4e428e7e93e"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-fat/vibro-blade/active-aim-south.psd",
+          "sha256": "ad4e3599e97e646250ee663e9f9a89b0f8425eeef26fbdb7bb955fc5f9099e82"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-fat/vibro-blade/active-aim-west.png",
+          "sha256": "0128cfc78c444e7fec1c2d756d1e88d01fffc52b5459e2f5ca05dfc7c2eaa12e"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-fat/vibro-blade/active-aim-west.psd",
+          "sha256": "43328537d811a200e20cc32e7fcc99c23efdcf37302c56ad494142298ea90d44"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-fat/vibro-blade/controls.json",
+          "sha256": "4d99a4ef9f58aedee9e56fd2a7d168e776427671ba2e4531bfa1f4c5f6ef694e"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-fat/vibro-blade/drafted-carry-east.png",
+          "sha256": "83162cb226afc8589c28bd18700d75cc595300e3b4234618a234e40948b678d3"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-fat/vibro-blade/drafted-carry-east.psd",
+          "sha256": "3a9092abead1ce0d998fc22177c2c0ad6343e23f7cc1347493de8450f0a5b568"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-fat/vibro-blade/drafted-carry-north.png",
+          "sha256": "3033a51f42c179826e2a0f3e71c49bcf0c31350347a8df447f26edc52ec7d388"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-fat/vibro-blade/drafted-carry-north.psd",
+          "sha256": "88229e8d1c27a0bf42fbe38aa427101efb6c16e5bd5437f2be3007da819da79a"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-fat/vibro-blade/drafted-carry-south.png",
+          "sha256": "773a2c926e9746e654b599f928f522c666f12bff704efd377b09ab6e7774fab2"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-fat/vibro-blade/drafted-carry-south.psd",
+          "sha256": "bd667f68f667696dd1e17a6b881a5aada604c357ad780c4f56d63fc02eeb91b7"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-fat/vibro-blade/drafted-carry-west.png",
+          "sha256": "44cf71e7ac7bf2a9c9d23da606bae8dcf5327bbaf8c296cad3f7b236520051c4"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-fat/vibro-blade/drafted-carry-west.psd",
+          "sha256": "ad76154f3f42b2763eae7f216cf11d7ab7a5eb0f9bdbcf9a973d0e59e844faf4"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-fat/vibro-blade/reopened-active-aim-east.png",
+          "sha256": "9d19da4209503379f0784dfa51dfe4c931333597ebab872d8ca6abb6ab93283c"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-fat/vibro-blade/reopened-active-aim-north.png",
+          "sha256": "4a06b36f680fd602c4df5a18f7aab8a73ff401282337fe8e07766fb75a207b1e"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-fat/vibro-blade/reopened-active-aim-south.png",
+          "sha256": "0fb8938f81e21ffb8de2646b5884ca1fa6aad89b71ccd0c54508c4e428e7e93e"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-fat/vibro-blade/reopened-active-aim-west.png",
+          "sha256": "0128cfc78c444e7fec1c2d756d1e88d01fffc52b5459e2f5ca05dfc7c2eaa12e"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-fat/vibro-blade/reopened-drafted-carry-east.png",
+          "sha256": "83162cb226afc8589c28bd18700d75cc595300e3b4234618a234e40948b678d3"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-fat/vibro-blade/reopened-drafted-carry-north.png",
+          "sha256": "3033a51f42c179826e2a0f3e71c49bcf0c31350347a8df447f26edc52ec7d388"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-fat/vibro-blade/reopened-drafted-carry-south.png",
+          "sha256": "773a2c926e9746e654b599f928f522c666f12bff704efd377b09ab6e7774fab2"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-fat/vibro-blade/reopened-drafted-carry-west.png",
+          "sha256": "44cf71e7ac7bf2a9c9d23da606bae8dcf5327bbaf8c296cad3f7b236520051c4"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-fat/vibro-blade/reopened-rest-east.png",
+          "sha256": "0589492816c5550bdc6dd68dab6f29daa4e66425b0e81f9b720d07466aafa013"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-fat/vibro-blade/reopened-rest-north.png",
+          "sha256": "af6f4c384007cb81186cfc8bd7345c5e8245d99995535b65b556247d1240e166"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-fat/vibro-blade/reopened-rest-south.png",
+          "sha256": "74a693aee603a64aefafffe64d7ed0bddfec3aed72a3596aaa24b07315e5b83b"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-fat/vibro-blade/reopened-rest-west.png",
+          "sha256": "7cce020dd19380d009312af3ede3e37f3e2fcb547bc635391662f54408716ca7"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-fat/vibro-blade/rest-east.png",
+          "sha256": "0589492816c5550bdc6dd68dab6f29daa4e66425b0e81f9b720d07466aafa013"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-fat/vibro-blade/rest-east.psd",
+          "sha256": "95e233cc28035b035903d1ab4b3b99801599d51ac0763293248e4782a5fb9662"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-fat/vibro-blade/rest-north.png",
+          "sha256": "af6f4c384007cb81186cfc8bd7345c5e8245d99995535b65b556247d1240e166"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-fat/vibro-blade/rest-north.psd",
+          "sha256": "b7f8e68984e123b1ba67668148fda95fadcd7c9890f24add0148f9801873588c"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-fat/vibro-blade/rest-south.png",
+          "sha256": "74a693aee603a64aefafffe64d7ed0bddfec3aed72a3596aaa24b07315e5b83b"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-fat/vibro-blade/rest-south.psd",
+          "sha256": "6136df11f9c9ba7c081ed182561ff6e3c0a70f7e3253d12b3e56f0e886a25223"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-fat/vibro-blade/rest-west.png",
+          "sha256": "7cce020dd19380d009312af3ede3e37f3e2fcb547bc635391662f54408716ca7"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-fat/vibro-blade/rest-west.psd",
+          "sha256": "ad497aba6cc5c65efb15d0eea5f2d440c5408662ba929e86b524c04c894c3d8b"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-fat/vibro-blade/small-states.png",
+          "sha256": "da3374152fb825de15a467be3e70fa31304c7ac353b72e658bda9cd05681d8a9"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/sheeptaur-female-fat/vibro-blade/state-views.png",
+          "sha256": "266b0b517eac41060ab376679c403828572e7ef9c33596616b6888a585b56cdf"
+        }
+      ],
+      "findings": [
+        {
+          "severity": "none",
+          "confidence": "high",
+          "region": "Rest / carry / aim",
+          "observation": "All four ordinary-rest frames have no weapon or weapon palms. Carry has the shallow source-calibrated native bearing; cardinal active-aim examples change bearing and location coherently. No clipping at the full canvas edges."
+        },
+        {
+          "severity": "none",
+          "confidence": "high",
+          "region": "Grip/contact and depth",
+          "observation": "Single palm remains centered on the handle in near views; far contact is occluded by original body silhouette. S/E near and N/W far are consistently represented; complete hidden item remains retained in the PSD recipe and unchanged canonical source."
+        },
+        {
+          "severity": "none",
+          "confidence": "high",
+          "region": "Recipient and intended size",
+          "observation": "Sheeptaur body silhouette remains recognizable and unchanged by the weapon proof. Source weapon silhouette and main/support contact survive small-size inspection where exposed. Wider recipients legitimately obscure more of the far item; complete invisibility in stocky north carry is body occlusion, not deletion."
+        }
+      ],
+      "required_correction": null,
+      "limits": "All 12 original 1280 PNGs and full/small sheets visually inspected. PSD/reopened files inventoried with exact hashes; native readback mechanics and full source preservation audit owned separately by parent."
+    },
+    {
+      "kind": "weapon_recipient_fit",
+      "recipient": "human-male-standard",
+      "item": "steel-war-hammer-two-handed",
+      "decision": "APPROVED",
+      "reviewed_full_frames": [
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/steel-war-hammer-two-handed/rest-south.png",
+          "sha256": "8112be1cbd522c92dc67da39b0133ffd3d386433d996f08bf95d90400a4df212",
+          "state": "rest",
+          "facing": "south",
+          "depth": "near",
+          "hand_count": 0
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/steel-war-hammer-two-handed/rest-east.png",
+          "sha256": "d22fb18ebb43375389749d0f2d94397add3ad9ac530de2bdce92fae32476a8df",
+          "state": "rest",
+          "facing": "east",
+          "depth": "near",
+          "hand_count": 0
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/steel-war-hammer-two-handed/rest-north.png",
+          "sha256": "ec7476f2b1b32343d5f0537bf264aea906745011704f8b315043df0abf34fc63",
+          "state": "rest",
+          "facing": "north",
+          "depth": "far",
+          "hand_count": 0
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/steel-war-hammer-two-handed/rest-west.png",
+          "sha256": "26f2eb82a2bd28166c3a5d719cf8c427690acccab6c9876988740accd5dec264",
+          "state": "rest",
+          "facing": "west",
+          "depth": "far",
+          "hand_count": 0
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/steel-war-hammer-two-handed/drafted-carry-south.png",
+          "sha256": "254f485b41b23fbaca515538d710895b3ed72756d300ae0f4bfce09098d40645",
+          "state": "drafted-carry",
+          "facing": "south",
+          "depth": "near",
+          "hand_count": 2
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/steel-war-hammer-two-handed/drafted-carry-east.png",
+          "sha256": "158d75d45cae02b30f56eb503810de702262478d5cd3f5afcb6524ee85145e9e",
+          "state": "drafted-carry",
+          "facing": "east",
+          "depth": "near",
+          "hand_count": 2
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/steel-war-hammer-two-handed/drafted-carry-north.png",
+          "sha256": "cea26bf8a334630bd99c1c4c13885c8ba0ddc2226d0f5350e0f6f3c047acbad1",
+          "state": "drafted-carry",
+          "facing": "north",
+          "depth": "far",
+          "hand_count": 2
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/steel-war-hammer-two-handed/drafted-carry-west.png",
+          "sha256": "c22bdee82cc1854dce6e5085502923a68df42abfe182b763fcf1ad5a8765859b",
+          "state": "drafted-carry",
+          "facing": "west",
+          "depth": "far",
+          "hand_count": 2
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/steel-war-hammer-two-handed/active-aim-south.png",
+          "sha256": "f97e9f258af83e327c987ae64fa8ba8f5abda74b01ca69a578e8d1dc2678b802",
+          "state": "active-aim",
+          "facing": "south",
+          "depth": "near",
+          "hand_count": 2
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/steel-war-hammer-two-handed/active-aim-east.png",
+          "sha256": "0c7dfc0b78f0496226647e44520b97c37856a3506627a79648e8f7b0afd45a3e",
+          "state": "active-aim",
+          "facing": "east",
+          "depth": "near",
+          "hand_count": 2
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/steel-war-hammer-two-handed/active-aim-north.png",
+          "sha256": "924eb03003440907dce721d89208f795528bb4c9d8814a2e383933c02a266ab5",
+          "state": "active-aim",
+          "facing": "north",
+          "depth": "far",
+          "hand_count": 2
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/steel-war-hammer-two-handed/active-aim-west.png",
+          "sha256": "5b0d3edda6963fce9abe8fce84eafdfefef6c595d6c3aa26f24ce4d1fc78fee3",
+          "state": "active-aim",
+          "facing": "west",
+          "depth": "far",
+          "hand_count": 2
+        }
+      ],
+      "reviewed_sheets": [
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/steel-war-hammer-two-handed/state-views.png",
+          "sha256": "4b6ad72e7830a2ee3c7c919c3e7613fd98fe6415c5aa8e01e961d73d63d9747d"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/steel-war-hammer-two-handed/small-states.png",
+          "sha256": "0dedfbabd04a320dec3f3907ed4621daba0f6335bb7e7700d9b77554ba97374b"
+        }
+      ],
+      "component_inventory": [
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/steel-war-hammer-two-handed/active-aim-east.png",
+          "sha256": "0c7dfc0b78f0496226647e44520b97c37856a3506627a79648e8f7b0afd45a3e"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/steel-war-hammer-two-handed/active-aim-east.psd",
+          "sha256": "3cb3cd4b7fda638f31111d16a952ef8d9a221c9c9b5dc4f646d70753c99d7a1b"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/steel-war-hammer-two-handed/active-aim-north.png",
+          "sha256": "924eb03003440907dce721d89208f795528bb4c9d8814a2e383933c02a266ab5"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/steel-war-hammer-two-handed/active-aim-north.psd",
+          "sha256": "9ef8b470295818f05044fd2d5093bffdd111c3974e5dd6fac745c23a451dc9dc"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/steel-war-hammer-two-handed/active-aim-south.png",
+          "sha256": "f97e9f258af83e327c987ae64fa8ba8f5abda74b01ca69a578e8d1dc2678b802"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/steel-war-hammer-two-handed/active-aim-south.psd",
+          "sha256": "2724a474923a534aa9971a3f6d24926d7339526735658a4bc70ce7284307670e"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/steel-war-hammer-two-handed/active-aim-west.png",
+          "sha256": "5b0d3edda6963fce9abe8fce84eafdfefef6c595d6c3aa26f24ce4d1fc78fee3"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/steel-war-hammer-two-handed/active-aim-west.psd",
+          "sha256": "70102e0ab4ff0943762f2893a8b5e6e217f03d9d406340db6a8d2345291fddf9"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/steel-war-hammer-two-handed/controls.json",
+          "sha256": "bc4f52c773266d0a11f63fd8bf0b6ae1b0a76628b8aef1ddc1b762c490ce16f0"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/steel-war-hammer-two-handed/drafted-carry-east.png",
+          "sha256": "158d75d45cae02b30f56eb503810de702262478d5cd3f5afcb6524ee85145e9e"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/steel-war-hammer-two-handed/drafted-carry-east.psd",
+          "sha256": "4ceb552bda146164e6174d8eec87b8011f5bb64ef83f9f32519c31021b8a6332"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/steel-war-hammer-two-handed/drafted-carry-north.png",
+          "sha256": "cea26bf8a334630bd99c1c4c13885c8ba0ddc2226d0f5350e0f6f3c047acbad1"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/steel-war-hammer-two-handed/drafted-carry-north.psd",
+          "sha256": "72414dbb0224910c9cd430278ab283e2b75d796fb8d932f92aae4f57562b63a0"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/steel-war-hammer-two-handed/drafted-carry-south.png",
+          "sha256": "254f485b41b23fbaca515538d710895b3ed72756d300ae0f4bfce09098d40645"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/steel-war-hammer-two-handed/drafted-carry-south.psd",
+          "sha256": "6e50f4d526284c88881df40ec948d3e52576fa87a540abbb49b767d6684f105d"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/steel-war-hammer-two-handed/drafted-carry-west.png",
+          "sha256": "c22bdee82cc1854dce6e5085502923a68df42abfe182b763fcf1ad5a8765859b"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/steel-war-hammer-two-handed/drafted-carry-west.psd",
+          "sha256": "6f420b35de9fb7e122e18dd393d6efc26a1118ec1af9923a1b9d41e33386f2a3"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/steel-war-hammer-two-handed/reopened-active-aim-east.png",
+          "sha256": "0c7dfc0b78f0496226647e44520b97c37856a3506627a79648e8f7b0afd45a3e"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/steel-war-hammer-two-handed/reopened-active-aim-north.png",
+          "sha256": "924eb03003440907dce721d89208f795528bb4c9d8814a2e383933c02a266ab5"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/steel-war-hammer-two-handed/reopened-active-aim-south.png",
+          "sha256": "f97e9f258af83e327c987ae64fa8ba8f5abda74b01ca69a578e8d1dc2678b802"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/steel-war-hammer-two-handed/reopened-active-aim-west.png",
+          "sha256": "5b0d3edda6963fce9abe8fce84eafdfefef6c595d6c3aa26f24ce4d1fc78fee3"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/steel-war-hammer-two-handed/reopened-drafted-carry-east.png",
+          "sha256": "158d75d45cae02b30f56eb503810de702262478d5cd3f5afcb6524ee85145e9e"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/steel-war-hammer-two-handed/reopened-drafted-carry-north.png",
+          "sha256": "cea26bf8a334630bd99c1c4c13885c8ba0ddc2226d0f5350e0f6f3c047acbad1"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/steel-war-hammer-two-handed/reopened-drafted-carry-south.png",
+          "sha256": "254f485b41b23fbaca515538d710895b3ed72756d300ae0f4bfce09098d40645"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/steel-war-hammer-two-handed/reopened-drafted-carry-west.png",
+          "sha256": "c22bdee82cc1854dce6e5085502923a68df42abfe182b763fcf1ad5a8765859b"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/steel-war-hammer-two-handed/reopened-rest-east.png",
+          "sha256": "d22fb18ebb43375389749d0f2d94397add3ad9ac530de2bdce92fae32476a8df"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/steel-war-hammer-two-handed/reopened-rest-north.png",
+          "sha256": "ec7476f2b1b32343d5f0537bf264aea906745011704f8b315043df0abf34fc63"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/steel-war-hammer-two-handed/reopened-rest-south.png",
+          "sha256": "8112be1cbd522c92dc67da39b0133ffd3d386433d996f08bf95d90400a4df212"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/steel-war-hammer-two-handed/reopened-rest-west.png",
+          "sha256": "26f2eb82a2bd28166c3a5d719cf8c427690acccab6c9876988740accd5dec264"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/steel-war-hammer-two-handed/rest-east.png",
+          "sha256": "d22fb18ebb43375389749d0f2d94397add3ad9ac530de2bdce92fae32476a8df"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/steel-war-hammer-two-handed/rest-east.psd",
+          "sha256": "bf422282f598b9f69d47df2490e0cdae86b4f382ccb353d7c3dc0ecb30ccb00d"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/steel-war-hammer-two-handed/rest-north.png",
+          "sha256": "ec7476f2b1b32343d5f0537bf264aea906745011704f8b315043df0abf34fc63"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/steel-war-hammer-two-handed/rest-north.psd",
+          "sha256": "a45653a9c201650dea53b0545ab4576e0d26d646145ff082d4d1ce31e54a9405"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/steel-war-hammer-two-handed/rest-south.png",
+          "sha256": "8112be1cbd522c92dc67da39b0133ffd3d386433d996f08bf95d90400a4df212"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/steel-war-hammer-two-handed/rest-south.psd",
+          "sha256": "5fb58a5b2023396ad1f51a791ee854b37493ccc141835334ae686aec5a7241b6"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/steel-war-hammer-two-handed/rest-west.png",
+          "sha256": "26f2eb82a2bd28166c3a5d719cf8c427690acccab6c9876988740accd5dec264"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/steel-war-hammer-two-handed/rest-west.psd",
+          "sha256": "8e3b730babe2ffdf2c5f1947ccebc62428e730bf5e61259e2f8578981a89f77c"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/steel-war-hammer-two-handed/small-states.png",
+          "sha256": "0dedfbabd04a320dec3f3907ed4621daba0f6335bb7e7700d9b77554ba97374b"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/rimworld-weapon-states-v1/human-male-standard/steel-war-hammer-two-handed/state-views.png",
+          "sha256": "4b6ad72e7830a2ee3c7c919c3e7613fd98fe6415c5aa8e01e961d73d63d9747d"
+        }
+      ],
+      "findings": [
+        {
+          "severity": "none",
+          "confidence": "high",
+          "region": "Rest / carry / aim",
+          "observation": "All four ordinary-rest frames have no weapon or weapon palms. Carry has the shallow source-calibrated native bearing; cardinal active-aim examples change bearing and location coherently. No clipping at the full canvas edges."
+        },
+        {
+          "severity": "none",
+          "confidence": "high",
+          "region": "Grip/contact and depth",
+          "observation": "Two separated palms remain on the actual shaft grip span, including side aim; far palms are genuinely body-occluded. S/E near and N/W far are consistently represented; complete hidden item remains retained in the PSD recipe and unchanged canonical source."
+        },
+        {
+          "severity": "none",
+          "confidence": "high",
+          "region": "Recipient and intended size",
+          "observation": "Human body silhouette remains recognizable and unchanged by the weapon proof. Source weapon silhouette and main/support contact survive small-size inspection where exposed. Wider recipients legitimately obscure more of the far item; complete invisibility in stocky north carry is body occlusion, not deletion."
+        }
+      ],
+      "required_correction": null,
+      "limits": "All 12 original 1280 PNGs and full/small sheets visually inspected. PSD/reopened files inventoried with exact hashes; native readback mechanics and full source preservation audit owned separately by parent."
+    }
+  ],
+  "coverage": {
+    "source_conversions": 4,
+    "recipient_fits": 9,
+    "full_frames_visually_inspected": 108,
+    "full_sheets_inspected": 9,
+    "small_sheets_inspected": 9,
+    "APPROVED": 13,
+    "CHANGES REQUIRED": 0,
+    "NOT REVIEWED": 0,
+    "unresolved_blockers": []
+  }
+}

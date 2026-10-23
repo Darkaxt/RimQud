@@ -186,11 +186,13 @@ one another, including the joins, rump/tail contour and all leg masses.
 ## 5. Review, save and verify
 
 Run a bounded structural review after generation/refinement and consequential
-native surgery, using the main skill's review contract. Independent review is
-used only when explicitly authorized and permitted by standing delegation rules;
-otherwise the main agent performs the review directly. Record what ran, exact
-reviewed hashes and the main agent's dispositions. A new shape edit invalidates
-the affected earlier review; unchanged evidence may be reused.
+native surgery, using the main skill's required independent approval contract.
+Each body variant needs its own decision covering every required facing and
+its exact current hashes. Main-author inspection cannot replace agent approval.
+Observe standing delegation rules; if a permitted reviewer cannot run, approval
+remains pending. Record what ran, reviewed hashes and main-author dispositions.
+A new shape edit invalidates the affected approval; unchanged applicable
+evidence may be reused.
 
 Check full torso and source build, strong outlines/shadows, cardinal facing,
 fore/hind roots, thick thighs, rounded knees, substantial belly, organic contour,

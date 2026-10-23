@@ -97,6 +97,13 @@ preparation, the documented local opaque-square reference is the tested fallback
 when pixel-cleaned references prove unsuitable; read the route evidence and
 limits in the complete-body procedure before choosing inputs.
 
+**Footwear needs actual support.** Do not render shoes on a footless body stump
+or woolly knee, or call such placement an accepted limbless abstraction. Require
+supporting anatomy or an explicitly accepted support/attachment before fitting
+and rendering footwear. A footwear proxy cannot invent missing feet/lower legs.
+Keep unsupported shoes withheld, and do not add anatomy to an approved body
+texture to make them fit without an explicit requirement.
+
 **The renderer owns head placement.** Author bodies, heads and headgear as
 separate assets. Body conversion does not require an offline head composition,
 per-body head placement or an accepted head-to-body preview. Fit hats, horns and
@@ -327,17 +334,23 @@ review their mapped Blender renders in every required view.** A flat swatch
 cannot demonstrate body fit or cardinal geometry. For whole-image body refinement,
 review the actual result before extraction or further fitting. This also applies after consequential native donor/pose
 transformations. Follow [the fast structural review contract](references/fast-structural-review.md).
-Use an independent fresh agent only when explicitly authorized and permitted
-by the standing delegation rules. Otherwise the main author performs and records
-the bounded review directly. Missing worker availability does not prevent direct
-review; never invent an independent pass. This applies to bodies, equipment,
-furniture, scenery and tiles, including refinement/correction retries.
+**Every conversion requires independent agent review and explicit approval of
+its current outputs before generation-ready or authoring-complete credit.** This
+applies to each body variant, equipment/object/tile conversion and its required
+views, states and recipient fits, including consequential corrections. A single
+reviewer may process a bounded inventory sequentially, but must record a decision
+and reviewed hashes for every entry; a sample or batch-wide pass is insufficient.
+The main author's checks complement this gate and cannot replace it. Follow
+standing delegation authorization, model and concurrency rules. If a permitted
+reviewer cannot run, retain the review requirement as pending rather than granting
+approval from the author's own inspection. Reuse approval only for unchanged
+reviewed bytes and applicable context; changed outputs require fresh approval.
 
 Inspect structural quality at that same point. Apply this to every required view.
 Compare every required facing with the fixed construction and source metadata:
 check part continuity, attachment, thickness, coverage, openings and consistent
 orientation. Inspect both the full final output and its intended-size view;
-small display size does not excuse broken construction. For example, sandal
+small display size does not excuse broken construction. Where feet exist, sandal
 straps must wrap over the foot's actual height/instep and connect to their intended
 anchors, rather than ending halfway up the foot as disconnected strips.
 The main author must read any independent findings, inspect flagged regions and

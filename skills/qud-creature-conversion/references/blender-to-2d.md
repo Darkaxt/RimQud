@@ -53,6 +53,10 @@ source step, required view/state, or final native acceptance.
    and pivot; reuse them across bodies sharing it. Do not require per-body head
    placement or a whole-body preview to author hats or horns. The renderer owns
    final head/body placement and integrated depth.
+   Footwear cannot be rendered on a footless stump or woolly knee. Require actual
+   supporting anatomy or an explicitly accepted support/attachment; leave the
+   footwear withheld when that support is absent. Never invent it in a proxy or
+   silently alter the approved body texture.
 4. Fit the object to the proxy: straps wrap over the full instep and meet sole
    anchors; garments cover the intended shoulder/hump/limbs; roots emerge from
    the intended surface; grips contact the actual hand. Give the model enough
@@ -76,6 +80,15 @@ source step, required view/state, or final native acceptance.
    particularly ears, cuffs and foot height. Do not erase cloth to encode depth.
 
 ## Finish without losing the shape
+
+For weapon-state authoring, distinguish ordinary rest, drafted/open carry and
+active target-driven aiming using the actual destination renderer's behavior.
+Record the source texture axis, item angle offset, flip convention, draw origin
+and separate main/support grips. Calibrate visible bearings against the actual
+reference texture as well as code; a raw aim angle alone is not a shaft angle.
+One-/two-hand grip counts do not imply a separate native carry-angle branch.
+Keep actor palms independent and attach both grips to the same item transform.
+Offline pose proofs and saved controls do not establish runtime state wiring.
 
 Prefer simple Blender materials/toon shading, grooves and rendered contours
 (for example Freestyle), then limited manual pixel work for edge cleanup,
@@ -125,5 +138,8 @@ Show actual images for: source/metadata/reference; editable model and fit proxy;
 raw cardinal renders; contextual fit; outline/material finishing; any generated material swatch and its mapped renders; review, rejection/selection and resulting masks/assembly. Save hashes,
 camera/scale parameters, model version, exact prompts and the chosen source in
 the entry's lazy HTML report. Label a stage not performed rather than fabricating
-an image. These are authoring checks. Native/game validation still waits for all
+an image. Each conversion also needs independent agent approval under the main
+skill's review contract, covering its current facings/states and recipient fits;
+author inspection or a material-swatch pass does not approve the complete item.
+These are authoring checks. Native/game validation still waits for all
 pending ledger entries to satisfy the full generation gate.

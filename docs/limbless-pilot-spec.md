@@ -141,8 +141,7 @@ Initial weapon sequence: Vibro Blade (sword), Shillelagh (cane), Iron Vinereaper
 (half-moon cutting head on a stick; source confirms crescent form).
 Remaining actual equipment: Woven Tunic, Sandals, Wide-brimmed Hat, Cloth Robe,
 Chain Mail, Horns, Leather Boots. Reuse and refine saved Blender horns rather
-than discarding their editable geometry. A body with no feet represents footwear
-through a documented lower-body equipment presentation; do not invent feet.
+than discarding their editable geometry. Footwear requires actual supporting anatomy or an explicitly accepted support/attachment. Do not render shoes directly on a footless body stump or woolly knee, invent feet in a proxy, or add anatomy to body textures without explicit authorization.
 
 P2-SILHOUETTE (explicit user correction): always base equipment on the original
 Qud silhouette. Inspect shaft/head proportions, alignment, opening/negative space,
@@ -224,7 +223,7 @@ required by P9 still depends on actual pilot validation.
 
 | Stage | Status | Requirements and acceptance |
 | --- | --- | --- |
-| 1. Author selected bodies and complete equipment sets | COMPLETE | P0-P3 and P10: source fidelity, exhaustive tracking, registered body variants, editable Blender items, pose/hand compositions reviewed in all facings; P8 authoring report surface |
+| 1. Author selected bodies and complete equipment sets | BLOCKED | P0-P3 and P10: source fidelity, exhaustive tracking, registered body variants, editable Blender items, pose/hand compositions reviewed in all facings; P8 authoring report surface |
 | 2. Integrate and validate native appearance lifecycle | NOT STARTED | P4-P5 and P7: real player/NPC assignment, multi-slot equipment, combat, death/loot, save/load and movement evidence |
 | 3. Correct terrain and validate integrated views | BLOCKED | P6-P7: source-faithful paths/reeds, all four native captures, game-scale and performance review |
 | 4. Reconcile, deploy guidance and deliver pilot | NOT STARTED | P8-P9: compact final report, no unresolved pilot criteria, skill parity, ledgers, verified commit and local usable delivery |
@@ -237,13 +236,7 @@ Stage4 RECONCILE-FINAL checks the complete requirement across all categories.
 This corrects the derived ledger's earlier cross-stage wording; no terrain,
 plant or native fidelity check is removed or treated as completed by Stage1 art.
 
-Stage1 is COMPLETE. The current authoring catalog binds 20 body sets (60
-directional views), the selected editable equipment, full/visible exports,
-material/ownership masks and reviewed recipient/pose proofs. Female Fat body
-registration/restoration review is reconciled against current hashes and the
-native pose evidence. Four tunics and two dromad robes now use closed shoulders;
-current mail, corrected north fore-boots and independent headgear fits are selected.
-All 152 Stage1 acceptance rows pass. Source body bytes remain unchanged.
+Stage1 is BLOCKED on the six unsupported footwear fits. Full independent review is finished, and all 47 supported current conversions are approved after headgear v5 and weapon-state corrections. The authoring catalog binds 20 body sets/60 directional views, editable equipment, full/visible exports, material/ownership masks and reviewed recipient/state proofs. Closed-shoulder tunics/robes, mail, horns, banded hats and rest/carry/aim weapon proofs are independently reviewed. Source body bytes remain unchanged. Current sandals/boots are withheld and unapproved because actual support is absent.
 The earlier missing views, withheld north and rejected generation attempts below
 are historical; they no longer describe canonical body availability.
 
@@ -252,7 +245,7 @@ combat/death/loot/save behavior and palette application remain unverified.
 Stage3 stays BLOCKED on native integration/captures; Stage4 is NOT STARTED.
 The user requested Stage1 only; no native execution or pilot release is credited.
 
-Stage-boundary debt assessment: no unresolved Stage1 blockers or tracked deferrals.
+Stage-boundary assessment: six footwear fits and the complete-set approval/source gates remain blocked on actual support. All47 supported conversions are independently approved; no current-scope refactor is required.
 Authoring selection and verification: local/limbless-pilot-v1/stage1-authoring-v1/.
 
 Authoring checkpoint: rejected raw alpha extrusion because diagonal sprite pixels
@@ -613,3 +606,20 @@ The user selected a different trial: give ImageGen the existing mail texture as 
 ### 2026-10-23: selected material-only default
 
 The user accepted the flat chain-mail material trial and instructed that this become the skill default. ImageGen supplies only material swatches from material references; Blender applies them to fitted models and owns shape, shading and cardinal views. Preserve body pixels and source-bound equipment ownership. Whole-outfit red-key work remains historical unless explicitly requested; regional bitmap fitting is for actual imported/historical raster needs. Mali body conversion remains separate. Stage 1 stays ACTIVE; this route selection does not approve every garment or native integration.
+
+
+2026-10-23 P0-INDEPENDENT-APPROVAL (user correction): every conversion requires an independent agent to review and explicitly approve its exact current outputs, including all required views/states and actual recipient fits. Main-author checks do not substitute. Previous Stage1 closure is withdrawn until this gate passes. One permitted reviewer may process the inventory sequentially, with a distinct decision and hashes for each entry.
+
+2026-10-23 P2-FOOTWEAR-SUPPORT (user rejection): current sandal/boot fits on footless body stumps and woolly knees are withdrawn. Shoes cannot render until actual supporting anatomy or an explicitly accepted support/attachment exists. Do not introduce anatomy or a new support design without an accepted requirement. Preserve rejected artifacts as history; do not list them among accepted conversions.
+
+2026-10-23 P3-RIMWORLD-POSE-REFERENCE (user request): inspect RimWorld itself for natural resting, drafted-carry and aiming positions, including actual one/two-hand item and hand-reference behavior. Do not equate drafted with actively aiming, or invent one-/two-hand distinctions unsupported by vanilla and the selected separate-hand source. Bind authoring poses to that evidence before independent approval.
+
+
+### 2026-10-23 — finish review and corrections before Stage2
+
+The user requires the complete independent conversion review before corrective authoring begins. Resolve the confirmed Stage1 findings and independently review changed outputs; pause before starting Stage2. Weapon corrections include the installed RimWorld ordinary-rest, drafted-carry and active-aim distinctions and actual one-/two-hand grip references. Before hat corrections, compare the 3D head proxy projection/volume with the exact destination head textures in all required views and update the fitting mesh if needed. Do not change the head/body artwork to fit the proxy. Unsupported footwear remains withheld until an explicit support requirement is resolved; no invented anatomy.
+
+
+### 2026-10-23 — reviewed corrections and remaining footwear support
+
+Full 53-entry independent review is finished with no unreviewed entries. The current supported 47-entry selection is independently approved after hat v5 and weapon-state corrections. Hat review includes the native enlarged sprite, explicit dark crown-base band and user-supplied fedora structure reference; corrected crown/proxy clearance and rounded cord are verified. Weapon contracts/proofs distinguish rest, drafted carry and target-driven active aim with source-axis calibration and separate main/support grips. All 60 body PNG hashes are unchanged. Six unsupported footwear fits remain withheld and unapproved; the complete Stage1 gate remains BLOCKED pending actual supporting anatomy or an explicitly accepted attachment. This is not a tracked deferral or stage completion. No supporting anatomy has been invented. Stage2 is NOT STARTED and execution stops before it as requested.

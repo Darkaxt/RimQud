@@ -33,6 +33,11 @@ to mail barding over the animal back and flanks. Keep upper-leg and tail clearan
 explicit in each view. Close unintended triangular torso/barrel notches with a
 connected fitted 3D panel; a masking patch does not repair that construction.
 
+Footwear is eligible only with actual supporting anatomy or an explicitly
+accepted support/attachment. Do not fit/render shoes directly on a footless
+stump or woolly knee, invent feet in a proxy, or add anatomy to the body without
+explicit authorization. Keep unsupported footwear withheld from approved sets.
+
 ### Connected mail, physical rings and belly girths
 
 For quadruped barding, flow the garment from the human back onto the animal
@@ -83,6 +88,13 @@ the fit recipient. Author its fit once per head geometry, independently of
 Thin/Standard/Hulk/Fat body builds. Missing body variants or unfinished runtime
 head placement do not block a head-only fit. The engine later positions the
 separate head and its equipment; do not bake either into a body texture.
+
+Before correcting an apparent headgear intersection, compare the head proxy's
+projections with the exact destination head textures in every required view at
+the same camera, scale and pivot. Update a mismatched proxy, then fit the complete
+item around that recipient. If the proxy already matches, correct the item rather
+than changing the source head to accommodate it. Numerical clearance and intact
+geometry require a final visual contact/occlusion check, including chin cords.
 
 Lock the body, cardinal camera, physical scale, common canvas and contact. The
 current examples use 512×1024 at contact (256,950); these are authoring coordinates,
@@ -206,7 +218,9 @@ a new ImageGen call. Record which facings or constraints needed no transformatio
 
 Review once for consequential source/fit/palette/ownership errors and correct
 them coherently. Do not create a per-edit game test cycle. Mark generation-ready
-only when the entry's authoring requirements are satisfied; keep native acceptance
+only when the entry's authoring requirements and required independent agent
+approval are satisfied; apply the main skill's review contract to every required
+facing and recipient fit. Main-author inspection cannot replace approval. Keep native acceptance
 pending. Finish that entry before activating another. Workflow invalidation
 preserves all history, removes readiness and requires a new per-entry process log.
 

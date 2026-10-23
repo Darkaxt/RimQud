@@ -9,14 +9,16 @@ cannot demonstrate recipient anatomy, coverage or cross-view fit.
 Run structural review after whole-image body refinement/correction, including
 retries, and after consequential native donor, proportion or pose edits. Review before
 extraction, further fitting or generation-ready credit. This is a short art
-inspection, not native/game validation. Do not turn it into an open-ended audit
-or a new approval gate.
+inspection, not native/game validation. Keep it bounded to the conversion's
+authoring acceptance criteria; it is the required independent authoring gate,
+not an additional user-approval checkpoint.
 
-Independent mode applies only when explicitly authorized and permitted by the
-standing delegation rules. Otherwise the main author performs this bounded
-inspection directly and records that mode. Unavailable workers do not block a
-direct review. When authorized, use a fresh agent without the authoring
-conversation. Give it only the asset ID,
+Every conversion requires a permitted independent agent's explicit approval.
+Main-author inspection is diagnostic and cannot substitute for that approval.
+Respect standing delegation authorization, model and concurrency constraints;
+if a permitted reviewer is unavailable, keep independent approval pending.
+Use a reviewer that did not author the conversion; it may re-review corrected
+versions. Give it only the asset ID,
 exact image paths/hashes, source-supported anatomy/parts, authored per-view fit
 contract, required views/states, unchanged manual/body reference, and intended
 display size. Include the actual result image(s) as a target; do not give the author's
@@ -25,6 +27,13 @@ same model as the main agent at Low reasoning effort when required by standing
 policy, with at most one active reviewer. The reviewer must not edit, regenerate,
 delegate or expand scope. Preserve launch identity and actual configuration;
 never invent an independent review that did not run.
+
+Source fidelity and recipient fit are separate acceptance checks. Enlarge tiny
+native sprites with nearest-neighbor sampling and compare their actual silhouette,
+negative space and primary/detail regions beside the candidate. A shared 3D model,
+good clearance or a continuous hidden curve does not prove source fidelity. Check
+recognizable bands, trims and major creases explicitly; do not replace a broad
+dark region with a thin line or use the description to justify a generic design.
 
 The reviewer must view the actual pixels of the result being reviewed: the
 swatch for material screening, and all required mapped facings/states for
@@ -71,6 +80,14 @@ success. Inspect the current final export, every required facing and small-scale
 proof; retain unresolved findings and main-author dispositions. Do not apply a
 review of older hashes to revised images or claim an ImageGen refinement that
 has not actually run.
+
+For every inventoried conversion, return APPROVED, CHANGES REQUIRED or NOT
+REVIEWED, with exact reviewed component/image hashes and covered views/states.
+APPROVED requires actual pixel inspection of all required outputs and sufficient
+source/fit evidence; missing evidence or uninspected views cannot pass. Record
+minor non-blocking polish separately. A shared dependency may reuse an unchanged
+hash review, but every consuming conversion still needs its own fit decision.
+Never summarize a sample as approval of the entire inventory.
 
 Return a compact finding list: asset, view/state, approximate region, concrete
 observation, confidence, severity, evidence image and correction principle. State
