@@ -631,3 +631,21 @@ The user instructed continuation after the Stage2 explanation, lifting the prior
 ### 2026-10-23: seated runtime head attachment
 
 The user supplied RimWorld gameplay references and rejected heads perched above the neck. Stage2 must seat the separate head into the neck/shoulder silhouette with visible overlap in every supported facing, preserving intrinsic long necks. Headgear follows the exact same attachment translation. Source body and head textures remain unchanged; this is renderer placement, not body authoring. A touching alpha edge alone does not satisfy HEAD-ENGINE-PLACEMENT.
+
+
+### 2026-10-23: restrained mail chest contour and NPC world scale
+
+The user requests a modest sternum recess and natural chest curvature in the mail garment, without exaggerated or sexualized shaping. Refine the three currently selected mail recipient meshes, preserving full coverage, continuous barding, ring scale, leg ownership and all source body/head textures. Reuse the accepted material. Independent all-facing garment review is required before replacing the selected mail exports. Stage1 is temporarily ACTIVE for this prerequisite fit correction; Stage2 is parked on its corrected recipient exports. After corrected authoring passes, Stage1 returns to its existing footwear BLOCKED state and Stage2 resumes.
+
+Render NPC actors at 60 percent of the previous scale in the Qud world, around their existing ground/contact pivot. Body, head, worn gear, hands and held items share this rendering scale. Native cells, movement, anatomy and item mechanics remain unchanged. The player scale remains unchanged under this NPC-specific request. Verify actual map-camera output at the new scale.
+
+The user clarified that 60 percent is illustrative, not an exact target. Compare the base/native Qud models with the current actors at identical camera/cell scale and document the measured ratio before selecting the reduction. Preserve relative species/body proportions. This clarification supersedes the exact 0.60 wording above.
+
+
+### 2026-10-23: NPC semantic palette ownership
+
+Color mappings must reflect the source NPC rather than tinting the whole actor with one tile color. Under the user-directed Yrame sheeptaur interpretation, the original blue accent belongs to sheep wool; human torso/head/hands retain human skin, horns and equipment retain independent colors. Keep source-bound per-surface masks separate from body RGB/alpha. Distinguish confirmed native colors from authored human-skin fallback choices when no explicit skin attribute exists; native tile foreground is not automatically skin. Verify both bare/equipped native outputs and region separation under item tint changes.
+
+For reports, default the sheep/wool surface to white while retaining current skin, horn and equipment colors. Keep the source-colored native view available and label the neutral-wool diagnostic distinctly from actual map-camera output.
+
+The user additionally identified mismatched head/body outline weights and missing equipment ink, potentially caused by different source resolutions. Measure the rendered physical line widths and sampling first; normalize crisp head/body/equipment linework to the same art style without changing accepted body textures. Inspect both close-up and actual intended gameplay size, including the newly calibrated NPC scale.

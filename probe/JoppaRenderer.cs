@@ -99,7 +99,20 @@ namespace RenderingTransplantProbe
                 foreach(var r in rendered)r.gameObject.layer=29;camera.cullingMask=1<<29;
                 camera.targetTexture=close;camera.orthographicSize=Mathf.Max(bounds.size.x,bounds.size.z)/2+.08f;camera.transform.position=new Vector3(bounds.center.x,100,bounds.center.z);camera.Render();
                 RenderTexture.active=close;image.ReadPixels(new Rect(0,0,512,512),0,0);image.Apply();File.WriteAllBytes(Path.Combine(ProbeRunner.Root,filename),image.EncodeToPNG());
-                limblessProofs[c.Instance]=new JObject{{"image",filename},{"camera","Actual isolated Unity scene close-up; separate from native map-camera capture"},{"orthographicSize",camera.orthographicSize},{"centerLocal",new JArray(bounds.center.x-actor.position.x,bounds.center.z-actor.position.z)},{"layers",new JArray(actor.GetComponentsInChildren<MeshRenderer>().Select(r=>new JObject{{"name",r.name},{"vertices",new JArray(r.GetComponent<MeshFilter>().sharedMesh.vertices.Select(v=>new JArray(v.x,v.y,v.z)))}}))}};
+                limblessProofs[c.Instance]=new JObject{{"image",filename},{"camera","Actual isolated Unity scene close-up; separate from native map-camera capture"},{"actorScale",actor.localScale.z},{"orthographicSize",camera.orthographicSize},{"centerLocal",new JArray(bounds.center.x-actor.position.x,bounds.center.z-actor.position.z)},{"layers",new JArray(actor.GetComponentsInChildren<MeshRenderer>().Select(r=>new JObject{{"name",r.name},{"vertices",new JArray(r.GetComponent<MeshFilter>().sharedMesh.vertices.Select(v=>new JArray(v.x,v.y,v.z)))}}))}};
+                if((string)c.Limbless["family"]=="sheeptaur")
+                {
+                    var bodyRenderer=rendered.Single(r=>r.name.StartsWith("body:"));var nativeMaterial=bodyRenderer.sharedMaterial;
+                    try
+                    {
+                        bodyRenderer.sharedMaterial=Material("Custom/Cutout","limbless:"+LimblessArt.ReportBodyTexture(c),Color.white);
+                        camera.Render();image.ReadPixels(new Rect(0,0,512,512),0,0);image.Apply();
+                        string neutral="report-"+filename;File.WriteAllBytes(Path.Combine(ProbeRunner.Root,neutral),image.EncodeToPNG());
+                        limblessProofs[c.Instance]["reportImage"]=neutral;
+                        limblessProofs[c.Instance]["reportPalette"]="White wool diagnostic; all other colors unchanged. Native image retains source palette.";
+                    }
+                    finally{bodyRenderer.sharedMaterial=nativeMaterial;}
+                }
             }
             finally{for(int i=0;i<rendered.Length;i++)rendered[i].gameObject.layer=oldLayers[i];camera.cullingMask=oldMask;camera.targetTexture=oldTarget;camera.transform.position=oldPosition;camera.orthographicSize=oldSize;RenderTexture.active=oldActive;UnityEngine.Object.DestroyImmediate(image);close.Release();UnityEngine.Object.DestroyImmediate(close);}
         }
@@ -334,6 +347,8 @@ namespace RenderingTransplantProbe
             bool flip=(!CurrentArt.Enabled && !LimblessArt.Enabled && c.Facing==3)^c.Display.HFlip;go.transform.localScale=new Vector3(flip?-1:1,1,1);
             if(LimblessArt.Enabled)
             {
+                float actorScale=(bool)c.Limbless["player"]?1f:(float)LimblessArt.Data["npc_world_scale"];
+                go.transform.localScale=new Vector3((flip?-1:1)*actorScale,1,actorScale);
                 var body=LimblessArt.Data["bodies"][(string)c.Limbless["variant"]];
                 foreach(var layer in LimblessArt.Layers(c))
                 {

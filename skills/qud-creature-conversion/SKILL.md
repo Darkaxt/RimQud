@@ -50,6 +50,17 @@ stays provisional: finish remaining conversions and confirmed structural fixes,
 then test the complete set in game before deciding further replacements. This
 change does not restart every ledger entry or waive the full generation gate.
 
+**Separate layers must share a projected art style.** Compare head, body and equipment
+pixel density, sampling and physical line weight at the same world/play scale. A small
+head texture enlarged over a high-resolution body can produce a heavy blurred border
+while thin garment ink disappears. Correct the derived head/equipment presentation and
+bind finished exports rather than raw material passes; preserve accepted body texture
+bytes. Measure the resulting dark rim after resampling: a new thin stroke does not
+remove an older thick border underneath it. Preserve facial features and registration
+while replacing excess derived edge ink. Validate the downsampled native result on a
+contrasting background: transparent PNGs viewed on black can hide the black boundary,
+while a numerically thin stroke may disappear at play scale.
+
 **Art-style finishing is required, not optional polish.** Match the selected
 reference's strong black silhouette and selective neckline, hem, overlap and
 major-fold lines at intended display size. Pale ring fragments, realistic metal
@@ -103,6 +114,8 @@ supporting anatomy or an explicitly accepted support/attachment before fitting
 and rendering footwear. A footwear proxy cannot invent missing feet/lower legs.
 Keep unsupported shoes withheld, and do not add anatomy to an approved body
 texture to make them fit without an explicit requirement.
+
+**Bind colors to source-supported surface regions.** Inspect the actual NPC sprite and available native palette/material attributes before assigning tints. A tile foreground or accent may describe clothing, fur or another surface; it is not automatically skin color. Keep skin, fur/wool/scales, horns/hair and equipment independently tintable with source-bound masks, while preserving shading and ink. Record confirmed color provenance separately from authored fallback choices and user-directed interpretations. For the user-selected Yrame sheeptaur, map the original blue accent to the sheep region and retain human skin on the human torso, head and hands; do not tint the whole actor blue or brown. For the current pilot reports, default wool to white only, retain the other current colors, and offer the actual source palette separately with honest diagnostic labels. Verify the current NPC in actual native palette/context, including equipment tint changes.
 
 **The renderer owns head placement.** Author bodies, heads and headgear as
 separate assets. Body conversion does not require an offline head composition,

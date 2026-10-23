@@ -18,6 +18,8 @@ def main():
         p=ROOT/r['path'];assert hashlib.sha256(p.read_bytes()).hexdigest()==r['sha256'],str(p)
         return read(p)
     approval=checked(catalog['current_independent_approval']);assert approval['approved']==47
+    wool_regions=read(BASE/'body-tint-regions-v2/controls.json')
+    head_ink=read(BASE/'head-ink-v3/controls.json')
     bodies={}
     for b in catalog['bodies']:
         model=checked(b['model']) if 'model' in b else b;views={}
@@ -30,6 +32,11 @@ def main():
             if b['family']=='sheeptaur' and f=='east':
                 x=np.flatnonzero(alpha[400]>128);origin[0]=float((x[0]+x[-1])/2)
             views[f]={'image':path,'neck_socket':socket,'weapon_origin':origin}
+            if b['key'] in wool_regions:
+                mask=wool_regions[b['key']][f]
+                assert mask['source']==v['body']
+                views[f]['wool_mask']=image(mask['mask']['path'])
+                assert refs[views[f]['wool_mask']]['sha256']==mask['mask']['sha256']
         bodies[b['key']]={k:b[k] for k in ['family','sex','canvas','contact','world_pixels']}
         bodies[b['key']]['views']=views
     heads={};headgear={}
@@ -43,6 +50,11 @@ def main():
                 alpha=np.array(Image.open(ROOT/p).getchannel('A'));ys,xs=np.nonzero(alpha>128)
                 bottom=int(ys.max());base_x=float(np.median(np.nonzero(alpha[max(0,bottom-1):bottom+1]>128)[1]))
                 hviews[f]={'image':p,'matrix':[h['scale'],0,0,h['scale'],*h['translation']],'pivot':[base_x*h['scale']+h['translation'][0],(bottom+1)*h['scale']+h['translation'][1]],'pivot_method':'Median lower opaque head edge, retaining the exact shared headgear registration'}
+                derived=head_ink[sex][f];assert derived['source_sha256']==refs[p]['sha256']
+                hviews[f]['source_image']=p
+                hviews[f]['image']=image(derived['image']['path'])
+                assert refs[hviews[f]['image']]['sha256']==derived['image']['sha256']
+                hviews[f]['matrix'][0]/=derived['factor'];hviews[f]['matrix'][3]/=derived['factor']
                 gviews[f]={'image':image(folder/f'visible-{f}.png'),'full':image(folder/f'{f}.png'),'detail':image(folder/f'detail-{f}.png')}
             heads[sex]={'views':hviews,'pivot':[256,330]}
             headgear[sex][item]=gviews
@@ -72,7 +84,9 @@ def main():
         garments.setdefault(g['variant'],{})[g['item']]=views
     mail=checked(catalog['mail'])
     for variant,views in mail['renders'].items():
-        garments.setdefault(variant,{})['chain-mail']={f:{'image':image(v['mail-visible']['path'])} for f,v in views.items()}
+        garments.setdefault(variant,{})['chain-mail']={f:{'image':image(v['finished-equipment']['path']),
+            'detail':image(BASE/'equipment/mail-material-fits-v2'/variant/f'visible-detail-{f}.png'),
+            'production_export':'Finished native PhotoCraft equipment with ink and source-occluded girths; raw material render is diagnostic only.'} for f,v in views.items()}
     weapons={}
     source_contracts=checked(catalog['weapon_state_contracts'])
     for w in source_contracts.values():
@@ -86,6 +100,9 @@ def main():
     data={'schema':'rimqud-native-limbless-v1','source_root':str(ROOT),'images':refs,'bodies':bodies,'heads':heads,'headgear':headgear,'garments':garments,'weapons':weapons,'weapon_recipients':recipients,'hands':hands,'named_families':{'Warden Yrame':'sheeptaur'},'named_variants':{'Mehmet':'human-male-standard','Tam':'dromad-male-standard','Warden Yrame':'sheeptaur-female-fat'},'native_items':{'Woven Tunic':'woven-tunic','Cloth Robe':'cloth-robe','Wide-brimmed Hat':'wide-brimmed-hat','Chain Mail':'chain-mail','Vibro Blade':'vibro-blade','Shillelagh':'shillelagh','Iron Vinereaper':'iron-vinereaper','Steel War Hammer':'steel-war-hammer-two-handed'},'withheld':['Sandals','Leather Boots'],'approval':catalog['current_independent_approval'],'limits':['Authoring source bytes unchanged. Native acceptance pending.','Unsupported item/recipient/anatomy uses native rendering; footwear never rendered on knees.']}
     del data['native_items']['Steel War Hammer']
     data['native_items']['Steel War Hammerth']='steel-war-hammer-two-handed'
+    data['npc_world_scale']=read(ROOT/'evidence/limbless-pilot-v1/npc-world-scale-calibration.json')['selected_npc_scale']
+    data['scale_evidence']='evidence/limbless-pilot-v1/npc-world-scale-calibration.json'
+    data['report_palette']='White sheep wool only; preserve current skin, horns and equipment. Native map retains actual source accents.'
     a.output.parent.mkdir(parents=True,exist_ok=True);a.output.write_text(json.dumps(data,indent=2)+'\n')
     print(json.dumps({'bodies':len(bodies),'source_images':len(refs),'output':str(a.output)}))
 if __name__=='__main__':main()

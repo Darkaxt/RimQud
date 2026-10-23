@@ -65,6 +65,8 @@ namespace RenderingTransplantProbe
             var b=Data["bodies"][variant];string sex=(string)b["sex"];
             var parts=o.Body.GetParts();
             var result=new JObject{{"instance",o.BaseID},{"variant",variant},{"family",Family(o)},{"sex",sex},{"anatomy",o.Body.Anatomy},{"topology",new JArray(parts.Select(PathOf).OrderBy(x=>x))},{"items",new JArray()}};
+            result["player"]=o==XRLCore.Core.Game.Player.Body;
+            result["nativePalette"]=new JObject{{"primary",RGBA(Fore(o))},{"detail",RGBA(Detail(o))}};
             if(o.Body.GetPartCount("Body")!=1 || o.Body.GetPartCount("Head")!=1 || o.Body.GetPartCount("Hand")!=2 || o.Body.GetPartCount("Arm")!=2 || o.HasEffect("Asleep") || o.HasEffect("Prone"))
                 result["fallback"]="Unsupported native topology or posture";
             var items=(JArray)result["items"];
@@ -130,13 +132,19 @@ namespace RenderingTransplantProbe
             double a=c*sx,b=s*sx,cc=-s*scale,d=c*scale;return new[]{a,b,cc,d,center[0]-a*pivot[0]-cc*pivot[1],center[1]-b*pivot[0]-d*pivot[1]};
         }
         static double[] Point(double[] m,JToken p){return new[]{m[0]*(double)p[0]+m[2]*(double)p[1]+m[4],m[1]*(double)p[0]+m[3]*(double)p[1]+m[5]};}
+        public static string ReportBodyTexture(JoppaCell c)
+        {
+            string f=c.Facing==0?"north":c.Facing==2?"south":"east";
+            var v=Data["bodies"][(string)c.Limbless["variant"]]["views"][f];
+            return Tint((string)v["image"],c.Display.Foreground,Color.white,null,(string)v["wool_mask"]);
+        }
         public static List<Layer> Layers(JoppaCell c)
         {
             var s=c.Limbless;string variant=(string)s["variant"],sex=(string)s["sex"],f=c.Facing==0?"north":c.Facing==2?"south":"east";
             bool west=c.Facing==3;var b=Data["bodies"][variant];var v=b["views"][f];var layers=new List<Layer>();
             Action<string,string,double[],float,bool> add=(texture,name,m,depth,mirror)=>layers.Add(new Layer{Texture=texture,Name=name,Matrix=m,Depth=depth,Mirror=mirror});
             Color skin=c.Display.Foreground;
-            add(Tint((string)v["image"],skin,skin),"body:"+variant,Identity(),0,west);
+            add(Tint((string)v["image"],skin,c.Display.Detail,null,(string)v["wool_mask"]),"body:"+variant,Identity(),0,west);
             foreach(var item in (JArray)s["items"])
             {
                 string key=(string)item["key"];var garment=Data["garments"][variant]?[key]?[f];if(garment==null)continue;
