@@ -1,11 +1,11 @@
 # Limbless pilot progress
 
-Stage1 is **BLOCKED** solely on footwear support/approval. The supported 47-conversion selection is independently approved; six unsupported footwear fits are withheld, zero entries unreviewed. Stage2 is **NOT STARTED** and the user requested a pause before it. No runtime/game acceptance is claimed.
+Stage1 is **BLOCKED** solely on footwear support/approval. The supported 47-conversion selection is independently approved; six unsupported footwear fits are withheld, zero entries unreviewed. Stage2 is **ACTIVE** after the user resumed execution. Seated head attachment is verified and independently approved for 20 variants/four facings; other native lifecycle criteria remain under final reconciliation. No Stage2 completion is claimed.
 
 | Stage | Status | Satisfied | Remaining / blockers |
 | --- | --- | --- | --- |
 | 1. Author selected bodies and complete equipment sets | BLOCKED | 149/153 assigned acceptance rows | SOURCE-ALL, ITEM-SANDALS-FIT, ITEM-LEATHER-BOOTS-FIT, INDEPENDENT-CONVERSION-APPROVAL |
-| 2. Integrate and validate native appearance lifecycle | NOT STARTED | 0/19 assigned acceptance rows | HEAD-ENGINE-PLACEMENT, RESOLVE-SHARED, RESOLVE-BODY-CHANGE, ASSIGN-SEED, ASSIGN-PERSIST, EQUIP-ACTUAL, EQUIP-MULTISLOT, EQUIP-REMOVE, EQUIP-SWAP, EQUIP-TINT, COMBAT-ENTER, COMBAT-EXIT, COMBAT-AIM, DEATH-CORPSE, LOOT-TRANSFER, LOOT-REEQUIP, SAVE-OUTFIT, MOVE-PLAYER-NPC, NATIVE-MECHANICS |
+| 2. Integrate and validate native appearance lifecycle | ACTIVE | 1/19 assigned acceptance rows | RESOLVE-SHARED, RESOLVE-BODY-CHANGE, ASSIGN-SEED, ASSIGN-PERSIST, EQUIP-ACTUAL, EQUIP-MULTISLOT, EQUIP-REMOVE, EQUIP-SWAP, EQUIP-TINT, COMBAT-ENTER, COMBAT-EXIT, COMBAT-AIM, DEATH-CORPSE, LOOT-TRANSFER, LOOT-REEQUIP, SAVE-OUTFIT, MOVE-PLAYER-NPC, NATIVE-MECHANICS |
 | 3. Correct terrain and validate integrated views | BLOCKED | 4/11 assigned acceptance rows | ENV-INTEGRATE, CAPTURE-DAY, CAPTURE-NIGHT, CAPTURE-DAY-FOG, CAPTURE-NIGHT-FOG, PERFORMANCE, PRESERVATION |
 | 4. Reconcile, deploy guidance and deliver pilot | NOT STARTED | 0/10 assigned acceptance rows | REPORT-LIGHT, REPORT-SERVED, SKILL-SOURCE, SKILL-INSTALLED, LEDGER-CONVERSION, LEDGER-BLENDER, RECONCILE-FINAL, FINAL-COMMIT, LOCAL-DELIVERY, CLEANUP |
 
@@ -167,25 +167,25 @@ Current evidence: [independent approvals](../evidence/limbless-pilot-v1/stage1-c
 | POSE-SHILLELAGH | 1 | COMPLETE |  |
 | POSE-IRON-VINEREAPER | 1 | COMPLETE |  |
 | POSE-TWO-HANDED-FIXTURE | 1 | COMPLETE |  |
-| HEAD-ENGINE-PLACEMENT | 2 | NOT STARTED | Implement and verify renderer-owned head selection/placement and headgear following the selected head. No Stage2 implementation started. |
-| RESOLVE-SHARED | 2 | NOT STARTED | Same race/body-family/equipment resolver handles supported NPCs and player without a player exclusion; native fallback for unsupported families. |
-| RESOLVE-BODY-CHANGE | 2 | NOT STARTED | Native body identity/topology changes refresh family, head and attachment selection; no stale previous body or altered native mechanics. |
-| ASSIGN-SEED | 2 | NOT STARTED | World seed and native serialized identity choose an eligible variant; no gender/race-ineligible assignment; weighted rules and named overrides explicit. |
-| ASSIGN-PERSIST | 2 | NOT STARTED | Native save/load and zone revisits preserve selected variant key/version; dictionary reorder/new variant insertion do not reroll saved actors. |
-| EQUIP-ACTUAL | 2 | NOT STARTED | Read actual equipped parts/item identities; carried inventory is not worn; natural/default parts retain their native ownership. |
-| EQUIP-MULTISLOT | 2 | NOT STARTED | One real item referenced by multiple slots renders once with correct grip count and all occupied slots; no rejection merely because IDs repeat. |
-| EQUIP-REMOVE | 2 | NOT STARTED | Real native unequip removes its render layers and restores correct body/hand display. |
-| EQUIP-SWAP | 2 | NOT STARTED | Real native replacement displays the new item and removes the old item without stale cached outfit pixels. |
-| EQUIP-TINT | 2 | NOT STARTED | Native item primary/detail changes affect only their material regions; hand color follows actor skin independently. |
-| COMBAT-ENTER | 2 | NOT STARTED | Actual engagement/target/action state selects ready pose; seeing a friendly creature does not draw the weapon. |
-| COMBAT-EXIT | 2 | NOT STARTED | Actual native disengagement/idle state restores resting presentation without arbitrary timer or delayed stale state. |
-| COMBAT-AIM | 2 | NOT STARTED | Move/target in cardinal directions; pose, primary/support hands and near/far depth follow supported native facing/target. |
-| DEATH-CORPSE | 2 | NOT STARTED | Actual native death gives correct corpse presentation; equipment remains with its native owner until the game transfers it. |
-| LOOT-TRANSFER | 2 | NOT STARTED | Loot a real equipped item; corpse removes it, recipient inventory acquires its actual identity without rendering it as worn. |
-| LOOT-REEQUIP | 2 | NOT STARTED | Recipient equips the transferred native item; appearance and grips update correctly for recipient body; original corpse does not retain it. |
-| SAVE-OUTFIT | 2 | NOT STARTED | Reload native save and verify item identities/slots, selected body, and current combat/idle state; no stale or invented pose. |
-| MOVE-PLAYER-NPC | 2 | NOT STARTED | Actual Qud movement updates all three required facings and supported west representation; contact/scale remain stable. |
-| NATIVE-MECHANICS | 2 | NOT STARTED | Visual limbless simplification does not remove anatomy/equipment slots or native mutation mechanics; unknown states retain truthful native fallback. |
+| HEAD-ENGINE-PLACEMENT | 2 | COMPLETE | Native run-v11 and independent head-seating review cover all 20 variants/four facings; unchanged source body/head pixels. |
+| RESOLVE-SHARED | 2 | ACTIVE | Native implementation is present. Current all-facing verification and independent visual review remain pending; no completion credit from earlier diagnostic runs. |
+| RESOLVE-BODY-CHANGE | 2 | ACTIVE | Native implementation is present. Current all-facing verification and independent visual review remain pending; no completion credit from earlier diagnostic runs. |
+| ASSIGN-SEED | 2 | ACTIVE | Native implementation is present. Current all-facing verification and independent visual review remain pending; no completion credit from earlier diagnostic runs. |
+| ASSIGN-PERSIST | 2 | ACTIVE | Native implementation is present. Current all-facing verification and independent visual review remain pending; no completion credit from earlier diagnostic runs. |
+| EQUIP-ACTUAL | 2 | ACTIVE | Native implementation is present. Current all-facing verification and independent visual review remain pending; no completion credit from earlier diagnostic runs. |
+| EQUIP-MULTISLOT | 2 | ACTIVE | Native implementation is present. Current all-facing verification and independent visual review remain pending; no completion credit from earlier diagnostic runs. |
+| EQUIP-REMOVE | 2 | ACTIVE | Native implementation is present. Current all-facing verification and independent visual review remain pending; no completion credit from earlier diagnostic runs. |
+| EQUIP-SWAP | 2 | ACTIVE | Native implementation is present. Current all-facing verification and independent visual review remain pending; no completion credit from earlier diagnostic runs. |
+| EQUIP-TINT | 2 | ACTIVE | Native implementation is present. Current all-facing verification and independent visual review remain pending; no completion credit from earlier diagnostic runs. |
+| COMBAT-ENTER | 2 | ACTIVE | Native implementation is present. Current all-facing verification and independent visual review remain pending; no completion credit from earlier diagnostic runs. |
+| COMBAT-EXIT | 2 | ACTIVE | Native implementation is present. Current all-facing verification and independent visual review remain pending; no completion credit from earlier diagnostic runs. |
+| COMBAT-AIM | 2 | ACTIVE | Native implementation is present. Current all-facing verification and independent visual review remain pending; no completion credit from earlier diagnostic runs. |
+| DEATH-CORPSE | 2 | ACTIVE | Native implementation is present. Current all-facing verification and independent visual review remain pending; no completion credit from earlier diagnostic runs. |
+| LOOT-TRANSFER | 2 | ACTIVE | Native implementation is present. Current all-facing verification and independent visual review remain pending; no completion credit from earlier diagnostic runs. |
+| LOOT-REEQUIP | 2 | ACTIVE | Native implementation is present. Current all-facing verification and independent visual review remain pending; no completion credit from earlier diagnostic runs. |
+| SAVE-OUTFIT | 2 | ACTIVE | Native implementation is present. Current all-facing verification and independent visual review remain pending; no completion credit from earlier diagnostic runs. |
+| MOVE-PLAYER-NPC | 2 | ACTIVE | Native implementation is present. Current all-facing verification and independent visual review remain pending; no completion credit from earlier diagnostic runs. |
+| NATIVE-MECHANICS | 2 | ACTIVE | Native implementation is present. Current all-facing verification and independent visual review remain pending; no completion credit from earlier diagnostic runs. |
 | PATH-SOURCE | 3 | COMPLETE | Authoring criterion verified. Native environment integration/captures retain separate pending criteria. |
 | PATH-MODEL | 3 | COMPLETE | Authoring criterion verified. Native environment integration/captures retain separate pending criteria. |
 | SHORE-SOURCE | 3 | COMPLETE | Authoring criterion verified. Native environment integration/captures retain separate pending criteria. |

@@ -1,7 +1,7 @@
 {
   "specification": "docs/limbless-pilot-spec.md",
   "authorization": "User-enabled focused pilot objective; all requirements retained",
-  "active_stage": null,
+  "active_stage": 2,
   "stages": [
     {
       "id": 1,
@@ -11,7 +11,7 @@
     {
       "id": 2,
       "name": "Integrate and validate native appearance lifecycle",
-      "status": "NOT STARTED"
+      "status": "ACTIVE"
     },
     {
       "id": 3,
@@ -3638,11 +3638,15 @@
       "stage": 2,
       "specification": "P4,P5,P7",
       "requirement": "Renderer-owned separate head placement",
-      "acceptance": "The renderer selects and positions separate head assets using the actor/body attachment contract, independently of body texture pixels; headgear follows its head model and runtime depth. Verify supported player/NPC movement, facings and body changes; offline manual head/body composites do not satisfy this criterion.",
+      "acceptance": "The renderer selects and positions separate head assets using the actor/body attachment contract, independently of body texture pixels; headgear follows its head model and runtime depth. Verify supported player/NPC movement, facings and body changes; offline manual head/body composites do not satisfy this criterion. Seat the head into the source neck/shoulder silhouette with visible overlap, matching the user RimWorld references; mere edge contact or a perched head fails. Preserve intrinsic long necks and source bytes; headgear shares the head translation.",
       "depends_on": [],
-      "status": "NOT STARTED",
-      "evidence": [],
-      "remaining": "Implement and verify renderer-owned head selection/placement and headgear following the selected head. No Stage2 implementation started.",
+      "status": "COMPLETE",
+      "evidence": [
+        "evidence/limbless-pilot-v1/stage2-native-verification.json",
+        "evidence/limbless-pilot-v1/stage2-head-seating-independent-review.json",
+        "local/limbless-pilot-v1/stage2-native-v1/index.html"
+      ],
+      "remaining": "",
       "blockers": []
     },
     {
@@ -3652,9 +3656,9 @@
       "requirement": "Player and NPC shared appearance resolution",
       "acceptance": "Same race/body-family/equipment resolver handles supported NPCs and player without a player exclusion; native fallback for unsupported families.",
       "depends_on": [],
-      "status": "NOT STARTED",
+      "status": "ACTIVE",
       "evidence": [],
-      "remaining": "Same race/body-family/equipment resolver handles supported NPCs and player without a player exclusion; native fallback for unsupported families.",
+      "remaining": "Native implementation is present. Current all-facing verification and independent visual review remain pending; no completion credit from earlier diagnostic runs.",
       "blockers": []
     },
     {
@@ -3664,9 +3668,9 @@
       "requirement": "Refresh player/NPC body changes",
       "acceptance": "Native body identity/topology changes refresh family, head and attachment selection; no stale previous body or altered native mechanics.",
       "depends_on": [],
-      "status": "NOT STARTED",
+      "status": "ACTIVE",
       "evidence": [],
-      "remaining": "Native body identity/topology changes refresh family, head and attachment selection; no stale previous body or altered native mechanics.",
+      "remaining": "Native implementation is present. Current all-facing verification and independent visual review remain pending; no completion credit from earlier diagnostic runs.",
       "blockers": []
     },
     {
@@ -3676,9 +3680,9 @@
       "requirement": "Deterministic eligible body assignment",
       "acceptance": "World seed and native serialized identity choose an eligible variant; no gender/race-ineligible assignment; weighted rules and named overrides explicit.",
       "depends_on": [],
-      "status": "NOT STARTED",
+      "status": "ACTIVE",
       "evidence": [],
-      "remaining": "World seed and native serialized identity choose an eligible variant; no gender/race-ineligible assignment; weighted rules and named overrides explicit.",
+      "remaining": "Native implementation is present. Current all-facing verification and independent visual review remain pending; no completion credit from earlier diagnostic runs.",
       "blockers": []
     },
     {
@@ -3688,9 +3692,9 @@
       "requirement": "Persist body selection",
       "acceptance": "Native save/load and zone revisits preserve selected variant key/version; dictionary reorder/new variant insertion do not reroll saved actors.",
       "depends_on": [],
-      "status": "NOT STARTED",
+      "status": "ACTIVE",
       "evidence": [],
-      "remaining": "Native save/load and zone revisits preserve selected variant key/version; dictionary reorder/new variant insertion do not reroll saved actors.",
+      "remaining": "Native implementation is present. Current all-facing verification and independent visual review remain pending; no completion credit from earlier diagnostic runs.",
       "blockers": []
     },
     {
@@ -3700,9 +3704,9 @@
       "requirement": "Actual equipment ownership drives appearance",
       "acceptance": "Read actual equipped parts/item identities; carried inventory is not worn; natural/default parts retain their native ownership.",
       "depends_on": [],
-      "status": "NOT STARTED",
+      "status": "ACTIVE",
       "evidence": [],
-      "remaining": "Read actual equipped parts/item identities; carried inventory is not worn; natural/default parts retain their native ownership.",
+      "remaining": "Native implementation is present. Current all-facing verification and independent visual review remain pending; no completion credit from earlier diagnostic runs.",
       "blockers": []
     },
     {
@@ -3712,9 +3716,9 @@
       "requirement": "Deduplicate multi-slot items",
       "acceptance": "One real item referenced by multiple slots renders once with correct grip count and all occupied slots; no rejection merely because IDs repeat.",
       "depends_on": [],
-      "status": "NOT STARTED",
+      "status": "ACTIVE",
       "evidence": [],
-      "remaining": "One real item referenced by multiple slots renders once with correct grip count and all occupied slots; no rejection merely because IDs repeat.",
+      "remaining": "Native implementation is present. Current all-facing verification and independent visual review remain pending; no completion credit from earlier diagnostic runs.",
       "blockers": []
     },
     {
@@ -3724,9 +3728,9 @@
       "requirement": "Native unequip updates appearance",
       "acceptance": "Real native unequip removes its render layers and restores correct body/hand display.",
       "depends_on": [],
-      "status": "NOT STARTED",
+      "status": "ACTIVE",
       "evidence": [],
-      "remaining": "Real native unequip removes its render layers and restores correct body/hand display.",
+      "remaining": "Native implementation is present. Current all-facing verification and independent visual review remain pending; no completion credit from earlier diagnostic runs.",
       "blockers": []
     },
     {
@@ -3736,9 +3740,9 @@
       "requirement": "Native equip/swap updates appearance",
       "acceptance": "Real native replacement displays the new item and removes the old item without stale cached outfit pixels.",
       "depends_on": [],
-      "status": "NOT STARTED",
+      "status": "ACTIVE",
       "evidence": [],
-      "remaining": "Real native replacement displays the new item and removes the old item without stale cached outfit pixels.",
+      "remaining": "Native implementation is present. Current all-facing verification and independent visual review remain pending; no completion credit from earlier diagnostic runs.",
       "blockers": []
     },
     {
@@ -3748,9 +3752,9 @@
       "requirement": "Body and equipment tint separation",
       "acceptance": "Native item primary/detail changes affect only their material regions; hand color follows actor skin independently.",
       "depends_on": [],
-      "status": "NOT STARTED",
+      "status": "ACTIVE",
       "evidence": [],
-      "remaining": "Native item primary/detail changes affect only their material regions; hand color follows actor skin independently.",
+      "remaining": "Native implementation is present. Current all-facing verification and independent visual review remain pending; no completion credit from earlier diagnostic runs.",
       "blockers": []
     },
     {
@@ -3760,9 +3764,9 @@
       "requirement": "Native combat entry changes weapon presentation",
       "acceptance": "Actual engagement/target/action state selects ready pose; seeing a friendly creature does not draw the weapon.",
       "depends_on": [],
-      "status": "NOT STARTED",
+      "status": "ACTIVE",
       "evidence": [],
-      "remaining": "Actual engagement/target/action state selects ready pose; seeing a friendly creature does not draw the weapon.",
+      "remaining": "Native implementation is present. Current all-facing verification and independent visual review remain pending; no completion credit from earlier diagnostic runs.",
       "blockers": []
     },
     {
@@ -3772,9 +3776,9 @@
       "requirement": "Native idle state restores resting pose",
       "acceptance": "Actual native disengagement/idle state restores resting presentation without arbitrary timer or delayed stale state.",
       "depends_on": [],
-      "status": "NOT STARTED",
+      "status": "ACTIVE",
       "evidence": [],
-      "remaining": "Actual native disengagement/idle state restores resting presentation without arbitrary timer or delayed stale state.",
+      "remaining": "Native implementation is present. Current all-facing verification and independent visual review remain pending; no completion credit from earlier diagnostic runs.",
       "blockers": []
     },
     {
@@ -3784,9 +3788,9 @@
       "requirement": "Correct weapon/hand facing and aiming",
       "acceptance": "Move/target in cardinal directions; pose, primary/support hands and near/far depth follow supported native facing/target.",
       "depends_on": [],
-      "status": "NOT STARTED",
+      "status": "ACTIVE",
       "evidence": [],
-      "remaining": "Move/target in cardinal directions; pose, primary/support hands and near/far depth follow supported native facing/target.",
+      "remaining": "Native implementation is present. Current all-facing verification and independent visual review remain pending; no completion credit from earlier diagnostic runs.",
       "blockers": []
     },
     {
@@ -3796,9 +3800,9 @@
       "requirement": "Native death/corpse equipment ownership",
       "acceptance": "Actual native death gives correct corpse presentation; equipment remains with its native owner until the game transfers it.",
       "depends_on": [],
-      "status": "NOT STARTED",
+      "status": "ACTIVE",
       "evidence": [],
-      "remaining": "Actual native death gives correct corpse presentation; equipment remains with its native owner until the game transfers it.",
+      "remaining": "Native implementation is present. Current all-facing verification and independent visual review remain pending; no completion credit from earlier diagnostic runs.",
       "blockers": []
     },
     {
@@ -3808,9 +3812,9 @@
       "requirement": "Native corpse looting updates both owners",
       "acceptance": "Loot a real equipped item; corpse removes it, recipient inventory acquires its actual identity without rendering it as worn.",
       "depends_on": [],
-      "status": "NOT STARTED",
+      "status": "ACTIVE",
       "evidence": [],
-      "remaining": "Loot a real equipped item; corpse removes it, recipient inventory acquires its actual identity without rendering it as worn.",
+      "remaining": "Native implementation is present. Current all-facing verification and independent visual review remain pending; no completion credit from earlier diagnostic runs.",
       "blockers": []
     },
     {
@@ -3820,9 +3824,9 @@
       "requirement": "Re-equip looted equipment",
       "acceptance": "Recipient equips the transferred native item; appearance and grips update correctly for recipient body; original corpse does not retain it.",
       "depends_on": [],
-      "status": "NOT STARTED",
+      "status": "ACTIVE",
       "evidence": [],
-      "remaining": "Recipient equips the transferred native item; appearance and grips update correctly for recipient body; original corpse does not retain it.",
+      "remaining": "Native implementation is present. Current all-facing verification and independent visual review remain pending; no completion credit from earlier diagnostic runs.",
       "blockers": []
     },
     {
@@ -3832,9 +3836,9 @@
       "requirement": "Native save/load of outfit and poses",
       "acceptance": "Reload native save and verify item identities/slots, selected body, and current combat/idle state; no stale or invented pose.",
       "depends_on": [],
-      "status": "NOT STARTED",
+      "status": "ACTIVE",
       "evidence": [],
-      "remaining": "Reload native save and verify item identities/slots, selected body, and current combat/idle state; no stale or invented pose.",
+      "remaining": "Native implementation is present. Current all-facing verification and independent visual review remain pending; no completion credit from earlier diagnostic runs.",
       "blockers": []
     },
     {
@@ -3844,9 +3848,9 @@
       "requirement": "Real movement and facing for player and NPCs",
       "acceptance": "Actual Qud movement updates all three required facings and supported west representation; contact/scale remain stable.",
       "depends_on": [],
-      "status": "NOT STARTED",
+      "status": "ACTIVE",
       "evidence": [],
-      "remaining": "Actual Qud movement updates all three required facings and supported west representation; contact/scale remain stable.",
+      "remaining": "Native implementation is present. Current all-facing verification and independent visual review remain pending; no completion credit from earlier diagnostic runs.",
       "blockers": []
     },
     {
@@ -3856,9 +3860,9 @@
       "requirement": "Keep native mutation and unsupported state behavior",
       "acceptance": "Visual limbless simplification does not remove anatomy/equipment slots or native mutation mechanics; unknown states retain truthful native fallback.",
       "depends_on": [],
-      "status": "NOT STARTED",
+      "status": "ACTIVE",
       "evidence": [],
-      "remaining": "Visual limbless simplification does not remove anatomy/equipment slots or native mutation mechanics; unknown states retain truthful native fallback.",
+      "remaining": "Native implementation is present. Current all-facing verification and independent visual review remain pending; no completion credit from earlier diagnostic runs.",
       "blockers": []
     },
     {
@@ -4458,14 +4462,27 @@
       "path": "evidence/limbless-pilot-v1/stage1-current-independent-approval.json",
       "sha256": "b3d8163a28286617a43337da4f46a3bae8e0ff2ce6fd8e09e15579f24a58d3df"
     },
-    "reason": "Supported corrections are independently approved. Six footwear fits lack required actual support; no anatomy invented. User requested pause before Stage2.",
+    "reason": "Supported corrections are independently approved. Six footwear fits lack required actual support; no anatomy invented. User resumed Stage2 on supported assets.",
     "refactoring_assessment": "No current-acceptance refactor identified. Offline native authoring helpers retain explicit source contracts; no runtime infrastructure introduced.",
     "native_acceptance": false
   },
   "execution_boundary": {
-    "instruction": "Complete independent full review, then fix confirmed Stage1 findings and re-review; pause before Stage2.",
-    "active_stage": 1,
-    "stage2_authorized_now": false,
+    "instruction": "Prior pause lifted by user continue; complete Stage2 on approved supported assets, keeping footwear withheld.",
+    "active_stage": 2,
+    "stage2_authorized_now": true,
     "weapon_state_reference": "evidence/limbless-pilot-v1/rimworld-weapon-state-reference-v1.json"
+  },
+  "stage2_execution": {
+    "authorization": "User said continue after Stage2 explanation on 2026-10-23; prior pause is lifted.",
+    "scope": "P4/P5 native appearance lifecycle with the independently approved supported assets. Stage1 footwear remains parked, withheld and unapproved.",
+    "prerequisites": "Supported bodies, garments, headgear and weapon controls are reviewed. No Stage2 criterion depends on rendering unsupported footwear; native inventory/anatomy remain authoritative and missing fits use truthful fallback. Full pilot completion still requires Stage1 resolution.",
+    "plan": [
+      "Bind exact current source hashes, shared family/sex/variant resolver and independent body/head/equipment transforms.",
+      "Integrate native equipment identity, multi-slot deduplication, target-driven carry/aim/rest, native persistence and fallback.",
+      "Run isolated native lifecycle fixture including real equip, movement, combat, corpse/loot and save/load; inspect actual Qud camera and independently review changed integration."
+    ],
+    "verification": "Actual isolated Qud process and camera readbacks, exact native item identities/slots, serialized appearance keys, profile preservation and independent review. Offline fixtures alone cannot close criteria.",
+    "current_verification": "run-v10 exited normally with native lifecycle checks, but its first variant-facing capture used an unobserved initial position; not acceptance. run-v11 adds a baseline render before native movement. Head overlap is implemented; all 60 source neck caps are covered without source pixel edits.",
+    "head_attachment": "Seated runtime head/gear transform verified across 20 variants/four facings and independently approved; all 60 body source PNGs unchanged. Other Stage2 criteria remain ACTIVE pending final reconciliation."
   }
 }

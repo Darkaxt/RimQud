@@ -25,7 +25,7 @@ namespace RenderingTransplantProbe
         public static GO Fixture;
         static GO robe;
         static string residentBefore,savedOutfit;
-        public static bool Enabled { get { return PawnPresentation.Enabled && PawnPresentation.Stage>=4 && Live; } }
+        public static bool Enabled { get { return !LimblessArt.Enabled && PawnPresentation.Enabled && PawnPresentation.Stage>=4 && Live; } }
         sealed class Rule
         {
             public string Slot,Family;public int Layer;

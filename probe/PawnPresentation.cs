@@ -67,6 +67,7 @@ namespace RenderingTransplantProbe
         public static string Kind(GO obj)
         {
             if((!Enabled && !JoppaCoverage.Enabled) || obj==null)return null;
+            if(LimblessArt.Enabled)return LimblessArt.Kind(obj)??"original";
             if(CurrentArt.Enabled)return CurrentArt.Kind(obj)??"original";
             if(VillageArt.Enabled){var villageKind=VillageArt.Kind(obj);if(villageKind!=null)return villageKind;}
             if(DromadArt.Enabled && obj.Blueprint=="Tam")return "human";
@@ -97,9 +98,19 @@ namespace RenderingTransplantProbe
             }
             // Native BaseID is the game's own serialized instance identity.
             int id=obj.BaseID;Pose pose;
-            if(!poses.TryGetValue(id,out pose)){pose=new Pose{X=cell.X,Y=cell.Y};poses[id]=pose;}
+            if(!poses.TryGetValue(id,out pose)){pose=new Pose{X=cell.X,Y=cell.Y,Facing=LimblessArt.Enabled?obj.GetIntProperty("RimQudFacingV1",2):2};poses[id]=pose;}
             int dx=cell.X-pose.X,dy=cell.Y-pose.Y;
             if(dx!=0 || dy!=0)pose.Facing=Math.Abs(dx)>=Math.Abs(dy)?(dx>0?1:3):(dy>0?2:0);
+            if(LimblessArt.Enabled)
+            {
+                var target=obj.Target;
+                if(target!=null && target.IsValid() && target.IsCombatObject() && target.CurrentCell!=null && target.CurrentZone==obj.CurrentZone)
+                {
+                    int tx=target.CurrentCell.X-cell.X,ty=target.CurrentCell.Y-cell.Y;
+                    if(tx!=0 || ty!=0)pose.Facing=Math.Abs(tx)>=Math.Abs(ty)?(tx>0?1:3):(ty>0?2:0);
+                }
+            }
+            if(LimblessArt.Enabled)obj.SetIntProperty("RimQudFacingV1",pose.Facing);
             pose.X=cell.X;pose.Y=cell.Y;
             result.Instance=id;result.Facing=pose.Facing;
             Hurt impact;if(hurt.TryGetValue(id,out impact))
@@ -113,6 +124,7 @@ namespace RenderingTransplantProbe
             DromadArt.Capture(obj,result);
             VillageArt.Capture(obj,result);
             CurrentArt.Capture(obj,result);
+            LimblessArt.Capture(obj,result);
         }
         static bool KnownPaint(string tile)
         {

@@ -224,7 +224,7 @@ required by P9 still depends on actual pilot validation.
 | Stage | Status | Requirements and acceptance |
 | --- | --- | --- |
 | 1. Author selected bodies and complete equipment sets | BLOCKED | P0-P3 and P10: source fidelity, exhaustive tracking, registered body variants, editable Blender items, pose/hand compositions reviewed in all facings; P8 authoring report surface |
-| 2. Integrate and validate native appearance lifecycle | NOT STARTED | P4-P5 and P7: real player/NPC assignment, multi-slot equipment, combat, death/loot, save/load and movement evidence |
+| 2. Integrate and validate native appearance lifecycle | ACTIVE | P4-P5 and P7: real player/NPC assignment, multi-slot equipment, combat, death/loot, save/load and movement evidence |
 | 3. Correct terrain and validate integrated views | BLOCKED | P6-P7: source-faithful paths/reeds, all four native captures, game-scale and performance review |
 | 4. Reconcile, deploy guidance and deliver pilot | NOT STARTED | P8-P9: compact final report, no unresolved pilot criteria, skill parity, ledgers, verified commit and local usable delivery |
 
@@ -240,10 +240,8 @@ Stage1 is BLOCKED on the six unsupported footwear fits. Full independent review 
 The earlier missing views, withheld north and rejected generation attempts below
 are historical; they no longer describe canonical body availability.
 
-Stage2 is NOT STARTED. Runtime actor assignment, head placement, equipment,
-combat/death/loot/save behavior and palette application remain unverified.
-Stage3 stays BLOCKED on native integration/captures; Stage4 is NOT STARTED.
-The user requested Stage1 only; no native execution or pilot release is credited.
+Stage2 is ACTIVE after the user resumed execution. Native lifecycle integration is implemented. Seated head attachment is verified and independently approved across 20 variants/four facings; other Stage2 criteria remain under final reconciliation.
+Stage3 stays BLOCKED on native integration/captures; Stage4 is NOT STARTED. No Stage2 completion or pilot release is credited.
 
 Stage-boundary assessment: six footwear fits and the complete-set approval/source gates remain blocked on actual support. All47 supported conversions are independently approved; no current-scope refactor is required.
 Authoring selection and verification: local/limbless-pilot-v1/stage1-authoring-v1/.
@@ -623,3 +621,13 @@ The user requires the complete independent conversion review before corrective a
 ### 2026-10-23 — reviewed corrections and remaining footwear support
 
 Full 53-entry independent review is finished with no unreviewed entries. The current supported 47-entry selection is independently approved after hat v5 and weapon-state corrections. Hat review includes the native enlarged sprite, explicit dark crown-base band and user-supplied fedora structure reference; corrected crown/proxy clearance and rounded cord are verified. Weapon contracts/proofs distinguish rest, drafted carry and target-driven active aim with source-axis calibration and separate main/support grips. All 60 body PNG hashes are unchanged. Six unsupported footwear fits remain withheld and unapproved; the complete Stage1 gate remains BLOCKED pending actual supporting anatomy or an explicitly accepted attachment. This is not a tracked deferral or stage completion. No supporting anatomy has been invented. Stage2 is NOT STARTED and execution stops before it as requested.
+
+
+### 2026-10-23: resume Stage2 on approved supported assets
+
+The user instructed continuation after the Stage2 explanation, lifting the prior pause. Stage2 is ACTIVE for P4/P5 native integration using approved assets. Stage1 remains BLOCKED solely on footwear; footwear stays withheld, with native mechanics/ownership unchanged and truthful native fallback where no approved fit exists. This does not approve shoes, authorize new anatomy, remove Stage1 requirements or complete the pilot. Native lifecycle checks use an isolated profile, preserve normal saves/settings and stop short of claiming acceptance until observed.
+
+
+### 2026-10-23: seated runtime head attachment
+
+The user supplied RimWorld gameplay references and rejected heads perched above the neck. Stage2 must seat the separate head into the neck/shoulder silhouette with visible overlap in every supported facing, preserving intrinsic long necks. Headgear follows the exact same attachment translation. Source body and head textures remain unchanged; this is renderer placement, not body authoring. A touching alpha edge alone does not satisfy HEAD-ENGINE-PLACEMENT.

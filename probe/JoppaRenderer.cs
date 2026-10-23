@@ -33,6 +33,7 @@ namespace RenderingTransplantProbe
         readonly Dictionary<int,Impact> impacts=new Dictionary<int,Impact>();
         readonly Dictionary<int,Transform> actors=new Dictionary<int,Transform>();
         readonly Dictionary<int,Vector3> anchors=new Dictionary<int,Vector3>();
+        readonly Dictionary<int,JObject> limblessProofs=new Dictionary<int,JObject>();
         int world=-1;
         bool retained;
         static double Now { get { return (double)System.Diagnostics.Stopwatch.GetTimestamp()/System.Diagnostics.Stopwatch.Frequency; } }
@@ -81,7 +82,26 @@ namespace RenderingTransplantProbe
         void ClearScene()
         {
             for(int i=scene.Count-1;i>=0;i--)if(scene[i]!=null)UnityEngine.Object.DestroyImmediate(scene[i]);
-            scene.Clear();groups.Clear();actors.Clear();anchors.Clear();retained=false;
+            scene.Clear();groups.Clear();actors.Clear();anchors.Clear();limblessProofs.Clear();retained=false;
+        }
+        void LimblessProof(JoppaFrame frame,JoppaCell c,Transform actor)
+        {
+            if(!LimblessFixture.FocusIds.Contains(c.Instance))return;
+            var oldTarget=camera.targetTexture;var oldPosition=camera.transform.position;float oldSize=camera.orthographicSize;
+            int oldMask=camera.cullingMask;var rendered=actor.GetComponentsInChildren<MeshRenderer>();var oldLayers=rendered.Select(r=>r.gameObject.layer).ToArray();
+            var close=new RenderTexture(512,512,24,RenderTextureFormat.ARGB32,RenderTextureReadWrite.Linear);close.Create();
+            var image=new Texture2D(512,512,TextureFormat.RGBA32,false,true);var oldActive=RenderTexture.active;
+            string filename="actor-"+frame.Phase+"-"+c.Instance+".png";
+            try
+            {
+                var bounds=actor.GetComponentInChildren<MeshRenderer>().bounds;
+                foreach(var r in actor.GetComponentsInChildren<MeshRenderer>())bounds.Encapsulate(r.bounds);
+                foreach(var r in rendered)r.gameObject.layer=29;camera.cullingMask=1<<29;
+                camera.targetTexture=close;camera.orthographicSize=Mathf.Max(bounds.size.x,bounds.size.z)/2+.08f;camera.transform.position=new Vector3(bounds.center.x,100,bounds.center.z);camera.Render();
+                RenderTexture.active=close;image.ReadPixels(new Rect(0,0,512,512),0,0);image.Apply();File.WriteAllBytes(Path.Combine(ProbeRunner.Root,filename),image.EncodeToPNG());
+                limblessProofs[c.Instance]=new JObject{{"image",filename},{"camera","Actual isolated Unity scene close-up; separate from native map-camera capture"},{"orthographicSize",camera.orthographicSize},{"centerLocal",new JArray(bounds.center.x-actor.position.x,bounds.center.z-actor.position.z)},{"layers",new JArray(actor.GetComponentsInChildren<MeshRenderer>().Select(r=>new JObject{{"name",r.name},{"vertices",new JArray(r.GetComponent<MeshFilter>().sharedMesh.vertices.Select(v=>new JArray(v.x,v.y,v.z)))}}))}};
+            }
+            finally{for(int i=0;i<rendered.Length;i++)rendered[i].gameObject.layer=oldLayers[i];camera.cullingMask=oldMask;camera.targetTexture=oldTarget;camera.transform.position=oldPosition;camera.orthographicSize=oldSize;RenderTexture.active=oldActive;UnityEngine.Object.DestroyImmediate(image);close.Release();UnityEngine.Object.DestroyImmediate(close);}
         }
         sealed class Geometry
         {
@@ -117,6 +137,7 @@ namespace RenderingTransplantProbe
             if(!textures.TryGetValue(filename,out texture))
             {
                 if(filename.StartsWith("current:"))texture=CurrentArt.Texture(filename);
+                else if(filename.StartsWith("limbless:"))texture=LimblessArt.Texture(filename.Substring(9));
                 else if(filename.StartsWith("current-source:"))texture=CurrentArt.SourceTexture(filename.Substring(15),true);
                 else
                 {
@@ -193,6 +214,7 @@ namespace RenderingTransplantProbe
         }
         static bool CanMap(JoppaCell c)
         {
+            if(LimblessArt.Enabled)return c.Visible && !c.RequiresOriginal && !c.Display.VFlip && c.Limbless!=null && c.Limbless["fallback"]==null;
             if(CurrentArt.Enabled)return CurrentArt.CanMap(c);
             return c.Visible && !c.RequiresOriginal && c.Kind!="original" && CtesiphusArt.Failure(c)==null &&
                 (!JoppaCoverage.Enabled || !c.Display.VFlip) &&
@@ -309,8 +331,21 @@ namespace RenderingTransplantProbe
             string direction=c.Facing==0?"north":c.Facing==2?"south":"east";
             var go=new UnityEngine.GameObject("RimQudForeground:"+c.Instance);scene.Add(go);go.layer=30;
             go.transform.position=Point(c.X+.5f,c.Y+.86f,ForegroundDepth(c,.2f));
-            bool flip=(!CurrentArt.Enabled && c.Facing==3)^c.Display.HFlip;go.transform.localScale=new Vector3(flip?-1:1,1,1);
-            if(CurrentArt.Enabled)
+            bool flip=(!CurrentArt.Enabled && !LimblessArt.Enabled && c.Facing==3)^c.Display.HFlip;go.transform.localScale=new Vector3(flip?-1:1,1,1);
+            if(LimblessArt.Enabled)
+            {
+                var body=LimblessArt.Data["bodies"][(string)c.Limbless["variant"]];
+                foreach(var layer in LimblessArt.Layers(c))
+                {
+                    var mat=Material("Custom/Cutout","limbless:"+layer.Texture,Color.white);var tex=mat.mainTexture;
+                    var mr=SpriteLayer(go.transform,mat,1,1,0,0,layer.Depth);var mesh=mr.GetComponent<MeshFilter>().sharedMesh;
+                    var pixels=new[]{new Vector2(0,tex.height),new Vector2(0,0),new Vector2(tex.width,0),new Vector2(tex.width,tex.height)};
+                    mesh.vertices=pixels.Select(p=>{var m=layer.Matrix;double x=m[0]*p.x+m[2]*p.y+m[4],y=m[1]*p.x+m[3]*p.y+m[5];if(layer.Mirror)x=(double)body["canvas"][0]-x;return new Vector3((float)((x-(double)body["contact"][0])/330),layer.Depth,(float)(((double)body["contact"][1]-y)/330));}).ToArray();
+                    if((layer.Matrix[0]*layer.Matrix[3]-layer.Matrix[1]*layer.Matrix[2]<0)^layer.Mirror)mesh.triangles=new[]{0,2,1,0,3,2};
+                    mesh.RecalculateBounds();mr.name=layer.Name;
+                }
+            }
+            else if(CurrentArt.Enabled)
             {
                 var view=CurrentArt.ActorView(c);
                 SpriteLayer(go.transform,Material("Custom/Cutout",CurrentArt.ActorTexture(c,view),CurrentArt.Lighting(c)),
@@ -400,7 +435,9 @@ namespace RenderingTransplantProbe
                         Offset=Vector2.ClampMagnitude(residual+new Vector2(c.HurtDX,c.HurtDY),.35f)};
                 }
             }
+            if(LimblessArt.Enabled)LimblessProof(drawingFrame,c,go.transform);
         }
+        JoppaFrame drawingFrame;
         int CurrentMask(JoppaFrame frame,JoppaCell cell,string domain)
         {
             int[] dx={0,1,1,1,0,-1,-1,-1},dy={-1,-1,0,1,1,1,0,-1};int mask=0;
@@ -482,6 +519,7 @@ namespace RenderingTransplantProbe
         }
         public JObject Draw(JoppaFrame frame,bool live=false)
         {
+            drawingFrame=frame;
             ClearScene();
             if(world!=frame.World){world=frame.World;impacts.Clear();}
             var clock=System.Diagnostics.Stopwatch.StartNew();
@@ -498,7 +536,7 @@ namespace RenderingTransplantProbe
                 foreach(var c in frame.Cells)
                 {
                     bool mapped=eligible && CanMap(c);
-                    bool waterLayer=eligible && !CurrentArt.Enabled && Wet(frame,c.X,c.Y);
+                    bool waterLayer=eligible && !CurrentArt.Enabled && !LimblessArt.Enabled && Wet(frame,c.X,c.Y);
                     Covered[c.X+80*c.Y]=mapped || waterLayer;
                     if(CurrentArt.Enabled && eligible && !mapped)
                     {
@@ -524,6 +562,12 @@ namespace RenderingTransplantProbe
                         if(!counts.ContainsKey(c.Kind))counts[c.Kind]=0;counts[c.Kind]++;
                         if(!live)originals[c.X+80*c.Y].SetActive(false);
                         CurrentCell(frame,c);
+                    }
+                    else if(mapped && LimblessArt.Enabled)
+                    {
+                        if(!counts.ContainsKey(c.Kind))counts[c.Kind]=0;counts[c.Kind]++;
+                        if(!live)originals[c.X+80*c.Y].SetActive(false);
+                        Foreground(c);
                     }
                     else if(mapped)
                     {
@@ -609,6 +653,8 @@ namespace RenderingTransplantProbe
                         {"screenX",screen.x},{"screenY",screen.y},
                         {"visible",c.Visible},{"requiresOriginal",c.RequiresOriginal},{"mapped",mapped},
                         {"nativeLight",c.NativeLight},{"currentArt",CurrentArt.Enabled && mapped},
+                        {"limbless",c.Limbless},
+                        {"limblessProof",limblessProofs.ContainsKey(c.Instance)?limblessProofs[c.Instance]:null},
                         {"pureWater",c.WaterPure},{"waterSupported",c.WaterSupported},
                         {"explored",c.Explored},{"plantScale",CurrentArt.Enabled && CurrentArt.Plant(c)!=null?(float)CurrentArt.Plant(c)["scale"]:1},
                         {"nativeGrassPaint",c.Grass},{"grassDrawn",mapped && c.Kind=="ground" && c.Grass},
@@ -644,6 +690,7 @@ namespace RenderingTransplantProbe
             foreach(var mat in materials.Values)UnityEngine.Object.DestroyImmediate(mat);
             foreach(var pair in textures)if(!pair.Key.StartsWith("current"))UnityEngine.Object.DestroyImmediate(pair.Value);
             CurrentArt.Dispose();
+            LimblessArt.Dispose();
             if(fog!=null)fog.Dispose();
             target.Release();UnityEngine.Object.DestroyImmediate(target);
             UnityEngine.Object.DestroyImmediate(camera.gameObject);bundle.Unload(true);

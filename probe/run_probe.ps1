@@ -3,10 +3,13 @@ param(
     [ValidateSet('shader','capture','joppa','gameplay','review','pawns')][string]$Mode = 'shader',
     [ValidateRange(1,4)][int]$IntegrationStage = 1,
     [switch]$CatalogueOnly,
-    [ValidateSet('donor','ray-cat','dromad','dromad-refined','village','current')][string]$ArtSet = 'donor',
+    [ValidateSet('donor','ray-cat','dromad','dromad-refined','village','current','limbless')][string]$ArtSet = 'donor',
     [string]$Game = 'D:\Steam\steamapps\common\Caves of Qud'
 )
 $ErrorActionPreference='Stop'
+if($ArtSet -eq 'limbless' -and ($Mode -ne 'pawns' -or $IntegrationStage -ne 4 -or -not (Test-Path -LiteralPath (Join-Path $Root 'limbless-runtime.json')))) {
+    throw 'Limbless art requires its exact approved runtime contract and pawns stage4.'
+}
 if($ArtSet -eq 'current' -and ($Mode -ne 'pawns' -or $IntegrationStage -ne 4 -or -not (Test-Path -LiteralPath (Join-Path $Root 'selected/runtime/contract.json')))) {
     throw 'Current art requires the exact prepared runtime contract and pawns stage4.'
 }
@@ -30,7 +33,8 @@ if ((Get-FileHash -LiteralPath $assembly).Hash -ne 'CFD20CF1D6126BB64C9362311B96
     throw 'Qud build differs from the audited input; inspect the hooks before running.'
 }
 $rootFull = [IO.Path]::GetFullPath($Root)
-if (-not $rootFull.StartsWith('E:\Temp\qud-transplant-probe-', [StringComparison]::OrdinalIgnoreCase)) {
+if (-not ($rootFull.StartsWith('E:\Temp\qud-transplant-probe-', [StringComparison]::OrdinalIgnoreCase) -or
+    ($ArtSet -eq 'limbless' -and $rootFull.StartsWith('D:\Temp\rimqud-stage2-', [StringComparison]::OrdinalIgnoreCase)))) {
     throw 'The probe requires its explicit task-owned E: scratch directory.'
 }
 if($Mode -eq 'joppa' -and (Get-FileHash -LiteralPath (Join-Path $Game 'CoQ_Data\StreamingAssets\Base\Joppa.rpm')).Hash -ne '581053CD370DFEE27BB855CCB5870DE7A782898B05A0377D6B79AC28BF956951') {
@@ -53,6 +57,8 @@ Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'CtesiphusArt.cs') -Destination 
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'DromadArt.cs') -Destination $mod
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'VillageArt.cs') -Destination $mod
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'CurrentArt.cs') -Destination $mod
+Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'LimblessArt.cs') -Destination $mod
+Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'LimblessFixture.cs') -Destination $mod
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'CaiFog.cs') -Destination $mod
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'joppa-coverage.json') -Destination $Root
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'manifest.json') -Destination $mod

@@ -25,6 +25,7 @@ namespace RenderingTransplantProbe
         public float HurtDX,HurtDY;
         public EquippedAppearance[] Equipment;
         public string BodyShape,ApparelFallback,ArtFallback;
+        public JObject Limbless;
         public string Source,Kind,Resolved,GroundKind,AssetFamily;
         public bool Visible,RequiresOriginal,Grass,DoorOpen,WaterPure,WaterSupported,Explored;
         public int WaterDepth,WaterVolume;
@@ -63,6 +64,7 @@ namespace RenderingTransplantProbe
             DromadArt.BeginFrame();
             VillageArt.BeginFrame();
             CurrentArt.BeginFrame();
+            LimblessArt.BeginFrame();
             Array.Clear(observations,0,observations.Length);rendering=true;
         }
         public static void EndGameplay(Zone area,ScreenBuffer buffer)
@@ -168,7 +170,7 @@ namespace RenderingTransplantProbe
                 int i=x+80*y;var observed=observations[i];
                 var display=new ConsoleChar();display.Copy(TextConsole.CurrentBuffer.Buffer[x,y]);
                 bool changed=observed==null || observed.Resolved!=Appearance(display);
-                bool equipmentChanged=NativeApparel.Changed(i) || DromadArt.Changed(i) || VillageArt.Changed(i) || CurrentArt.Changed(i);
+                bool equipmentChanged=NativeApparel.Changed(i) || DromadArt.Changed(i) || VillageArt.Changed(i) || CurrentArt.Changed(i) || LimblessArt.Changed(i);
                 bool currentPaint=CurrentArt.Enabled && observed!=null && CurrentArt.KnownFinalTile(observed.Source,display.Tile) &&
                     observed.Resolved.Substring(observed.Resolved.IndexOf('|'))==Appearance(display).Substring(Appearance(display).IndexOf('|'));
                 // A known wall-paint adapter may change the tile variant only.
@@ -185,6 +187,7 @@ namespace RenderingTransplantProbe
                     HurtSerial=observed==null?0:observed.HurtSerial,HurtDX=observed==null?0:observed.HurtDX,HurtDY=observed==null?0:observed.HurtDY,
                     GroundKind=observed==null?null:observed.GroundKind,
                     AssetFamily=observed==null?null:observed.AssetFamily,DoorOpen=observed!=null && observed.DoorOpen,
+                    Limbless=observed==null || equipmentChanged?null:observed.Limbless,
                     Equipment=observed==null || equipmentChanged?null:observed.Equipment,
                     BodyShape=observed==null?null:observed.BodyShape,
                     ArtFallback=observed==null?null:observed.ArtFallback,
