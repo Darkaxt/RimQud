@@ -1,17 +1,17 @@
 {
   "specification": "docs/limbless-pilot-spec.md",
   "authorization": "User-enabled focused pilot objective; all requirements retained",
-  "active_stage": 2,
+  "active_stage": 1,
   "stages": [
     {
       "id": 1,
       "name": "Author selected bodies and complete equipment sets",
-      "status": "BLOCKED"
+      "status": "ACTIVE"
     },
     {
       "id": 2,
       "name": "Integrate and validate native appearance lifecycle",
-      "status": "ACTIVE"
+      "status": "BLOCKED"
     },
     {
       "id": 3,
@@ -4328,6 +4328,51 @@
       ],
       "remaining": "",
       "blockers": []
+    },
+    {
+      "id": "BODY-DETAILED-FIT-TRIAL",
+      "stage": 1,
+      "specification": "2026-10-24 detailed fitting meshes and garments",
+      "requirement": "Detailed source-bound body mesh trial",
+      "acceptance": "Editable detailed Dromad Male Fat and Female Standard fitting meshes match the accepted source body proportions, lean and anatomy in south/east/north; geometry adds meaningful volume/creases and has source hashes, measured projection comparisons and honest hidden-depth limits.",
+      "status": "ACTIVE",
+      "evidence": [
+        "local/limbless-pilot-v1/equipment/detailed-body-fit-trial-v4/receipt.json",
+        "local/limbless-pilot-v1/equipment/detailed-body-fit-trial-v4/projection-verification.json",
+        "evidence/limbless-pilot-v1/detailed-fitting-mesh-independent-review-20261024.json",
+        "evidence/limbless-pilot-v1/volumetric-fitting-mesh-review-v4-20261024.json"
+      ],
+      "remaining": "Two editable .blend/.glb trials generated and native topology/export checks passed, but both independently need changes: female upper-chest notch; male neck ledge/circular ridges; pointed humps. Not approved as detailed fitting templates. Correct continuous anatomical volume before clothing fit acceptance.",
+      "blockers": [
+        {
+          "requirement": "Source-faithful detailed fitting geometry and independent all-view approval",
+          "kind": "internal",
+          "reason": "Current v4 geometry has visible anatomical ledges/ridges despite clean topology.",
+          "resolution_condition": "Correct volumes and pass exact-version all-view independent review.",
+          "dependent_work": "Detailed garment fitting and promotion of these meshes."
+        }
+      ],
+      "depends_on": []
+    },
+    {
+      "id": "GARMENT-DRAPE-MATERIAL-CORRECTION",
+      "stage": 1,
+      "specification": "2026-10-24 detailed fitting meshes and garments",
+      "requirement": "Robe and female garment drape/material correction",
+      "acceptance": "Correct the pictured male Fat robe and female garments: cloth drape bridges body folds, preserves natural chest/waist volume, has real construction folds/seams and readable fabric material with strong selective ink. Full coverage and closed shoulders, source bodies unchanged; exact all-view independent approval before selection.",
+      "status": "ACTIVE",
+      "evidence": [],
+      "remaining": "Garment trial topology repaired but significant body intersections remain. No garment selection changed. Correct fit/drape, seams and fabric detail, including female recipients, then obtain all-view approval.",
+      "blockers": [
+        {
+          "requirement": "Reviewed garment fit and drape",
+          "kind": "internal",
+          "reason": "Trial robes intersect body; detailed fitting volumes remain unapproved.",
+          "resolution_condition": "Verified continuous coverage and intended drape on corrected fitting geometry, independently approved in all views.",
+          "dependent_work": "Garment promotion and Stage2 native rerun."
+        }
+      ],
+      "depends_on": []
     }
   ],
   "report_execution": {
@@ -4567,7 +4612,7 @@
   },
   "authoring_selection": "local/limbless-pilot-v1/stage1-authoring-v1/asset-catalog.json",
   "stage1_reconciliation": {
-    "status": "BLOCKED",
+    "status": "ACTIVE",
     "approved_conversions": 47,
     "withheld_footwear_fits": 6,
     "unreviewed": 0,
@@ -4575,13 +4620,13 @@
       "path": "evidence/limbless-pilot-v1/stage1-current-independent-approval.json",
       "sha256": "139ee797b03b123c51fcc39b899e55e3ba2b0351f2d3ab314de257b83e996e9c"
     },
-    "reason": "Supported corrections are independently approved. Six footwear fits lack required actual support; no anatomy invented. User resumed Stage2 on supported assets.",
+    "reason": "Prior supported approvals remain historical evidence; current rejected robe and detailed-body trial require correction and new exact-version review. Six footwear fits remain withheld.",
     "refactoring_assessment": "No current-acceptance refactor identified. Offline native authoring helpers retain explicit source contracts; no runtime infrastructure introduced.",
     "native_acceptance": false
   },
   "execution_boundary": {
-    "instruction": "Prior pause lifted by user continue; complete Stage2 on approved supported assets, keeping footwear withheld.",
-    "active_stage": 2,
+    "instruction": "Detailed base-body trial and garment correction return Stage1 to ACTIVE; Stage2 is parked pending reviewed corrected garments.",
+    "active_stage": 1,
     "stage2_authorized_now": true,
     "weapon_state_reference": "evidence/limbless-pilot-v1/rimworld-weapon-state-reference-v1.json"
   },
@@ -4597,6 +4642,6 @@
     "verification": "Actual isolated Qud process and camera readbacks, exact native item identities/slots, serialized appearance keys, profile preservation and independent review. Offline fixtures alone cannot close criteria.",
     "current_verification": "Native v15 exited 0; delivered 570 files verified byte-for-byte. Current verifier passes 245 source images / 60 body views, 54 native phases, 80 variant facings, observed NPC 0.62 / player 1.0 scale,head attachment/ink checks and wool-only diagnostic isolation. Independent current 20-variant review approved after contrasting report-background inspection. Original normal saves/settings unchanged; Unity preferences restored; game logs/analytics changes classified separately.",
     "head_attachment": "Seated runtime head/gear transform verified across 20 variants/four facings and independently approved; all 60 body source PNGs unchanged. Other Stage2 criteria remain ACTIVE pending final reconciliation.",
-    "current_work": "Presentation corrections verified: shallow covered sternum mail, measured NPC scale, source-region sheep tint with report-white default, and derived head/finished-equipment ink. Stage2 remains ACTIVE for outstanding lifecycle acceptance reconciliation; no later stage started."
+    "current_work": "Parked on current garment authoring prerequisite: user rejected lumpy/plain robe and requested detailed base-body fitting meshes. No Stage2 completion or native relaunch until reviewed garment inputs."
   }
 }

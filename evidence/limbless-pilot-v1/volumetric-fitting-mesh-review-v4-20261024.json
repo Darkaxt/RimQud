@@ -1,0 +1,174 @@
+{
+  "review": "Independent exact volumetric fitting mesh v4 review",
+  "decision": "needs_changes",
+  "scope": "Two bodies only; no clothing approval, production body replacement or stage conclusion. Main retains acceptance.",
+  "method": "Actually viewed six current cardinal body renders beside all six accepted source PNGs, plus both current oblique renders. Read current receipts and projection-verification. Hashed current images and both blend/GLB model pairs; matched recorded receipt hashes.",
+  "bodies": [
+    {
+      "variant": "dromad-male-fat",
+      "decision": "needs_changes",
+      "improvements": "Grayscale/ink embossing is removed; current surface is substantially smoother. Gross body footprint and forward lean remain source-related.",
+      "finding": "Neck root still meets torso at a small abrupt ledge visible in south/oblique, and the hump becomes a pointed peak in east/oblique where the source has a rounded hump. Broad horizontal bulges continue around the body as ring-like sections rather than resolving chest/abdomen/hip volumes. Useful as a coarse envelope, but these false contact ridges still limit detailed garment fitting.",
+      "required_changes": [
+        "Blend neck root continuously into torso and round hump to source profile.",
+        "Prevent sectional torso construction from imposing circumferential ridges on fitted clothing."
+      ],
+      "usefulness": "Limited coarse silhouette and pose reference remains useful; not yet approved as the detailed experimental clothing-fit proxy.",
+      "inspected_images": [
+        {
+          "path": "local/limbless-pilot-v1/equipment/detailed-body-fit-trial-v4/dromad-male-fat/body-south.png",
+          "sha256": "e29d3786bdb5b0ba9e04818b102ac1ee304cfb2d0c51f7a4df061d9c479be03b",
+          "role": "current mesh render",
+          "view": "south"
+        },
+        {
+          "path": "local/limbless-pilot-v1/bodies/dromad/male/fat/body-south.png",
+          "sha256": "bfea5231ac2d425e04c02a39c473cdd91dea86392ea2200bd47d0986148779a8",
+          "role": "accepted source PNG",
+          "view": "south"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/detailed-body-fit-trial-v4/dromad-male-fat/body-east.png",
+          "sha256": "c22f0ddcfdcd8eb39432b32f003a4536d866062a2a215f667d9b4c4ab573bdfd",
+          "role": "current mesh render",
+          "view": "east"
+        },
+        {
+          "path": "local/limbless-pilot-v1/bodies/dromad/male/fat/body-east.png",
+          "sha256": "223c7719b49cde365cbf0067d2def8f1d930ac145e8b8459df0024209ea834ff",
+          "role": "accepted source PNG",
+          "view": "east"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/detailed-body-fit-trial-v4/dromad-male-fat/body-north.png",
+          "sha256": "7db16b53a4d5407693e27fc8b2ec5e455dae0b658eba1aa643a316183d8697a8",
+          "role": "current mesh render",
+          "view": "north"
+        },
+        {
+          "path": "local/limbless-pilot-v1/bodies/dromad/male/fat/body-north.png",
+          "sha256": "458bbdf3b060bd83fb23e4e5987662151fa69373a9680a02e5b2b67feb6f42cb",
+          "role": "accepted source PNG",
+          "view": "north"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/detailed-body-fit-trial-v4/dromad-male-fat/body-oblique.png",
+          "sha256": "ec71cc5e4d431a1902a05eb54e384ece76e7cca28c1e69839e733718065af932",
+          "role": "current mesh render",
+          "view": "oblique"
+        }
+      ],
+      "current_models": [
+        {
+          "path": "local/limbless-pilot-v1/equipment/detailed-body-fit-trial-v4/dromad-male-fat/detailed-fitting-body.blend",
+          "sha256": "d26f617f2d802582eab54de4ee61a759fb9628037342648473ef03c5ba5e5272"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/detailed-body-fit-trial-v4/dromad-male-fat/detailed-fitting-body.glb",
+          "sha256": "9229787b76c5463b772f130698944b4f7f45388c39d9da8ad29851d08070e121"
+        }
+      ],
+      "receipt": {
+        "path": "local/limbless-pilot-v1/equipment/detailed-body-fit-trial-v4/dromad-male-fat/receipt.json",
+        "sha256": "5a1f4647347633d6b66eba418b40afdaba7904f573b7244c7a27b0cd0d0e458a"
+      },
+      "geometry_context": {
+        "vertices": 179854,
+        "faces": 179852,
+        "nonmanifold_edges": 0,
+        "degenerate_faces": 0,
+        "signed_volume": 0.3133141722764375,
+        "glb_reimport_maximum_deviation_world": 0.0
+      }
+    },
+    {
+      "variant": "dromad-female-standard",
+      "decision": "needs_changes",
+      "improvements": "Grayscale/ink embossing is removed; current surface is substantially smoother. Gross body footprint and forward lean remain source-related.",
+      "finding": "East and oblique show a deep horizontal notch above the chest, separating a projecting upper-torso ledge from the breast volume. The source has a continuous shoulder/chest connection. Hump also forms a pointed peak rather than the rounded source shape. South chest is a single transverse shelf and abdomen recess is broad/deep; hidden volume is authored, but the visible notch is a concrete fitting-surface defect.",
+      "required_changes": [
+        "Remove upper chest/shoulder notch and blend torso continuously into chest.",
+        "Round hump and check continuous neck root transition.",
+        "Recheck chest/waist/hip depth after fixing those volumes."
+      ],
+      "usefulness": "Limited coarse silhouette and pose reference remains useful; not yet approved as the detailed experimental clothing-fit proxy.",
+      "inspected_images": [
+        {
+          "path": "local/limbless-pilot-v1/equipment/detailed-body-fit-trial-v4/dromad-female-standard/body-south.png",
+          "sha256": "a848a6ec8ebf751e5d87722c287cd31c3bc95f3d5e61b2eb3cc79bce6fbb57ee",
+          "role": "current mesh render",
+          "view": "south"
+        },
+        {
+          "path": "local/limbless-pilot-v1/bodies/dromad/female/standard/body-south.png",
+          "sha256": "7c2c2ca9f664d77f9fed3cf81e591f55e1b59e463e59e0e8518607ea8986ba81",
+          "role": "accepted source PNG",
+          "view": "south"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/detailed-body-fit-trial-v4/dromad-female-standard/body-east.png",
+          "sha256": "6af388d97701ae5da369e38dd543e15e3a3d22f1b92d1f8d2f87276c0e778524",
+          "role": "current mesh render",
+          "view": "east"
+        },
+        {
+          "path": "local/limbless-pilot-v1/bodies/dromad/female/standard/body-east.png",
+          "sha256": "271d5b4fe6b0e84f16b647fd0180ae34134bba9f94192bc75059471ea2e8cd73",
+          "role": "accepted source PNG",
+          "view": "east"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/detailed-body-fit-trial-v4/dromad-female-standard/body-north.png",
+          "sha256": "edde029dee76f051298cceba263bb428a0a9b4a034bd3dcf95d782e2ab79ed93",
+          "role": "current mesh render",
+          "view": "north"
+        },
+        {
+          "path": "local/limbless-pilot-v1/bodies/dromad/female/standard/body-north.png",
+          "sha256": "7e7f5f756f3b55d15f61f25737df40e8521bd878c6988352524375d3cf85fcf6",
+          "role": "accepted source PNG",
+          "view": "north"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/detailed-body-fit-trial-v4/dromad-female-standard/body-oblique.png",
+          "sha256": "ddd154a1e5c4a528b8f3775e8915c1cd082ef28be7498361625fb7dd8d5c734f",
+          "role": "current mesh render",
+          "view": "oblique"
+        }
+      ],
+      "current_models": [
+        {
+          "path": "local/limbless-pilot-v1/equipment/detailed-body-fit-trial-v4/dromad-female-standard/detailed-fitting-body.blend",
+          "sha256": "a9de309773116d85387b4e287c5a3e653aa674ee831c3a8ad79d4f56ce298a2d"
+        },
+        {
+          "path": "local/limbless-pilot-v1/equipment/detailed-body-fit-trial-v4/dromad-female-standard/detailed-fitting-body.glb",
+          "sha256": "e39ad2b5d98b57fa37bc5dd2222c0cc4ec9ac7f984d5d6a1d06ceb46dbbfa9bb"
+        }
+      ],
+      "receipt": {
+        "path": "local/limbless-pilot-v1/equipment/detailed-body-fit-trial-v4/dromad-female-standard/receipt.json",
+        "sha256": "fa21b448cd2df2433189e9ee7969294fc83dbdc6d2258c53422da0f7d1b216e5"
+      },
+      "geometry_context": {
+        "vertices": 106924,
+        "faces": 106922,
+        "nonmanifold_edges": 0,
+        "degenerate_faces": 0,
+        "signed_volume": 0.11219327486890604,
+        "glb_reimport_maximum_deviation_world": 0.0
+      }
+    }
+  ],
+  "projection_evidence": {
+    "path": "local/limbless-pilot-v1/equipment/detailed-body-fit-trial-v4/projection-verification.json",
+    "sha256": "48873008e68c4d77a537a2954f21a3a01e9d0a266be4d5317d6237e9a66802e0"
+  },
+  "limits": [
+    "Silhouette IoU and clean closed topology do not establish hidden-volume/anatomical accuracy or fitting suitability.",
+    "Supplied native tests report zero degenerate/nonmanifold elements and zero GLB reimport deviation; this reviewer did not rerun Blender tests.",
+    "No exact anatomical reconstruction claimed.",
+    "No clothing or production body replacement approved; source PNGs remain authoritative."
+  ],
+  "writes": "Only evidence/limbless-pilot-v1/volumetric-fitting-mesh-review-v4-20261024.json"
+}

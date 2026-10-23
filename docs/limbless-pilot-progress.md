@@ -1,13 +1,13 @@
 # Limbless pilot progress
 
-Stage1 is **BLOCKED** on six unsupported footwear fits. The supported 47 conversions remain independently approved. Stage2 is **ACTIVE**; the current presentation corrections are verified and independently approved. This does not declare the complete native lifecycle or pilot complete.
+Stage1 is **ACTIVE** for the user-requested detailed body-mesh trial and garment corrections. Stage2 is **BLOCKED**, parked on reviewed garment inputs. Earlier supported approvals do not approve these new candidates. Six footwear fits remain withheld. The complete pilot remains unfinished.
 
 Current report: [native actor presentation](../local/limbless-pilot-v1/stage2-native-v4/index.html). White wool is the report default; the selector exposes actual NPC colors. Native map captures always use source colors.
 
 | Stage | Status | Acceptance rows satisfied | Remaining |
 | --- | --- | --- | --- |
-| 1. Author selected bodies and complete equipment sets | BLOCKED | 150/154 | SOURCE-ALL, ITEM-SANDALS-FIT, ITEM-LEATHER-BOOTS-FIT, INDEPENDENT-CONVERSION-APPROVAL |
-| 2. Integrate and validate native appearance lifecycle | ACTIVE | 4/22 | RESOLVE-SHARED, RESOLVE-BODY-CHANGE, ASSIGN-SEED, ASSIGN-PERSIST, EQUIP-ACTUAL, EQUIP-MULTISLOT, EQUIP-REMOVE, EQUIP-SWAP, EQUIP-TINT, COMBAT-ENTER, COMBAT-EXIT, COMBAT-AIM, DEATH-CORPSE, LOOT-TRANSFER, LOOT-REEQUIP, SAVE-OUTFIT, MOVE-PLAYER-NPC, NATIVE-MECHANICS |
+| 1. Author selected bodies and complete equipment sets | ACTIVE | 150/156 | SOURCE-ALL, ITEM-SANDALS-FIT, ITEM-LEATHER-BOOTS-FIT, INDEPENDENT-CONVERSION-APPROVAL, BODY-DETAILED-FIT-TRIAL, GARMENT-DRAPE-MATERIAL-CORRECTION |
+| 2. Integrate and validate native appearance lifecycle | BLOCKED | 4/22 | RESOLVE-SHARED, RESOLVE-BODY-CHANGE, ASSIGN-SEED, ASSIGN-PERSIST, EQUIP-ACTUAL, EQUIP-MULTISLOT, EQUIP-REMOVE, EQUIP-SWAP, EQUIP-TINT, COMBAT-ENTER, COMBAT-EXIT, COMBAT-AIM, DEATH-CORPSE, LOOT-TRANSFER, LOOT-REEQUIP, SAVE-OUTFIT, MOVE-PLAYER-NPC, NATIVE-MECHANICS |
 | 3. Correct terrain and validate integrated views | BLOCKED | 4/11 | ENV-INTEGRATE, CAPTURE-DAY, CAPTURE-NIGHT, CAPTURE-DAY-FOG, CAPTURE-NIGHT-FOG, PERFORMANCE, PRESERVATION |
 | 4. Reconcile, deploy guidance and deliver pilot | NOT STARTED | 0/10 | REPORT-LIGHT, REPORT-SERVED, SKILL-SOURCE, SKILL-INSTALLED, LEDGER-CONVERSION, LEDGER-BLENDER, RECONCILE-FINAL, FINAL-COMMIT, LOCAL-DELIVERY, CLEANUP |
 
@@ -212,3 +212,7 @@ No tracked deferrals. Footwear remains an advancement blocker requiring actual s
 | NPC-WORLD-SCALE | 2 | COMPLETE | [npc-world-scale-calibration.json](../evidence/limbless-pilot-v1/npc-world-scale-calibration.json); [stage2-presentation-native-verification.json](../evidence/limbless-pilot-v1/stage2-presentation-native-verification.json); [stage2-presentation-independent-review.json](../evidence/limbless-pilot-v1/stage2-presentation-independent-review.json); [index.html](../local/limbless-pilot-v1/stage2-native-v4/index.html)  |
 | NPC-SEMANTIC-PALETTE | 2 | COMPLETE | [SKILL.md](../skills/qud-creature-conversion/SKILL.md); [controls.json](../local/limbless-pilot-v1/body-tint-regions-v2/controls.json); [stage2-presentation-native-verification.json](../evidence/limbless-pilot-v1/stage2-presentation-native-verification.json); [stage2-presentation-independent-review.json](../evidence/limbless-pilot-v1/stage2-presentation-independent-review.json); [index.html](../local/limbless-pilot-v1/stage2-native-v4/index.html)  |
 | RENDER-INK-CONSISTENCY | 2 | COMPLETE | [controls.json](../local/limbless-pilot-v1/head-ink-v3/controls.json); [stage2-presentation-native-verification.json](../evidence/limbless-pilot-v1/stage2-presentation-native-verification.json); [stage2-presentation-independent-review.json](../evidence/limbless-pilot-v1/stage2-presentation-independent-review.json); [index.html](../local/limbless-pilot-v1/stage2-native-v4/index.html)  |
+
+### 2026-10-24 detailed fitting mesh trial
+
+[Two-body comparison and editable meshes](../local/limbless-pilot-v1/equipment/detailed-body-fit-trial-v4/index.html): Dromad Male Fat and Female Standard, three cardinal views and oblique inspections. Native meshes are closed and nondegenerate; GLB round trips preserve positions exactly; six source PNG hashes are unchanged. Both remain **needs_changes** under [independent review](../evidence/limbless-pilot-v1/volumetric-fitting-mesh-review-v4-20261024.json). Female upper-chest notch, male neck ledge/circular folds and overly pointed humps prevent detailed-fit approval. Source-gray embossing was rejected and removed. Current experiment does not fix or replace production garments. Garment drape/material correction remains ACTIVE; Stage2 stays parked. No new native run or pilot completion claim.
