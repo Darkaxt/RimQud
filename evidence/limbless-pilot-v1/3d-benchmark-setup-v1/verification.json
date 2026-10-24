@@ -1,0 +1,115 @@
+{
+  "delivery": "3d-benchmark-setup-v1",
+  "state": "PAUSED_PREPARATION_WITH_BLOCKERS",
+  "candidates": {
+    "triposg": {
+      "source_revision": "fc5c40990181e2a756c4e0b1c2f4d6b5202faf8c",
+      "package_check": "passed",
+      "cpu_imports_verified_or_gpu_init_explicitly_deferred": true,
+      "filter_status_differences_verified_as_identical_raw_blobs": []
+    },
+    "pixal3d": {
+      "source_revision": "f7cf38429b0bd264f1995f0f8743a88b1c728b94",
+      "package_check": "passed",
+      "cpu_imports_verified_or_gpu_init_explicitly_deferred": true,
+      "filter_status_differences_verified_as_identical_raw_blobs": []
+    },
+    "trellis2-fp8": {
+      "source_revision": "b0e84c0f29857a444e8bcb5b9be2ea218e96efd0",
+      "package_check": "passed",
+      "cpu_imports_verified_or_gpu_init_explicitly_deferred": true,
+      "filter_status_differences_verified_as_identical_raw_blobs": []
+    },
+    "spar3d": {
+      "source_revision": "fdc311b16809e6a8adc2f5a3407ebb3db1a95bd1",
+      "package_check": "passed",
+      "cpu_imports_verified_or_gpu_init_explicitly_deferred": true,
+      "filter_status_differences_verified_as_identical_raw_blobs": []
+    },
+    "hi3dgen": {
+      "source_revision": "2b12d057e82bdeb751edfe7fab82632f7df2c7ba",
+      "package_check": "passed",
+      "cpu_imports_verified_or_gpu_init_explicitly_deferred": true,
+      "filter_status_differences_verified_as_identical_raw_blobs": [
+        "assets/example_multi_image/popmart_3.png",
+        "assets/example_multi_image/rabbit_1.png",
+        "assets/example_multi_image/rabbit_2.png",
+        "assets/example_multi_image/rabbit_3.png",
+        "assets/example_multi_image/tiger_1.png",
+        "assets/example_multi_image/tiger_2.png",
+        "assets/example_multi_image/tiger_3.png",
+        "assets/example_multi_image/yoimiya_1.png",
+        "assets/example_multi_image/yoimiya_2.png",
+        "assets/example_multi_image/yoimiya_3.png"
+      ]
+    },
+    "triposr": {
+      "source_revision": "107cefdc244c39106fa830359024f6a2f1c78871",
+      "package_check": "passed",
+      "cpu_imports_verified_or_gpu_init_explicitly_deferred": true,
+      "filter_status_differences_verified_as_identical_raw_blobs": []
+    },
+    "reconviagen-v05": {
+      "source_revision": "19a902f54edb52194bc78dbea37d60278a2cddbe",
+      "package_check": "passed",
+      "cpu_imports_verified_or_gpu_init_explicitly_deferred": true,
+      "filter_status_differences_verified_as_identical_raw_blobs": []
+    }
+  },
+  "monitor_synthetic_audit_passed": true,
+  "source_image_sha256": "07759ce53e80908009ac43ab7832925466f6034e855c22f38b4746cb498fad5d",
+  "remaining": [
+    {
+      "candidate": "trellis2-fp8",
+      "criterion": "B02",
+      "type": "external",
+      "reason": "Required official checkpoint is access-gated: facebook/dinov3-vitl16-pretrain-lvd1689m",
+      "resolution": "Authenticated access after the user accepts the terms themselves",
+      "dependent_work": "Candidate initialization and comparison remain unverified"
+    },
+    {
+      "candidate": "reconviagen-v05",
+      "criterion": "B02",
+      "type": "external",
+      "reason": "Required official checkpoint is access-gated: facebook/dinov3-vitl16-pretrain-lvd1689m",
+      "resolution": "Authenticated access after the user accepts the terms themselves",
+      "dependent_work": "Candidate initialization and comparison remain unverified"
+    },
+    {
+      "candidate": "pixal3d",
+      "criterion": "B02",
+      "type": "external",
+      "reason": "Required official checkpoint is access-gated: facebook/dinov3-vitl16-pretrain-lvd1689m",
+      "resolution": "Authenticated access after the user accepts the terms themselves",
+      "dependent_work": "Candidate initialization and comparison remain unverified"
+    },
+    {
+      "candidate": "pixal3d",
+      "criterion": "B02",
+      "type": "external",
+      "reason": "Required official checkpoint is access-gated: briaai/RMBG-2.0",
+      "resolution": "Authenticated access after the user accepts the terms themselves",
+      "dependent_work": "Candidate initialization and comparison remain unverified"
+    },
+    {
+      "candidate": "spar3d",
+      "criterion": "B02",
+      "type": "external",
+      "reason": "Required official checkpoint is access-gated: stabilityai/stable-point-aware-3d",
+      "resolution": "Authenticated access after the user accepts the terms themselves",
+      "dependent_work": "Candidate initialization and comparison remain unverified"
+    }
+  ],
+  "model_runs_started": 0,
+  "servers_started": 0,
+  "launch_authorized": false,
+  "cleanup_verified": true,
+  "scripts_parse": true,
+  "limits": {
+    "ram_bytes": 10000000000,
+    "dedicated_vram_bytes": 10000000000,
+    "ram_scope": "job-wide private commitment plus sampled tree working sets",
+    "vram_scope": "sampled process-tree dedicated bytes; not instantaneous hard quota"
+  },
+  "verification_boundary": "Installed preparation and synthetic supervision only; no generation, GPU kernel or quality pass"
+}

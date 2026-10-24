@@ -1,0 +1,794 @@
+{
+  "schema": "rimqud.3d-benchmark-preparation.v1",
+  "root": "D:\\Tools\\RimQud\\3d-benchmark-v1",
+  "authority": "docs/3d-model-benchmark.md",
+  "model_runs_started": 0,
+  "servers_started": 0,
+  "launch_authorized": false,
+  "limits": {
+    "ram_bytes": 10000000000,
+    "dedicated_vram_bytes": 10000000000,
+    "ram_scope": "job-wide private commitment plus sampled tree working sets",
+    "vram_scope": "sampled process-tree dedicated bytes; not instantaneous hard quota"
+  },
+  "candidates": {
+    "triposg": {
+      "source": "D:\\Tools\\RimQud\\3d-benchmark-v1\\sources\\triposg",
+      "upstream": "https://github.com/VAST-AI-Research/TripoSG",
+      "branch": "main",
+      "revision": "fc5c40990181e2a756c4e0b1c2f4d6b5202faf8c",
+      "model": "VAST-AI/TripoSG",
+      "inference_runs": 0,
+      "state": "PREPARED_GPU_IMPORT_CHECKS_DEFERRED",
+      "python": "D:\\Tools\\RimQud\\3d-benchmark-v1\\envs\\triposg\\Scripts\\python.exe",
+      "weight_download": {
+        "model": "VAST-AI/TripoSG",
+        "revision": "2c1c516d22d58db486a058d98d31bb6177344e06",
+        "status": "DOWNLOADED_HASH_VERIFIED"
+      },
+      "weights": {
+        "model": "VAST-AI/TripoSG",
+        "revision": "2c1c516d22d58db486a058d98d31bb6177344e06",
+        "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\weights\\triposg",
+        "files": [
+          {
+            "path": "model_index.json",
+            "bytes": 525,
+            "sha256": "750af638d10fc67a5f43d19ef0a0d1d3d446174e24b73bddd0a49226016c80c2"
+          },
+          {
+            "path": "README.md",
+            "bytes": 1465,
+            "sha256": "0f4c34a1a17acdbcff02c259d7f4f7b5df1b8956395c625c28da97930eb82ef3"
+          },
+          {
+            "path": "feature_extractor_dinov2\\preprocessor_config.json",
+            "bytes": 436,
+            "sha256": "14e780d86fa1861f8751f868d7f45425b5feb55c38ca26f152ca5097ab30f828"
+          },
+          {
+            "path": "image_encoder_dinov2\\config.json",
+            "bytes": 1104,
+            "sha256": "8ed81b0d5ffd2c8b2cecd7dc1326d3eefa409bc9d525537b6b2a3c70a992fd02"
+          },
+          {
+            "path": "image_encoder_dinov2\\model.safetensors",
+            "bytes": 1217522888,
+            "sha256": "399fba97a95f22c36834418bc69373364a99af3a1153da1c0fb31db567c92e23"
+          },
+          {
+            "path": "scheduler\\scheduler_config.json",
+            "bytes": 158,
+            "sha256": "ea7c9b4d502dcaba97cd85291cfd7dbd3c6c82cbc4c775af5c6d9224864279c9"
+          },
+          {
+            "path": "transformer\\config.json",
+            "bytes": 191,
+            "sha256": "54ad779e68f9bc7303122cdf291f6db48dec7c67e41d28c05ac359daf914128a"
+          },
+          {
+            "path": "transformer\\diffusion_pytorch_model.safetensors",
+            "bytes": 5758280104,
+            "sha256": "9192b5923f7b605b394192809aa2ceb73bf0f4009674d8e3b999b45bb97d4bf2"
+          },
+          {
+            "path": "vae\\config.json",
+            "bytes": 335,
+            "sha256": "2fb6ba9b364d42c9681879dca0f7edcb978f2db974a1ca4b15d28f9b15a5baed"
+          },
+          {
+            "path": "vae\\diffusion_pytorch_model.safetensors",
+            "bytes": 970685468,
+            "sha256": "a2e667c24927a5a35e5f19fcb4c75890e9399aa966b6db8131d7df733a750c8b"
+          }
+        ]
+      },
+      "import_audit": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\evidence\\limbless-pilot-v1\\3d-benchmark-setup-v1\\triposg-import-audit.json",
+      "missing_native_dependencies": {},
+      "gpu_import_verification_deferred_until_resume": {}
+    },
+    "pixal3d": {
+      "source": "D:\\Tools\\RimQud\\3d-benchmark-v1\\sources\\pixal3d",
+      "upstream": "https://github.com/TencentARC/Pixal3D",
+      "branch": "master",
+      "revision": "f7cf38429b0bd264f1995f0f8743a88b1c728b94",
+      "model": "TencentARC/Pixal3D",
+      "inference_runs": 0,
+      "state": "PREPARED_GPU_IMPORT_CHECKS_DEFERRED",
+      "python": "D:\\Tools\\RimQud\\3d-benchmark-v1\\envs\\pixal3d\\Scripts\\python.exe",
+      "weight_download": {
+        "model": "TencentARC/Pixal3D",
+        "revision": "b0cb2e1b794cab9aa0ac38a95d794a4d9337437f",
+        "status": "DOWNLOADED_HASH_VERIFIED"
+      },
+      "weights": {
+        "model": "TencentARC/Pixal3D",
+        "revision": "b0cb2e1b794cab9aa0ac38a95d794a4d9337437f",
+        "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\weights\\pixal3d",
+        "files": [
+          {
+            "path": "LICENSE",
+            "bytes": 1064,
+            "sha256": "31d37e9c4fee1e0cd2196bccd592e8a2c30bfa17ea177d70ad25f977ba6bd9c0"
+          },
+          {
+            "path": "pipeline.json",
+            "bytes": 4068,
+            "sha256": "1647217de06e32477702d14895e826fea73497d94537b809a53637f13482a237"
+          },
+          {
+            "path": "README.md",
+            "bytes": 13251,
+            "sha256": "e7928862cfeedf78ab6d4f8684ca489638be05ac6ad2bfb7ad89ee1bfc6806d6"
+          },
+          {
+            "path": "ckpts\\shape_dec_next_dc_f16c32_fp16.json",
+            "bytes": 678,
+            "sha256": "5f1b856dffce79466fb18f5f0eefc08f08c673b24b3c05b20359c0b6d318a209"
+          },
+          {
+            "path": "ckpts\\shape_dec_next_dc_f16c32_fp16.safetensors",
+            "bytes": 948490494,
+            "sha256": "e3b718d3e43e4f8780e9a24ac6fff231811a67e3b058e336e10fe654c911d581"
+          },
+          {
+            "path": "ckpts\\slat_flow_img2shape_dit_1_3B_1024_bf16.json",
+            "bytes": 535,
+            "sha256": "f47fca56311959a643e8cfd2750229a2c53cbab0027406d8426cd564ce4fb5bc"
+          },
+          {
+            "path": "ckpts\\slat_flow_img2shape_dit_1_3B_1024_bf16.safetensors",
+            "bytes": 5546764048,
+            "sha256": "3e6d1df0e62bc5bc863320d1d63d6b996235eef4abb8b851e878c88f316369f1"
+          },
+          {
+            "path": "ckpts\\slat_flow_img2shape_dit_1_3B_512_bf16.json",
+            "bytes": 535,
+            "sha256": "2f7b736e8535aae96e7c41e8d123c24a14ee809fc25bea76eeac72643d21b997"
+          },
+          {
+            "path": "ckpts\\slat_flow_img2shape_dit_1_3B_512_bf16.safetensors",
+            "bytes": 5546764048,
+            "sha256": "63569838c1da93f010e2fa805b202ecf802cc758830230abac202a81b70e5b45"
+          },
+          {
+            "path": "ckpts\\slat_flow_imgshape2tex_dit_1_3B_1024_bf16.json",
+            "bytes": 535,
+            "sha256": "f18455729d08d2ce7ef809f947ffa47f6f468b3bcf8a86473e8c326e80128ac2"
+          },
+          {
+            "path": "ckpts\\slat_flow_imgshape2tex_dit_1_3B_1024_bf16.safetensors",
+            "bytes": 5546960656,
+            "sha256": "65df179ad02f9e92bc18335d7861fadd95f268e6249217352468dd83cb79d1d0"
+          },
+          {
+            "path": "ckpts\\ss_dec_conv3d_16l8_fp16.json",
+            "bytes": 245,
+            "sha256": "646781293f1cda74720de85d1cef50a957fb4aebd9a4bd014e454e32f2330ac5"
+          },
+          {
+            "path": "ckpts\\ss_dec_conv3d_16l8_fp16.safetensors",
+            "bytes": 147591972,
+            "sha256": "1c76d4a40519aa2d711cc263a8404105231ac26db31d946bed48b84fee79009a"
+          },
+          {
+            "path": "ckpts\\ss_flow_img_dit_1_3B_64_bf16.json",
+            "bytes": 503,
+            "sha256": "2b3ef4c63b72a3de8adf745bd9d9d36b7960bdd7ba3740a6fa4d18fea6c475dd"
+          },
+          {
+            "path": "ckpts\\ss_flow_img_dit_1_3B_64_bf16.safetensors",
+            "bytes": 5359822584,
+            "sha256": "6d0147bb347eb61fa81c304cc68c7fd69d447e91870357a549b47e1d0fd77242"
+          },
+          {
+            "path": "ckpts\\tex_dec_next_dc_f16c32_fp16.json",
+            "bytes": 705,
+            "sha256": "22074e4ab5b28e2b72d33a3fe61bf416134b89e12d0fc5c729f37da75da0c4d1"
+          },
+          {
+            "path": "ckpts\\tex_dec_next_dc_f16c32_fp16.safetensors",
+            "bytes": 948458812,
+            "sha256": "97ea69addea2ecd9312910f5f548234665eef51c088386180b7cd5b258645e3c"
+          }
+        ]
+      },
+      "import_audit": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\evidence\\limbless-pilot-v1\\3d-benchmark-setup-v1\\pixal3d-import-audit.json",
+      "missing_native_dependencies": {},
+      "gpu_import_verification_deferred_until_resume": {
+        "natten": "CUDA initialization deferred until user resumes the benchmark",
+        "o_voxel": "CUDA initialization deferred until user resumes the benchmark",
+        "flex_gemm": "CUDA initialization deferred until user resumes the benchmark",
+        "moge.model.v2": "CUDA initialization deferred until user resumes the benchmark"
+      },
+      "package_check": "PASSED"
+    },
+    "trellis2-fp8": {
+      "source": "D:\\Tools\\RimQud\\3d-benchmark-v1\\sources\\trellis2-fp8",
+      "upstream": "https://github.com/visualbruno/ComfyUI-Trellis2",
+      "branch": "main",
+      "revision": "b0e84c0f29857a444e8bcb5b9be2ea218e96efd0",
+      "model": "visualbruno/TRELLIS.2-4B-FP8",
+      "inference_runs": 0,
+      "state": "PREPARED_GPU_IMPORT_CHECKS_DEFERRED",
+      "python": "D:\\Tools\\RimQud\\3d-benchmark-v1\\envs\\trellis2-fp8\\Scripts\\python.exe",
+      "weight_download": {
+        "model": "visualbruno/TRELLIS.2-4B-FP8",
+        "revision": "b867be02d3dd9a73f460b576f12d44e9bdd4a370",
+        "status": "DOWNLOADED_HASH_VERIFIED"
+      },
+      "weights": {
+        "model": "visualbruno/TRELLIS.2-4B-FP8",
+        "revision": "b867be02d3dd9a73f460b576f12d44e9bdd4a370",
+        "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\weights\\trellis2-fp8",
+        "files": [
+          {
+            "path": "pipeline_fp8.json",
+            "bytes": 4207,
+            "sha256": "9bab718bdbb23618766068db673a4fc34c0c52e72e034213f6c75556001321e0"
+          },
+          {
+            "path": "README.md",
+            "bytes": 24,
+            "sha256": "d8d7a46d41a1a37fe4f0a5f637bf55c649310185329127d8a2204632e480be17"
+          },
+          {
+            "path": "ckpts_fp8\\shape_dec_next_dc_f16c32_fp8.json",
+            "bytes": 677,
+            "sha256": "92c50da1ab2b648e939134b0edaae9d4508ba6da25c788af6e01dc26a84e74db"
+          },
+          {
+            "path": "ckpts_fp8\\shape_dec_next_dc_f16c32_fp8.safetensors",
+            "bytes": 474260183,
+            "sha256": "5e35ea6c90744b824c01df16bbd33b415e7d9d93307bf50b33d5e8438f286a16"
+          },
+          {
+            "path": "ckpts_fp8\\shape_enc_next_dc_f16c32_fp8.json",
+            "bytes": 652,
+            "sha256": "97dc6fdd2e11593cf1680a67b37f584c3da290a0ca48375d9169e872d66d8c7a"
+          },
+          {
+            "path": "ckpts_fp8\\shape_enc_next_dc_f16c32_fp8.safetensors",
+            "bytes": 354412832,
+            "sha256": "cdffcb21560406b5cc4765677276594e20a6f50b6c34386dbf20e7380ee275da"
+          },
+          {
+            "path": "ckpts_fp8\\slat_flow_img2shape_dit_1_3B_1024_fp8.json",
+            "bytes": 463,
+            "sha256": "d1ecce7782a81f1f40ad5505ead5bfedeb753309112f103417624ab27d16f378"
+          },
+          {
+            "path": "ckpts_fp8\\slat_flow_img2shape_dit_1_3B_1024_fp8.safetensors",
+            "bytes": 1292322056,
+            "sha256": "b7f02263bda9c43614867dbea5e65da8947d575d93fc48942e81e020852034c1"
+          },
+          {
+            "path": "ckpts_fp8\\slat_flow_img2shape_dit_1_3B_512_fp8.json",
+            "bytes": 463,
+            "sha256": "d64c99dfe50e0486da6aff361443c40e321781256337a901959ef5278a287fae"
+          },
+          {
+            "path": "ckpts_fp8\\slat_flow_img2shape_dit_1_3B_512_fp8.safetensors",
+            "bytes": 1292322056,
+            "sha256": "b7e36a62039534cea42873c7366654941549df14879a971e5a73f618130f2aba"
+          },
+          {
+            "path": "ckpts_fp8\\slat_flow_imgshape2tex_dit_1_3B_1024_fp8.json",
+            "bytes": 463,
+            "sha256": "25d2adcdd92bce095dfece3f8a8cae9c2352ff406541edb9a281cab4a7b02427"
+          },
+          {
+            "path": "ckpts_fp8\\slat_flow_imgshape2tex_dit_1_3B_1024_fp8.safetensors",
+            "bytes": 1292371208,
+            "sha256": "456af26a07859cf1f21d9f9cd9585ac4e2242b2d46d164c3fd1d86101cbc7dd9"
+          },
+          {
+            "path": "ckpts_fp8\\slat_flow_imgshape2tex_dit_1_3B_512_fp8.json",
+            "bytes": 463,
+            "sha256": "4bfddb08eeaccda4950b783c3570d871a85366c03e59a95f6256a2e87f8bd6be"
+          },
+          {
+            "path": "ckpts_fp8\\slat_flow_imgshape2tex_dit_1_3B_512_fp8.safetensors",
+            "bytes": 1292371208,
+            "sha256": "fa8aa4d95e5e08b8c9aa45d51b2c2bde014ecaa2718d7eab6691e1a593631ce1"
+          },
+          {
+            "path": "ckpts_fp8\\ss_flow_img_dit_1_3B_64_fp8.json",
+            "bytes": 472,
+            "sha256": "5c7da4b2629e1a0865970f2b07d1e947764233eb96b255681ffd40234fc87513"
+          },
+          {
+            "path": "ckpts_fp8\\ss_flow_img_dit_1_3B_64_fp8.safetensors",
+            "bytes": 1292248304,
+            "sha256": "4f3608e9e11ec1c5c44dd0eba9312de372b576efac0cb73b788f674b91fba0da"
+          },
+          {
+            "path": "ckpts_fp8\\tex_dec_next_dc_f16c32_fp8.json",
+            "bytes": 704,
+            "sha256": "c45023bb2ce6c22fd65c793c66f2e09edd7cf53b15a6c121cf807e733841bb89"
+          },
+          {
+            "path": "ckpts_fp8\\tex_dec_next_dc_f16c32_fp8.safetensors",
+            "bytes": 474243926,
+            "sha256": "0f662e53871ca7dcba62f8742a8cf83a619123079a14b2587daf520706e59ba3"
+          },
+          {
+            "path": "ckpts_fp8\\tex_enc_next_dc_f16c32_fp8.json",
+            "bytes": 675,
+            "sha256": "d1be4aa383a0c113e26a384b402195d355870cb0bc65b8404a6d532d59c7b303"
+          },
+          {
+            "path": "ckpts_fp8\\tex_enc_next_dc_f16c32_fp8.safetensors",
+            "bytes": 354412832,
+            "sha256": "5433d6db894d7da0000a79df10d7bfe472da5dd7376d8b3f37c92cd248ba4037"
+          }
+        ]
+      },
+      "import_audit": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\evidence\\limbless-pilot-v1\\3d-benchmark-setup-v1\\trellis2-fp8-import-audit.json",
+      "missing_native_dependencies": {},
+      "gpu_import_verification_deferred_until_resume": {
+        "o_voxel": "CUDA initialization deferred until user resumes the benchmark",
+        "flex_gemm": "CUDA initialization deferred until user resumes the benchmark"
+      }
+    },
+    "spar3d": {
+      "source": "D:\\Tools\\RimQud\\3d-benchmark-v1\\sources\\spar3d",
+      "upstream": "https://github.com/Stability-AI/stable-point-aware-3d",
+      "branch": "main",
+      "revision": "fdc311b16809e6a8adc2f5a3407ebb3db1a95bd1",
+      "model": "stabilityai/stable-point-aware-3d",
+      "inference_runs": 0,
+      "state": "PREPARED_GPU_IMPORT_CHECKS_DEFERRED",
+      "python": "D:\\Tools\\RimQud\\3d-benchmark-v1\\envs\\spar3d\\Scripts\\python.exe",
+      "weight_download": {
+        "model": "stabilityai/stable-point-aware-3d",
+        "revision": "5699918cb34f55cd7d828493d2725f3038313761",
+        "status": "DOWNLOADING"
+      },
+      "import_audit": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\evidence\\limbless-pilot-v1\\3d-benchmark-setup-v1\\spar3d-import-audit.json",
+      "missing_native_dependencies": {},
+      "gpu_import_verification_deferred_until_resume": {},
+      "package_check": "PASSED"
+    },
+    "hi3dgen": {
+      "source": "D:\\Tools\\RimQud\\3d-benchmark-v1\\sources\\hi3dgen",
+      "upstream": "https://github.com/bytedance/Hi3DGen",
+      "branch": "main",
+      "revision": "2b12d057e82bdeb751edfe7fab82632f7df2c7ba",
+      "model": "Stable-X/trellis-normal-v0-1",
+      "inference_runs": 0,
+      "state": "PREPARED_GPU_IMPORT_CHECKS_DEFERRED",
+      "python": "D:\\Tools\\RimQud\\3d-benchmark-v1\\envs\\hi3dgen\\Scripts\\python.exe",
+      "weight_download": {
+        "model": "Stable-X/trellis-normal-v0-1",
+        "revision": "fdfac1d0e0cb3f86adcac69239c1abdd82228e17",
+        "status": "DOWNLOADED_HASH_VERIFIED"
+      },
+      "weights": {
+        "model": "Stable-X/trellis-normal-v0-1",
+        "revision": "fdfac1d0e0cb3f86adcac69239c1abdd82228e17",
+        "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\weights\\hi3dgen",
+        "files": [
+          {
+            "path": "pipeline.json",
+            "bytes": 1847,
+            "sha256": "6522730dc55018bca3b786da265ce233b5ad701edb7710e8e456a6a4c9e4e060"
+          },
+          {
+            "path": "README.md",
+            "bytes": 136,
+            "sha256": "fa5003b0ee9fa5b9e31e1d2c757f7529b26c95661544e795e662d662a3aba9f5"
+          },
+          {
+            "path": "ckpts\\slat_dec_mesh_swin8_B_64l8m256c_fp16.json",
+            "bytes": 372,
+            "sha256": "293900795cb69cc972d1a20a4940ee12f7e007952c2ae92d128dda91b96ac317"
+          },
+          {
+            "path": "ckpts\\slat_dec_mesh_swin8_B_64l8m256c_fp16.safetensors",
+            "bytes": 181903412,
+            "sha256": "3e87aba94b5786407eb06d0502c1ed0885a0027a3f2b8537bfe15b0a92c01859"
+          },
+          {
+            "path": "ckpts\\slat_flow_normal_dit_L_64l8p2_fp16.json",
+            "bytes": 442,
+            "sha256": "c0a9bd57227f55cf75ff02562c27bb05c50174f06955f56a79dea2982fd7a8f9"
+          },
+          {
+            "path": "ckpts\\slat_flow_normal_dit_L_64l8p2_fp16.safetensors",
+            "bytes": 1200919136,
+            "sha256": "f9a5896bba3b876e0560fc4a19c335d171b97502e7358b026260b76e0c4557dc"
+          },
+          {
+            "path": "ckpts\\ss_dec_conv3d_16l8_fp16.json",
+            "bytes": 245,
+            "sha256": "646781293f1cda74720de85d1cef50a957fb4aebd9a4bd014e454e32f2330ac5"
+          },
+          {
+            "path": "ckpts\\ss_dec_conv3d_16l8_fp16.safetensors",
+            "bytes": 147591972,
+            "sha256": "1c76d4a40519aa2d711cc263a8404105231ac26db31d946bed48b84fee79009a"
+          },
+          {
+            "path": "ckpts\\ss_flow_normal_dit_L_16l8_fp16.json",
+            "bytes": 385,
+            "sha256": "bf69161da7ece9a87394dd4441f0cfa6d4261696a214a8f68388c81fa9a6b5b7"
+          },
+          {
+            "path": "ckpts\\ss_flow_normal_dit_L_16l8_fp16.safetensors",
+            "bytes": 1119525912,
+            "sha256": "b5f9f3aafead23fe5ee49ca01e57fcc0c3e0345635c05a0d83b39a7e5ccaf281"
+          }
+        ]
+      },
+      "import_audit": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\evidence\\limbless-pilot-v1\\3d-benchmark-setup-v1\\hi3dgen-import-audit.json",
+      "missing_native_dependencies": {},
+      "gpu_import_verification_deferred_until_resume": {}
+    },
+    "triposr": {
+      "source": "D:\\Tools\\RimQud\\3d-benchmark-v1\\sources\\triposr",
+      "upstream": "https://github.com/VAST-AI-Research/TripoSR",
+      "branch": "main",
+      "revision": "107cefdc244c39106fa830359024f6a2f1c78871",
+      "model": "stabilityai/TripoSR",
+      "inference_runs": 0,
+      "state": "PREPARED_GPU_IMPORT_CHECKS_DEFERRED",
+      "python": "D:\\Tools\\RimQud\\3d-benchmark-v1\\envs\\triposr\\Scripts\\python.exe",
+      "weight_download": {
+        "model": "stabilityai/TripoSR",
+        "revision": "5b521936b01fbe1890f6f9baed0254ab6351c04a",
+        "status": "DOWNLOADED_HASH_VERIFIED"
+      },
+      "weights": {
+        "model": "stabilityai/TripoSR",
+        "revision": "5b521936b01fbe1890f6f9baed0254ab6351c04a",
+        "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\weights\\triposr",
+        "files": [
+          {
+            "path": "config.yaml",
+            "bytes": 987,
+            "sha256": "74ca708ce086bf68e97709ea6b3d91f14717921c04691e84043f0eb8fcc68e62"
+          },
+          {
+            "path": "model.ckpt",
+            "bytes": 1677246742,
+            "sha256": "429e2c6b22a0923967459de24d67f05962b235f79cde6b032aa7ed2ffcd970ee"
+          },
+          {
+            "path": "README.md",
+            "bytes": 2488,
+            "sha256": "5c12ef5b850c6ee2aa7454b1a264f6f8dfa95164384dbb1ab374acd917aa558b"
+          }
+        ]
+      },
+      "import_audit": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\evidence\\limbless-pilot-v1\\3d-benchmark-setup-v1\\triposr-import-audit.json",
+      "missing_native_dependencies": {},
+      "gpu_import_verification_deferred_until_resume": {}
+    },
+    "reconviagen-v05": {
+      "source": "D:\\Tools\\RimQud\\3d-benchmark-v1\\sources\\reconviagen-v05",
+      "upstream": "https://github.com/GAP-LAB-CUHK-SZ/ReconViaGen",
+      "branch": "v0.5",
+      "revision": "19a902f54edb52194bc78dbea37d60278a2cddbe",
+      "model": null,
+      "inference_runs": 0,
+      "state": "PREPARED_GPU_IMPORT_CHECKS_DEFERRED",
+      "python": "D:\\Tools\\RimQud\\3d-benchmark-v1\\envs\\reconviagen-v05\\Scripts\\python.exe",
+      "import_audit": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\evidence\\limbless-pilot-v1\\3d-benchmark-setup-v1\\reconviagen-v05-import-audit.json",
+      "missing_native_dependencies": {},
+      "gpu_import_verification_deferred_until_resume": {
+        "o_voxel": "CUDA initialization deferred until user resumes the benchmark",
+        "flex_gemm": "CUDA initialization deferred until user resumes the benchmark"
+      },
+      "composite_weights": {
+        "recon-vggt": {
+          "repo": "Stable-X/trellis-vggt-v0-2",
+          "revision": "647659a5ad5fbf67e22793e7b5e2cee4b30c5d13",
+          "target": "D:\\Tools\\RimQud\\3d-benchmark-v1\\weights\\shared\\recon-vggt",
+          "state": "DOWNLOADED",
+          "files": [
+            {
+              "path": "pipeline.json",
+              "bytes": 2031,
+              "sha256": "8d9f97870d1ea0b1c1de890183929b952d623495695dd590105b3b6b4a49d2eb"
+            },
+            {
+              "path": "README.md",
+              "bytes": 404,
+              "sha256": "5e575eb7059f2141899fb7c8da39e76c78b846bc72bec5d1cd5b74ae540addd4"
+            },
+            {
+              "path": "ckpts\\slat_dec_gs_swin8_B_64l8gs32_fp16.json",
+              "bytes": 843,
+              "sha256": "ebe9d3eade6d9cb7662efae109197e97d7ab58aebd5e8ede0c8991dfce88a06a"
+            },
+            {
+              "path": "ckpts\\slat_dec_gs_swin8_B_64l8gs32_fp16.safetensors",
+              "bytes": 171450952,
+              "sha256": "38c84bcef5ce0af1f48b1b5558dabc7575a13346043c41a7e0610f1fa619a161"
+            },
+            {
+              "path": "ckpts\\slat_dec_mesh_swin8_B_64l8m256c_fp16.json",
+              "bytes": 372,
+              "sha256": "293900795cb69cc972d1a20a4940ee12f7e007952c2ae92d128dda91b96ac317"
+            },
+            {
+              "path": "ckpts\\slat_dec_mesh_swin8_B_64l8m256c_fp16.safetensors",
+              "bytes": 181903412,
+              "sha256": "3e87aba94b5786407eb06d0502c1ed0885a0027a3f2b8537bfe15b0a92c01859"
+            },
+            {
+              "path": "ckpts\\slat_flow_img_dit_L_64l8p2_fp16.json",
+              "bytes": 443,
+              "sha256": "2dc78b1556422dea336e1a08d3ab596451cccbbe8c361391f3473a6c47a450e7"
+            },
+            {
+              "path": "ckpts\\slat_flow_img_dit_L_64l8p2_fp16.safetensors",
+              "bytes": 1203755136,
+              "sha256": "9907b5e50f46e55601ce72419650f8ace13cdfd8acb8b209c7b2622fe4bfd2c6"
+            },
+            {
+              "path": "ckpts\\slat_vggt_cond.json",
+              "bytes": 146,
+              "sha256": "ff884e7160eb0e6854e11682d60601f5fd964ba3b3e2c278677a32a31eca427d"
+            },
+            {
+              "path": "ckpts\\slat_vggt_cond.safetensors",
+              "bytes": 100697560,
+              "sha256": "18945872ec1a5fc13b2bfe86f279777c895c015ddff5cabc8f5a6dcd245d862a"
+            },
+            {
+              "path": "ckpts\\ss_dec_conv3d_16l8_fp16.json",
+              "bytes": 245,
+              "sha256": "646781293f1cda74720de85d1cef50a957fb4aebd9a4bd014e454e32f2330ac5"
+            },
+            {
+              "path": "ckpts\\ss_dec_conv3d_16l8_fp16.safetensors",
+              "bytes": 147591972,
+              "sha256": "1c76d4a40519aa2d711cc263a8404105231ac26db31d946bed48b84fee79009a"
+            },
+            {
+              "path": "ckpts\\ss_flow_img_dit_L_16l8_fp16.json",
+              "bytes": 385,
+              "sha256": "bf69161da7ece9a87394dd4441f0cfa6d4261696a214a8f68388c81fa9a6b5b7"
+            },
+            {
+              "path": "ckpts\\ss_flow_img_dit_L_16l8_fp16.safetensors",
+              "bytes": 1130770840,
+              "sha256": "876df6751febc412d3e6f62c686f59da1634e4d3c4edba44fdf6a749bdbba73a"
+            },
+            {
+              "path": "ckpts\\ss_vggt_cond.json",
+              "bytes": 373,
+              "sha256": "5e669461e4788b6565f463c6fcb7d6751594d74a21d6f2545a0b19c71f2213ff"
+            },
+            {
+              "path": "ckpts\\ss_vggt_cond.safetensors",
+              "bytes": 352607808,
+              "sha256": "e0fad4d17c8d6914c2320230ae24971ed6c6569a678e7d5c260f802e66895704"
+            }
+          ]
+        },
+        "vggt-object": {
+          "repo": "Stable-X/vggt-object-v0-1",
+          "revision": "aac569c280b52ccda1c84a81cd0e27e947bc2cf5",
+          "target": "D:\\Tools\\RimQud\\3d-benchmark-v1\\weights\\shared\\vggt-object",
+          "state": "DOWNLOADED",
+          "files": [
+            {
+              "path": "config.json",
+              "bytes": 62,
+              "sha256": "a73e929a168b900546a84fe88cd70dfaaf2f8e39cf77355b12984eaa686f3855"
+            },
+            {
+              "path": "model.safetensors",
+              "bytes": 5026367224,
+              "sha256": "65c4803ef021a4143bbe499faebaef1d1a522d1437b5742b89c85d557db4bba4"
+            },
+            {
+              "path": "README.md",
+              "bytes": 450,
+              "sha256": "c72a1c0bf98b7cb8bdf6f1306c3343773c1fc16c3e2a45fda472cec702853fbf"
+            }
+          ]
+        },
+        "trellis2-base": {
+          "repo": "microsoft/TRELLIS.2-4B",
+          "revision": "af44b45f2e35a493886929c6d786e563ec68364d",
+          "target": "D:\\Tools\\RimQud\\3d-benchmark-v1\\weights\\shared\\trellis2-base",
+          "state": "DOWNLOADED",
+          "files": [
+            {
+              "path": "pipeline.json",
+              "bytes": 4186,
+              "sha256": "222c359ab1ed9bc6735a640a34f95d47f8681b9bc4aaa101bfb80274676253c6"
+            },
+            {
+              "path": "README.md",
+              "bytes": 6417,
+              "sha256": "ab08bd7f555372317d166220dbd2c17c73b5a238d45da018ef301c1e32aec8a8"
+            },
+            {
+              "path": "ckpts\\shape_dec_next_dc_f16c32_fp16.json",
+              "bytes": 678,
+              "sha256": "5f1b856dffce79466fb18f5f0eefc08f08c673b24b3c05b20359c0b6d318a209"
+            },
+            {
+              "path": "ckpts\\shape_dec_next_dc_f16c32_fp16.safetensors",
+              "bytes": 948490494,
+              "sha256": "e3b718d3e43e4f8780e9a24ac6fff231811a67e3b058e336e10fe654c911d581"
+            },
+            {
+              "path": "ckpts\\shape_enc_next_dc_f16c32_fp16.json",
+              "bytes": 653,
+              "sha256": "5a960a5c419d70f8d4a7a6b6e52ae689cd948c88bd7ed92346adfbf82cd12007"
+            },
+            {
+              "path": "ckpts\\shape_enc_next_dc_f16c32_fp16.safetensors",
+              "bytes": 708797208,
+              "sha256": "f37c5ff5b983b68e9946060000f09bc131f3e84318a2c8b7430a81e4b4636c41"
+            },
+            {
+              "path": "ckpts\\slat_flow_img2shape_dit_1_3B_1024_bf16.json",
+              "bytes": 458,
+              "sha256": "7ebd6d367393f52fee9e92c2b3d727a9026a338549c6a6fa84c7ea122140ffdd"
+            },
+            {
+              "path": "ckpts\\slat_flow_img2shape_dit_1_3B_1024_bf16.safetensors",
+              "bytes": 2584574424,
+              "sha256": "07cd0596f634c5adc1890023d16023afc5eed02fb84b22bb23aff5bf0030fbbd"
+            },
+            {
+              "path": "ckpts\\slat_flow_img2shape_dit_1_3B_512_bf16.json",
+              "bytes": 458,
+              "sha256": "ddbd7a1d34ce9a8e7af2f6ef9ae686d9ab49f69e62dacb98d8409b511cdbd5e2"
+            },
+            {
+              "path": "ckpts\\slat_flow_img2shape_dit_1_3B_512_bf16.safetensors",
+              "bytes": 2584574424,
+              "sha256": "ec5e0917ef9b7e25ad51dffc7d19687a42019871f94239f2fa7f86264c55b70f"
+            },
+            {
+              "path": "ckpts\\slat_flow_imgshape2tex_dit_1_3B_1024_bf16.json",
+              "bytes": 458,
+              "sha256": "31f4fdad9974930e5e9324ac9dfb6ef7de6b30cea51854ba515ef827a8d353b2"
+            },
+            {
+              "path": "ckpts\\slat_flow_imgshape2tex_dit_1_3B_1024_bf16.safetensors",
+              "bytes": 2584672728,
+              "sha256": "580401269059a339b8318ab9ced459a13ba63391721c83a6c383198c29e77686"
+            },
+            {
+              "path": "ckpts\\slat_flow_imgshape2tex_dit_1_3B_512_bf16.json",
+              "bytes": 458,
+              "sha256": "3093796257a62f838d2e5578ac4580ca3b7d88d10b87d348065d3fdfcc4c2077"
+            },
+            {
+              "path": "ckpts\\slat_flow_imgshape2tex_dit_1_3B_512_bf16.safetensors",
+              "bytes": 2584672728,
+              "sha256": "8371aa1c5d13be79dcd5ddfd2cf3835e902e204dc34427169a1c702828e1a94d"
+            },
+            {
+              "path": "ckpts\\ss_flow_img_dit_1_3B_64_bf16.json",
+              "bytes": 467,
+              "sha256": "6cdfb636854f60ffcadd8c49244169cd449f34c5ccdb55b5ff7c04678f9c399e"
+            },
+            {
+              "path": "ckpts\\ss_flow_img_dit_1_3B_64_bf16.safetensors",
+              "bytes": 2584426920,
+              "sha256": "ca01377c485bec418076d38ee80166d32dc776d744f2553b835cba1e97a7abf6"
+            },
+            {
+              "path": "ckpts\\tex_dec_next_dc_f16c32_fp16.json",
+              "bytes": 705,
+              "sha256": "22074e4ab5b28e2b72d33a3fe61bf416134b89e12d0fc5c729f37da75da0c4d1"
+            },
+            {
+              "path": "ckpts\\tex_dec_next_dc_f16c32_fp16.safetensors",
+              "bytes": 948458812,
+              "sha256": "97ea69addea2ecd9312910f5f548234665eef51c088386180b7cd5b258645e3c"
+            },
+            {
+              "path": "ckpts\\tex_enc_next_dc_f16c32_fp16.json",
+              "bytes": 676,
+              "sha256": "22d78e219c9df19b00f7f97db5889bafdf18ee57fedf853cd888e5afbfa0ad6c"
+            },
+            {
+              "path": "ckpts\\tex_enc_next_dc_f16c32_fp16.safetensors",
+              "bytes": 708797208,
+              "sha256": "dd109f75f84b90fa411554ed6b0e4a87f430841163156fc0ebda2ebdc4752493"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "blockers": [],
+  "inputs": {
+    "south": {
+      "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\dromad\\female\\hulk\\body-south.png",
+      "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\inputs\\body-south.png",
+      "sha256": "81342740d3037495ef460e9bd087627795b1d08f7b3c8f0284d2237af2d3bcb5",
+      "role": "different_local_variant_not_exact_ground_truth"
+    },
+    "east": {
+      "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\dromad\\female\\hulk\\body-east.png",
+      "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\inputs\\body-east.png",
+      "sha256": "983b0572b063a31795b7c733a337624ec351c871b7a6b522740083384c74abfb",
+      "role": "different_local_variant_not_exact_ground_truth"
+    },
+    "north": {
+      "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\dromad\\female\\hulk\\body-north.png",
+      "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\inputs\\body-north.png",
+      "sha256": "974ad567de3eb0f63358d8ebc975de08f24b92290f54769ae4f3e69ac1741c0d",
+      "role": "different_local_variant_not_exact_ground_truth"
+    }
+  },
+  "input_identity": "Exact Meshy front upload; local body copies are a different variant",
+  "updated_utc": "2026-10-24T17:51:28.461996+00:00",
+  "state": "PAUSED_PREPARATION_WITH_BLOCKERS",
+  "weight_download_failures": {
+    "spar3d": "401 Client Error. (Request ID: Root=1-6adce90d-3972e7d80a013cfb118f4975;655292d8-6095-4eec-b14b-b0c95eb81014)\n\nCannot access gated repo for url https://huggingface.co/stabilityai/stable-point-aware-3d/resolve/5699918cb34f55cd7d828493d2725f3038313761/config.yaml.\nAccess to model stabilityai/stable-point-aware-3d is restricted. You must have access to it and be authenticated to access it. Please log in."
+  },
+  "benchmark_input": {
+    "benchmark_front": "D:/Tools/RimQud/3d-benchmark-v1/inputs/meshy-front.png",
+    "sha256": "07759ce53e80908009ac43ab7832925466f6034e855c22f38b4746cb498fad5d",
+    "bytes": 88591,
+    "width": 640,
+    "height": 640,
+    "mode": "RGBA",
+    "alpha_extrema": [
+      0,
+      255
+    ],
+    "provenance": "Unchanged bytes retrieved through the original Meshy chat attachment image preview, Female_Naked_Hulk_south.png, on 2026-10-24",
+    "meshy_chat": "https://www.meshy.ai/agent/Sb8Vrofr9Lm-pMbN_Ma89?chat=vIX5akWgb8XI0fgOwb-02",
+    "source_contract": "Every candidate receives this same image. Model-specific standard preprocessing must be recorded. No side/back conditioning.",
+    "correction": "The actual Meshy front upload already has a short neck. The longer-neck local Dromad body is a different source variant and cannot establish an error in reconstruction of this upload.",
+    "local_body_evaluation_status": "Local body-south/east/north copies are different variants; do not score exact silhouette or neck agreement against them. Retained for provenance only."
+  },
+  "remaining": [
+    {
+      "candidate": "trellis2-fp8",
+      "criterion": "B02",
+      "type": "external",
+      "reason": "Required official checkpoint is access-gated: facebook/dinov3-vitl16-pretrain-lvd1689m",
+      "resolution": "Authenticated access after the user accepts the terms themselves",
+      "dependent_work": "Candidate initialization and comparison remain unverified"
+    },
+    {
+      "candidate": "reconviagen-v05",
+      "criterion": "B02",
+      "type": "external",
+      "reason": "Required official checkpoint is access-gated: facebook/dinov3-vitl16-pretrain-lvd1689m",
+      "resolution": "Authenticated access after the user accepts the terms themselves",
+      "dependent_work": "Candidate initialization and comparison remain unverified"
+    },
+    {
+      "candidate": "pixal3d",
+      "criterion": "B02",
+      "type": "external",
+      "reason": "Required official checkpoint is access-gated: facebook/dinov3-vitl16-pretrain-lvd1689m",
+      "resolution": "Authenticated access after the user accepts the terms themselves",
+      "dependent_work": "Candidate initialization and comparison remain unverified"
+    },
+    {
+      "candidate": "pixal3d",
+      "criterion": "B02",
+      "type": "external",
+      "reason": "Required official checkpoint is access-gated: briaai/RMBG-2.0",
+      "resolution": "Authenticated access after the user accepts the terms themselves",
+      "dependent_work": "Candidate initialization and comparison remain unverified"
+    },
+    {
+      "candidate": "spar3d",
+      "criterion": "B02",
+      "type": "external",
+      "reason": "Required official checkpoint is access-gated: stabilityai/stable-point-aware-3d",
+      "resolution": "Authenticated access after the user accepts the terms themselves",
+      "dependent_work": "Candidate initialization and comparison remain unverified"
+    }
+  ],
+  "measurement_audit": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\evidence\\limbless-pilot-v1\\3d-benchmark-setup-v1\\measurement-audit-v2\\audit.json",
+  "auxiliary_assets": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\evidence\\limbless-pilot-v1\\3d-benchmark-setup-v1\\asset-downloads.json"
+}
