@@ -1,0 +1,42 @@
+{
+  "schema": "rimqud.3d-independent-review.v1",
+  "body": "human-male-standard",
+  "scope": "Independent bounded review of failed human trials; no geometry approval",
+  "inspected_paths": [
+    "evidence/limbless-pilot-v1/3d-benchmark-trials-v1/manifest.json",
+    "evidence/limbless-pilot-v1/3d-benchmark-trials-v1/access.json",
+    "evidence/limbless-pilot-v1/3d-benchmark-trials-v1/allocation-audit/audit.json",
+    "evidence/limbless-pilot-v1/3d-benchmark-trials-v1/allocation-audit/workload.log",
+    "tools/three_d_benchmark/finalize_preparation.py",
+    "D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/human/triposr/{workload.log,result.json,artifact}",
+    "D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/human/triposg/{workload.log,result.json,artifact}",
+    "D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/human/hi3dgen/{workload.log,result.json,artifact}",
+    "D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/human/hi3dgen-setup2/{workload.log,result.json,artifact}"
+  ],
+  "mesh_inventory": {"mesh_glb_count": 0, "other_mesh_files_seen": false, "method": "Recursive file inventory of all four human attempt folders"},
+  "process_exit_verification": {"all_four_results_report_all_descendants_exited": true, "live_check": "Get-Process of every recorded seen_pid returned no live process"},
+  "outcomes": [
+    {"candidate": "triposr", "status": "unscorable_no_geometry", "diagnosis": "CUDA allocation error in torchmcubes marching_cubes during extract_mesh at resolution 256; no mesh exported", "diagnosis_confidence": "high for failing phase and allocation error; underlying allocation cause not isolated", "exit_code": 1, "score": null, "refinement_hours": null, "accepted": false},
+    {"candidate": "triposg", "status": "unscorable_no_geometry", "diagnosis": "Windows access violation during safetensors load_file while loading pipeline components, before generation", "diagnosis_confidence": "high for failing phase; crash cause uncertain", "exit_code": 3221225477, "score": null, "refinement_hours": null, "accepted": false},
+    {"candidate": "hi3dgen", "attempt": "initial_setup", "status": "unscorable_no_geometry", "diagnosis": "ModuleNotFoundError for diffusers.models.controlnet in NiRNE import; setup incompatibility, not a model-quality result", "diagnosis_confidence": "high", "exit_code": 1, "score": null, "refinement_hours": null, "accepted": false},
+    {"candidate": "hi3dgen", "attempt": "setup2", "status": "unscorable_no_geometry", "diagnosis": "normal.png exists, then Windows access violation during geometry pipeline model initialization in torch.nn.Linear; normal image is not a mesh", "diagnosis_confidence": "high for failing phase; crash cause uncertain", "exit_code": 3221225477, "peak_sampled_private_bytes": 9876037632, "raw_job_peak_bytes": 9909514240, "peak_sampled_dedicated_gpu_bytes": 5199683584, "score": null, "refinement_hours": null, "accepted": false}
+  ],
+  "gated_candidates": [
+    {"candidate": "spar3d", "dependency": "stabilityai/stable-point-aware-3d", "recorded_access_status": 401, "error_class": "GatedRepoError"},
+    {"candidate": "pixal3d", "dependency": "facebook/dinov3-vitl16-pretrain-lvd1689m", "additional_gated_dependency": "briaai/RMBG-2.0", "recorded_access_status": 401, "error_class": "GatedRepoError"},
+    {"candidate": "reconviagen-v05", "dependency": "facebook/dinov3-vitl16-pretrain-lvd1689m", "recorded_access_status": 401, "error_class": "GatedRepoError"},
+    {"candidate": "trellis2-fp8", "dependency": "facebook/dinov3-vitl16-pretrain-lvd1689m", "recorded_access_status": 401, "error_class": "GatedRepoError"}
+  ],
+  "resource_interpretation": "Raw Windows PeakJobMemoryUsed is not proof of successfully admitted commitment: inspected synthetic audit records rejected 200MB VirtualAlloc with NULL/error1455 and unchanged 10825728 private bytes, yet raw peak213499904. Native limit readback9899999232 is page-rounded9.9GB. Therefore TripoSG raw peak13851099136 does not prove actual successful13.85GB commitment. Sampled GPU peaks are observations, not exhaustive high-water marks or hard driver quotas. These failures do not prove a universal model memory requirement.",
+  "quality_conclusion": "No exported human geometry exists to inspect against source front, held-out side/back or novel angles. All fidelity components, total score and refinement estimates are null, not zero. No anatomical-quality failure has been established.",
+  "B10": {"eligible_for_quality_ranking": [], "eligible_successful_generator_for_species_follow_through": [], "reason": "No successful mesh generator in these human trials; B10's no-usable-human fallback still requires a successful generator. Normal prediction alone does not qualify."},
+  "unresolved_requirements": [
+    "B07: untextured front/side/back/45 and rotatable geometry comparison unavailable",
+    "B09: independent anatomical scores and skilled refinement-hour estimates unavailable without geometry",
+    "B10: human ranking and Sheeptaur/Dromad transfer comparison remain unresolved",
+    "Official gated dependency access remains unavailable for four candidates",
+    "TripoSG and Hi3DGen geometry-loading crash causes remain uncertain"
+  ],
+  "accepted": false,
+  "overall_confidence": "high that inspected attempts exported no geometry; no confidence claim about unobserved model fidelity"
+}

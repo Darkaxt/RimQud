@@ -1,0 +1,79 @@
+{
+  "schema": "rimqud.3d-trial-verification.v1",
+  "state": "BLOCKED",
+  "verified_inputs": 9,
+  "verified_attempt_results": [
+    "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\human\\triposr\\result.json",
+    "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\human\\triposg\\result.json",
+    "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\human\\hi3dgen\\result.json",
+    "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\human\\hi3dgen-setup2\\result.json"
+  ],
+  "source_revisions": {
+    "triposg": "fc5c40990181e2a756c4e0b1c2f4d6b5202faf8c",
+    "pixal3d": "f7cf38429b0bd264f1995f0f8743a88b1c728b94",
+    "trellis2-fp8": "b0e84c0f29857a444e8bcb5b9be2ea218e96efd0",
+    "spar3d": "fdc311b16809e6a8adc2f5a3407ebb3db1a95bd1",
+    "hi3dgen": "2b12d057e82bdeb751edfe7fab82632f7df2c7ba",
+    "triposr": "107cefdc244c39106fa830359024f6a2f1c78871",
+    "reconviagen-v05": "19a902f54edb52194bc78dbea37d60278a2cddbe"
+  },
+  "limits_unchanged": true,
+  "no_geometry_exports": true,
+  "no_owned_trial_processes_remain": true,
+  "full_benchmark_complete": false,
+  "scratch_cleanup_verified": true,
+  "metrics": [
+    {
+      "candidate": "triposr",
+      "body": "human",
+      "outcome": "FAILED_NO_MESH",
+      "seconds": 142.93371710000793,
+      "sampled_private_GB": 9.173475328,
+      "sampled_resident_GB": 4.162678784,
+      "sampled_dedicated_GPU_GB": 3.435966464,
+      "raw_job_peak_GB": 9.92516096,
+      "raw_peak_may_include_denied_requests": true,
+      "score": null,
+      "refinement_hours": null
+    },
+    {
+      "candidate": "triposg",
+      "body": "human",
+      "outcome": "FAILED_NO_MESH",
+      "seconds": 133.77051010000287,
+      "sampled_private_GB": 2.311995392,
+      "sampled_resident_GB": 1.552162816,
+      "sampled_dedicated_GPU_GB": 0.304889856,
+      "raw_job_peak_GB": 13.851099136,
+      "raw_peak_may_include_denied_requests": true,
+      "score": null,
+      "refinement_hours": null
+    },
+    {
+      "candidate": "hi3dgen",
+      "body": "human",
+      "outcome": "FAILED_NO_MESH",
+      "seconds": 88.06513780000387,
+      "sampled_private_GB": 9.876037632,
+      "sampled_resident_GB": 6.67164672,
+      "sampled_dedicated_GPU_GB": 5.199683584,
+      "raw_job_peak_GB": 9.90951424,
+      "raw_peak_may_include_denied_requests": true,
+      "score": null,
+      "refinement_hours": null
+    }
+  ],
+  "independent_review": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\evidence\\limbless-pilot-v1\\3d-benchmark-trials-v1\\review-human-outcomes.json",
+  "criteria": {
+    "B01": "verified exact shared front per body; side/back reserved",
+    "B02": "pinned preparation sources and checkpoints retained; NiRNE missing artifacts repaired",
+    "B03": "limits applied; all attempts failed; no successful compliance/quality pass",
+    "B04": "native and sampled accounting retained with denied-allocation peak caveat",
+    "B05": "existing six-check audit plus actual large-denial diagnostic",
+    "B06": "available attempts retained; four candidates blocked by access",
+    "B07": "BLOCKED: no mesh",
+    "B08": "resume recorded",
+    "B09": "BLOCKED: no mesh to score",
+    "B10": "BLOCKED: no successful generator to rank or transfer"
+  }
+}

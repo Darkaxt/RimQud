@@ -1,14 +1,15 @@
-# Paused single-image reconstruction benchmark
+# Single-image reconstruction benchmark
 
 The authoritative scope is [the benchmark specification](../../docs/3d-model-benchmark.md).
 The target is the coherent, rotatable Meshy body, including anatomical volumes
 at intermediate angles. A textured silhouette match is insufficient.
 
 Persistent environment: `D:/Tools/RimQud/3d-benchmark-v1`.
-Durable evidence: `evidence/limbless-pilot-v1/3d-benchmark-setup-v1`.
-The manifest records pinned source/checkpoint revisions, package locks and
-remaining blockers. `launch_authorized` remains false. There is no scheduled
-task, inference server or automatically launched candidate.
+Historical preparation evidence: `evidence/limbless-pilot-v1/3d-benchmark-setup-v1`.
+The user resumed trials on 2026-10-25. Current authorization, source hashes and
+results are in `evidence/limbless-pilot-v1/3d-benchmark-trials-v1/manifest.json`;
+the old preparation manifest remains unchanged. There is no scheduled task or
+inference server. The trial adapters use local pinned checkpoints offline.
 
 ## Preparation tools
 
@@ -31,22 +32,24 @@ task, inference server or automatically launched candidate.
   inspection. The final proof is `measurement-audit-v2/audit.json`, bound to the
   measured scripts' SHA256 hashes. Earlier diagnostic evidence is historical.
 
-The local source-body copies differ from the actual Meshy upload. Every model
-must use `inputs/meshy-front.png`, SHA256
+The historical source-body copies differ from the actual Meshy upload, preserved
+as `inputs/meshy-front.png`, SHA256
 `07759ce53e80908009ac43ab7832925466f6034e855c22f38b4746cb498fad5d`.
-Do not compare its neck against the different local variant or supply additional
-views to inference. Record each model's standard preprocessing separately.
+Do not compare its neck against the different local variant. The resumed trial
+uses the approved human male standard fixture first, then Sheeptaur and Dromad
+male standard to resolve transfer doubts. `trials.py` copies and hashes the exact
+drawings; only south enters inference, east/north remain evaluation references.
 
-## Before the user resumes trials
+## Historical preparation boundary
 
-Finish all accessible setup and record genuine checkpoint-access blockers.
-Do not run candidate `app.py`, CLI inference, `from_pretrained`, `torch.hub.load`,
-or a UI server to test readiness. Existing imports can inspect dependencies but
-cannot establish successful generation or anatomical fidelity.
+The preparation pause was lifted. Preparation/import checks never established
+successful generation or anatomical fidelity. The NiRNE filter omitted `.bin`
+weights and custom loader code; `complete_trial_nirne.py` repairs this at the
+original pinned official revision and records the complete downloaded files.
 
 ## Trial contract after explicit resume
 
-Use one sequential attempt per candidate, seed 42 where supported. Loading,
+Use one sequential attempt per candidate/body pair, seed 42 where supported. Loading,
 preprocessing, generation and mesh export must all be inside `resources.supervise`
 with a real `GpuCounters` provider. Never omit GPU accounting for a candidate;
 the optional provider exists only for the synthetic CPU tests. Future headless
@@ -66,6 +69,20 @@ sampled every 100 ms and excess terminates only the owned job. This is not a
 driver-level hard GPU quota or an exhaustive GPU high-water measurement. Record
 PyTorch allocator peaks when trials are allowed as supplemental evidence; those
 also do not cover all native-extension/driver allocations.
+
+The real trials exposed an important Windows accounting limitation:
+`PeakJobMemoryUsed` may include a rejected allocation. `audit_large_denial.py`
+reproduced a NULL/error1455 VirtualAlloc(200MB) under an81MB cap with unchanged
+10.8MB process-private bytes, while the raw job peak reported213MB. Retain the
+raw counter, sampled private/resident memory and errors separately; do not call
+that raw value an exhaustive successfully committed-memory high-water mark.
+The native limit readback is9,899,999,232 bytes after page rounding. The cap is
+not raised to obtain a successful generation.
+
+`trial_worker.py` implements the headless adapters; `trials.py --candidate <id>
+--body <human|sheeptaur|dromad>` is the explicit supervised launcher. The manifest
+refuses duplicate attempts. `render_trial.py` must run through blender-gate and
+produces untextured cardinal/intermediate views plus an inspectable `.blend`.
 
 An OOM or failed generation consumes that candidate's attempt. No unrecorded
 retry, reduced seed search, fallback model or different input. Retain raw output,

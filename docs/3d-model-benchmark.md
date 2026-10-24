@@ -1,19 +1,20 @@
 # Single-image body reconstruction benchmark
 
-Authoritative scope: user instructions of 2026-10-24. This is a Stage 1
+Authoritative scope: user instructions of 2026-10-24 and resume of 2026-10-25. This is a Stage 1
 authoring experiment under `limbless-pilot-spec.md`, not a game release.
 
 ## Objective and stopping boundary
 
-Prepare a reproducible environment for one sequential generation per candidate
-from the same front image used in the Meshy comparison. Select by actual
+Run one sequential generation per candidate and selected body, starting with the
+base human template. Rank the human results, then test Sheeptaur and Dromad to
+resolve quality and transfer uncertainty. Select by actual
 anatomical geometry and resource use, not texture or polygon count. The quality
 target is the coherent, rotatable body seen in the Meshy website: intermediate
 angles should still communicate the same anatomy rather than a silhouette shell.
-Current
-authorization stops BEFORE model initialization, inference, UI/server startup,
-or a benchmark run. Dependency installation, static inspection and small
-synthetic tests of the measuring tool are preparation, not model trials.
+The user resumed local model trials on 2026-10-25. Model loading, inference,
+export, review rendering and necessary setup fixes are authorized. No inference
+server or hosted generation is needed. This experiment does not authorize
+production sprite replacement or game rollout.
 
 The candidates are TripoSG, Pixal3D, SPAR3D, Hi3DGen, TripoSR,
 ReconViaGen v0.5 and optimized TRELLIS.2 FP8. Hunyuan is excluded under its
@@ -23,10 +24,11 @@ do not accept terms on their behalf or use an unofficial mirror to bypass access
 
 ## Acceptance criteria
 
-- B01: Preserve and hash one exact original RGBA front image, with matching
-  side/back drawings, when available, reserved for evaluation only. Confirm its identity against the actual
-  Meshy attachment before inference. Do not feed side/back to this experiment.
-  The retrieved original is `inputs/meshy-front.png` (640x640), SHA256
+- B01: Preserve and hash one exact RGBA front image per selected body, with matching
+  side/back drawings, when available, reserved for evaluation only. Human male
+  standard is the first fixture; use the existing approved body assets unchanged.
+  Do not feed side/back to inference. Every candidate gets the same front for
+  that body. The historical Meshy input remains `inputs/meshy-front.png` (640x640), SHA256
   `07759ce53e80908009ac43ab7832925466f6034e855c22f38b4746cb498fad5d`.
   It already has a short neck; the longer-neck local Dromad variant is not an
   exact reconstruction target for this benchmark. See the input-binding record.
@@ -46,22 +48,43 @@ do not accept terms on their behalf or use an unofficial mirror to bypass access
   sampled maximum an exhaustive GPU high-water mark. Missing measurement is
   unknown, not zero. No unsupported claim of guaranteed sub-sample VRAM control.
   Configure the native job commitment threshold below the user ceiling, with
-  recorded accounting headroom; retain the actual OS job high-water measurement.
+  recorded accounting headroom; retain the raw OS job peak measurement. The real
+  allocation-denial audit found that this raw peak can include denied requests;
+  do not equate it with successfully committed RAM. Report this limitation and
+  the sampled private/resident figures alongside allocation failures.
 - B05: Audit PID scoping, child lifetime, pre-start job assignment, synthetic
   memory-denial behavior, recording and fail-closed missing-counter behavior.
   Synthetic audit uses small allocations and no GPU/model workload.
-- B06: Preserve one result per candidate, seed 42 where supported, selected
+- B06: Preserve one attempt per candidate/body pair, seed 42 where supported, selected
   quality/offload settings and the exact preprocessing recipe. A failed/OOM run
   counts as that candidate's attempt; no silent retries or seed searching.
 - B07: Compare untextured front, side, back, 45-degree and rotatable geometry
-  with Meshy. Judge neck length/lean, neck bulge, hump, chest/sternum, abdomen,
+  with the selected source and the Meshy quality target. Judge neck length/lean, neck bulge, hump, chest/sternum, abdomen,
   flanks, whole-body proportions, invented anatomy, detached parts and continuity.
   No candidate is eligible solely from a pleasing textured front view.
-- B08: Pause after preparation. Do not launch any candidate until the user
-  resumes. Setup/import checks do not establish successful generation, topology,
+- B08: The preparation pause was lifted by the user's 2026-10-25 resume.
+  Setup/import checks do not establish successful generation, topology,
   source fidelity or memory compliance. Required native build/gated-access gaps
   remain explicit blockers to a ready-to-run claim.
 
-Preparation is the only current implementation work. Actual generation and
-selection are NOT STARTED and require the user's requested resume. Full visual
-acceptance and any production replacement remain outside preparation acceptance.
+- B09: An independent agent reviews every produced conversion, with explicit
+  scores for silhouette/proportions (30), anatomical volumes (30), continuity
+  and novel-angle coherence (25), and unwanted/invented geometry (15). Report
+  the total out of 100, defects, confidence, and likely skilled refinement hours
+  as a range. These are estimates, not a cash quote. Unseen source surfaces are
+  uncertain rather than measured truth. No mesh means unscorable, not a fidelity
+  score of zero. A failed resource run cannot win on quality.
+- B10: Rank usable human results first. Then run resource-compliant candidates
+  on male-standard Sheeptaur and Dromad; include close challengers when this can
+  resolve the ranking. If no human result is usable, still test a successful
+  generator on the two species to distinguish a human-fixture failure from a
+  general failure. Equal-quality choices favor less refinement, then resource
+  headroom and elapsed generation time. Record setup failures separately from
+  actual model OOM/quality failures; repair deterministic adapter defects without
+  misrepresenting them as extra sampled generations.
+
+Execution remains inside the existing ACTIVE Stage 1. The benchmark is ACTIVE;
+the original setup evidence is immutable historical preparation proof. Current
+trial authorization, input hashes, settings, results, access blockers, independent
+review and rankings belong to the new trial manifest/report. No later game stage
+is opened by this experiment.
