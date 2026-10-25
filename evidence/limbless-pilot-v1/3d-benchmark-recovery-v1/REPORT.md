@@ -2,9 +2,22 @@
 
 Stage1 remains ACTIVE. These are experimental reconstructions, not approved production fitting meshes. The user-adjusted TripoSG Sheeptaur is accepted as an experimental authoring candidate; ready garment fitting and production approval remain unverified.
 
-Retain full ReconViaGen for three-view human/Dromad fidelity and TripoSG for the accepted Sheeptaur and efficient front-only baselines. No single pipeline won every body. Pixal3D's human79 did not transfer reliably to Sheeptaur24 or beat ReconViaGen on Dromad71. TRELLIS.2 FP8 provides the largest memory headroom on human geometry but lower fidelity69; Hi3DGen68, TripoSR38 and SPAR3D31 joint/35 front do not justify further species expansion here.
+TripoSG is the universal default: human79, Sheeptaur79, Dromad72 average76.7/100. ReconViaGen is the sole execution-failure fallback:82,60,77 average73.0/100. Hi3DGen averages60.3 and Pixal3D58.0. The previous per-body recommendation is superseded. TripoSG also has lower average estimated cleanup effort and shorter observed execution times than ReconViaGen in these fixtures.
 
-Selections are experimental authoring candidates. Groin, chest-tip, neck relief and exaggerated fold artifacts still need sculpt cleanup; no topology, garment fitting, rigging or runtime acceptance is claimed. Scores are subjective and labor ranges are skilled estimates. Pixal/SPAR estimated-camera results apply to these drawings and recipes, not model-wide capability. Dedicated GPU maxima are100ms samples, not a hard instantaneous quota; RAM uses audited9.9GB native private-commit enforcement with separate sampled working sets. Full Recon continuation times include retained parent computation; exploratory repairs are separately recorded.
+Generator selection is not approval of any raw mesh. TripoSG Dromad and ReconViaGen Sheeptaur still require correction before fitting; the six-leg artifact remains rejected as-is. No estimate is reduced or score raised on the assumption that removing legs will be easy. TripoSG is front-only; ReconViaGen uses three views and required an uncapped Sheeptaur continuation at13.88GB private RAM/11.15GB sampled dedicated GPU. This aggregate compares tested authoring utility across protocols, not same-protocol10GB compliance. Original budgeted rankings remain separate. Resource limits and any future exceptions remain governed by their actual task authorization. Candidates without all three fixture results have no comparable average; no extra inference is requested. Scores and refinement hours are subjective estimates, not production readiness or measured repair costs.
+
+| Generator | Human | Sheeptaur | Dromad | Mean /100 | Mean estimated cleanup |
+|---|---:|---:|---:|---:|---|
+| triposg | 79 | 79 | 72 | 76.7 | 2.3-5.3 h |
+| reconviagen-v05 | 82 | 60 | 77 | 73.0 | 3.7-7.7 h |
+| hi3dgen | 68 | 61 | 52 | 60.3 | 5.3-10.0 h |
+| pixal3d | 79 | 24 | 71 | 58.0 | 6.3-12.3 h |
+
+Run TripoSG by default for every new body shape, then correct and review its output. Use only ReconViaGen as fallback for primary execution failure. No per-shape benchmark matrix, per-species generator selection or new seed/model search is introduced.
+
+Primary execution failure only: crash, allocation failure or no exported mesh. Preserve diagnostics. A successfully exported mesh with repairable anatomy/surface defects receives sculpt correction and independent review; it does not trigger another model comparison or quality-based fallback.
+
+Aggregate includes the authorized uncapped ReconViaGen Sheeptaur full export. It is separate from the original budgeted table below; fixture rejection findings remain unchanged.
 
 | Body | Model / protocol | Score | Refinement | Private RAM / dedicated VRAM* | Time |
 |---|---|---:|---|---|---:|

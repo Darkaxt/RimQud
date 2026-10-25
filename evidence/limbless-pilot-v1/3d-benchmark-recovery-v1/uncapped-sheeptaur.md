@@ -79,10 +79,17 @@ All extension criteria are resolved: explicit caps removed and audited; same
 sources/weights/settings/RNG lineage retained; final export, full review and
 resource reporting complete. No extension blocker or tracked deferral remains.
 Actual garment fitting and parent authoring Stage1 are not declared complete.
-The original10GB selection remains unchanged; report_recovery.py verifies the
+The original10GB measurements remain unchanged; report_recovery.py verifies the
 uncapped exports with the same hash/view/review checks but lists them separately.
 
 All model descendants and Blender processes exited. Scratch transaction
 d621856ff449ab8460ef35b5eaf96f97 reached applied,6 exact members/9,064bytes removed,
 no errors or residuals. Persistent weights, latent chain, meshes, neutral/underside
 proofs, inspection.blend files and both independent reviews are preserved.
+
+Subsequent model-selection instruction: use one default for every new shape,
+based on equal-weight averages of human/Sheeptaur/Dromad, with at most one
+execution-failure fallback. TripoSG76.7 is the default; ReconViaGen73.0 is the
+fallback, including this full Sheeptaur60 score. This supersedes any per-species
+recommendation above. Repairable defects receive correction/review, not another
+model benchmark. No raw score or artifact rejection has been changed.

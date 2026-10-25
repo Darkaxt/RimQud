@@ -168,7 +168,8 @@ def main():
     dino_ready=access['dinov3'].get('weights_downloaded',False) and access['dinov3'].get('checkpoint_access_confirmed',False)
     reviewed_human={row['candidate'] for row in rows if row['body']=='human' and row['independent_review']}
     selection_path=EVIDENCE/'selection.json'
-    selection=json.loads(selection_path.read_text()) if selection_path.exists() else None
+    selection=json.loads(selection_path.read_text(encoding='utf-8')) if selection_path.exists() else None
+    aggregates=[]
     status='ACTIVE'
     if selection:
         assert selection['status']=='COMPLETE' and not selection['remaining_benchmark_requirements']
@@ -176,10 +177,26 @@ def main():
         assert all(r['proof_verified'] and r['independent_review'] for r in rows+intermediate_rows+uncapped_rows)
         assert all(a['state'] in ('EXPORTED','INTERMEDIATE_EXPORTED','FAILED') for a in attempts.values())
         assert all(a['result']['all_descendants_exited'] for a in attempts.values() if a.get('result'))
-        assert {choice['body'] for choice in selection['selected_by_body']}=={'human','sheeptaur','dromad'}
-        for choice in selection['selected_by_body']:
-            match=[r for r in rows if all(r[k]==choice[k] for k in ('body','candidate','mesh_sha256'))]
-            assert len(match)==1 and match[0]['accepted'], 'Selection must bind an accepted reviewed current export'
+        assert selection['schema']=='rimqud.3d-benchmark-selection.v2'
+        pool=rows+[r for r in uncapped_rows if r['complete_candidate']]
+        for candidate in selection['aggregate_candidates']:
+            fixtures=[]
+            for body in ('human','sheeptaur','dromad'):
+                matches=[r for r in pool if r['candidate']==candidate and r['body']==body]
+                assert len(matches)==1, 'Aggregate must bind one reviewed full export per fixture'
+                fixture=matches[0]
+                assert fixture['score'] is not None and fixture['independent_review'] and fixture['proof_verified']
+                fixtures.append(fixture)
+            hours=[r['refinement_hours'] or r['replacement_hours'] for r in fixtures]
+            assert all(hours), 'Do not invent missing refinement estimates'
+            aggregates.append({'candidate':candidate,'mean_score':sum(r['score'] for r in fixtures)/3,
+                'mean_refinement_hours':{bound:sum(h[bound] for h in hours)/3 for bound in ('minimum','maximum')},
+                'mean_observed_seconds':sum(r['duration_seconds_including_parent'] for r in fixtures)/3,
+                'peak_private_sum':max(r['metrics']['peak_private_sum'] for r in fixtures),
+                'peak_sampled_dedicated_gpu':max(r['metrics']['peak_sampled_dedicated_gpu'] for r in fixtures),
+                'fixtures':[{k:r[k] for k in ('body','attempt','mesh_sha256','resource_profile','score','accepted')} for r in fixtures]})
+        aggregates.sort(key=lambda r:-r['mean_score'])
+        assert selection['winner']=={'primary':aggregates[0]['candidate'],'fallback':aggregates[1]['candidate']}
         status='COMPLETE'
     pending=[name for name in ('pixal3d','reconviagen-v05','trellis2-fp8') if name not in reviewed_human]
     remaining_models=(('Official DINOv3 access and checkpoint are verified. '
@@ -188,6 +205,7 @@ def main():
                       if dino_ready else 'Pixal3D, ReconViaGen and TRELLIS.2 await verified official DINOv3 checkpoint access and complete generation.')
     summary={'status':status,'parent_stage':1,'parent_stage_status':'ACTIVE','exports':rows,'access':access,
              'uncapped_extension_exports':uncapped_rows,
+             'aggregate_ranking':aggregates,
              'intermediate_exports':intermediate_rows,
              'invalid_configuration_attempts':{k:a['invalid_configuration'] for k,a in attempts.items() if a.get('invalid_configuration')},
              'cumulative_corrective_seconds_by_candidate':cumulative,
@@ -204,9 +222,16 @@ def main():
         m=row['metrics'];score=row['score'] if row['score'] is not None else 'pending'
         table.append(f"| {row['body']} | {row['candidate']} / {row['protocol']} | {score} | {hours} | "
                      f"{m['peak_private_sum']/1e9:.2f} / {m['peak_sampled_dedicated_gpu']/1e9:.2f} GB | {row['duration_seconds_including_parent']:.1f}s |")
+    aggregate_table=['| Generator | Human | Sheeptaur | Dromad | Mean /100 | Mean estimated cleanup |',
+                     '|---|---:|---:|---:|---:|---|']
+    for item in aggregates:
+        scores=[str(r['score']) for r in item['fixtures']];hours=item['mean_refinement_hours']
+        aggregate_table.append(f"| {item['candidate']} | {' | '.join(scores)} | {item['mean_score']:.1f} | {hours['minimum']:.1f}-{hours['maximum']:.1f} h |")
     text=[f'# Three-view reconstruction benchmark — {status}',
           'Stage1 remains ACTIVE. These are experimental reconstructions, not approved production fitting meshes. The user-adjusted TripoSG Sheeptaur is accepted as an experimental authoring candidate; ready garment fitting and production approval remain unverified.',
           (selection['decision']+'\n\n'+selection['limitations'] if selection else 'No final benchmark winner has been selected.'),
+          *(['\n'.join(aggregate_table),selection['new_shape_policy']+'\n\n'+selection['fallback_trigger'],
+             'Aggregate includes the authorized uncapped ReconViaGen Sheeptaur full export. It is separate from the original budgeted table below; fixture rejection findings remain unchanged.'] if aggregates else []),
           '\n'.join(table),
           '*Sampled process-tree maxima; dedicated VRAM is not an instantaneous hard quota. Native private-commit enforcement and all-descendant exit were checked. Raw OS job peak can include denied allocations. Times include the parent run when decoding continued a saved latent; earlier exploratory repairs are recorded separately.',
           ('DINOv3: authenticated official checkpoint access confirmed and CLI download independently size/SHA256 verified. The shared access blocker is resolved; native complete-model exports are included below.' if dino_ready else 'DINOv3: repository-author approval was pending at the last successful authenticated check; later access failures did not establish new approval or denial.')+' SPAR3D: official checkpoint independently hash-verified and human geometry exported under both recorded protocols. Failed runs remain in manifest.json and their persistent directories.',

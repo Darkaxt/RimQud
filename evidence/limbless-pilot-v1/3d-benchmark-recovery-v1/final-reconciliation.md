@@ -18,16 +18,24 @@ measurement/failure evidence. No benchmark blockers or tracked deferrals remain.
 | B08 resumed execution | This report concerns measured inference/export, not preparation-only claims. All required dependencies are available and every candidate produced human geometry. |
 | B09 independent review | All16 current full exports and2 coarse intermediates have exact-hash reviews of8 original neutral renders and all3 bound drawings, scores and skilled labor estimates. Coarse intermediates are excluded from completed-model ranking. Main agent inspected the returned reviews and actual images. |
 | B10 human-first comparison and species challenges | Human ReconViaGen82 leads Pixal3D79 and TripoSG79. Both close full-native challengers received species attempts; Pixal3D sheep24/Dromad71 and Recon sheep resource failure/Dromad77 resolve practical transfer uncertainty. TripoSG sheep79/Dromad72 remains an explicitly single-image alternative. Selection and tradeoffs are bound in selection.json. |
+| B11 one default and one failure fallback | Subsequent user instruction supersedes per-body selection. Equal-weight means from all3 existing fixture scores select TripoSG76.7 as default and ReconViaGen73.0 as sole execution-failure fallback. No new-shape benchmark, quality-based fallback or invented score adjustment. Raw mesh rejection and correction gates remain unchanged. |
 
 ## Selection and practical cost
 
-Full native ReconViaGen is the preferred joint-three-view pipeline for the human
-and Dromad fixtures. Human82/100 needs an estimated2–5 skilled cleanup hours;
-Dromad77/100 needs3–6h. TripoSG is a faster front-only alternative and the chosen
-Sheeptaur design,79/100 and2–5h optional preparation. Its accepted upper-back wool
-is retained. There is no acceptable joint-three-view Sheeptaur result in these
-recipes, and no universal winner across bodies. Pixal3D's species behavior does
-not justify its human quality tie over TripoSG's lower labor estimate/faster run.
+The operational choice is one default across all new shapes: TripoSG, with
+ReconViaGen as the sole fallback for failed execution. The user's revised rule
+replaces per-body winners. Existing human/Sheeptaur/Dromad scores average76.7
+for TripoSG (79/79/72),73.0 for ReconViaGen (82/60/77),60.3 for Hi3DGen and58.0
+for Pixal3D. No new generation or unmeasured repair-based rescoring was needed.
+Models missing full scores for all3fixtures have no comparable average.
+
+Mean estimated cleanup is2.3-5.3h per TripoSG fixture versus3.7-7.7h for
+ReconViaGen. These are averaged estimates, not performed repair timings.
+ReconViaGen's mean includes its completed uncapped Sheeptaur result; this is not
+a new same-protocol10GB ranking. TripoSG is front-only and ReconViaGen three-view.
+The accepted Sheeptaur back-wool design stays available, while the rejected raw
+Dromad and six-leg artifacts still require correction before clothing fitting.
+Failure fallback means crash/OOM/no mesh, not a successful output needing repair.
 
 ReconViaGen full human continuation chain took584.2s, peak sampled private9.90GB
 and dedicated GPU7.70GB; Dromad coarse+full took458.1s at9.87/7.40GB. TripoSG's
@@ -58,7 +66,8 @@ claim of independently measured physical free-space change.
 The user subsequently waived both resource caps for ReconViaGen Sheeptaur only.
 The completed extension is recorded in uncapped-sheeptaur.md. Coarse and full
 hybrid meshes exported; independent final review60/100 rejects six legs. The
-original10GB selection remains unchanged. The shared supervisor now supports
+original10GB measurements remain unchanged. The later model-wide policy above
+supersedes the former per-species recommendation. The shared supervisor now supports
 explicit None limits while preserving defaults; new native uncapped and default
 capped regression audit receipts cover that option. Earlier implementation-hash
 statements above describe the original capped closure, not the later source

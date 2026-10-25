@@ -176,3 +176,11 @@ Use an explicit task-owned `--scratch` path. `audit_uncapped.py` verifies the
 native job flags and measurement-only behavior with bounded synthetic work;
 the existing capped audit verifies regression behavior. Uncapped exports are
 reported separately and cannot alter the original10GB ranking.
+
+For new shapes, use the model-wide policy in `selection.json`: TripoSG is the
+default (three-fixture mean76.7), ReconViaGen the only execution-failure fallback
+(mean73.0, including its uncapped Sheeptaur score60). Do not run a new benchmark
+matrix or pick a generator per species. Correct and independently review a
+successfully exported mesh; repairable defects do not invoke the fallback.
+The report derives aggregate means from the existing exact-hash reviewed full
+exports and leaves each raw artifact's acceptance/rejection unchanged.

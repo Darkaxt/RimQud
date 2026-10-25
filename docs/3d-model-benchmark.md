@@ -110,6 +110,17 @@ submission is not approval. Do not use an unofficial mirror to bypass access.
   headroom and elapsed generation time. Record setup failures separately from
   actual model OOM/quality failures; repair deterministic adapter defects without
   misrepresenting them as extra sampled generations.
+- B11: Select one default generator for new body shapes by the equal-weight
+  average of the existing human, Sheeptaur and Dromad benchmark scores. Select
+  at most one fallback generator, invoked only if the primary fails execution
+  (crash, allocation failure or no exported mesh). Do not benchmark each new
+  shape or choose generators per species. A successful output with repairable
+  defects goes through sculpt correction and independent review; quality alone
+  does not invoke fallback. Preserve raw scores and artifact rejection findings;
+  choosing a generator does not approve each raw mesh for clothing. Candidates
+  without all three completed fixture scores have no comparable average; do not
+  invent zero scores or launch additional tests merely to fill that table. Use
+  repair effort, resource requirements and measured time to resolve close choices.
 
 Execution remains inside the existing ACTIVE Stage 1. The benchmark experiment
 is COMPLETE as reconciled in the recovery report and selection record; this does
@@ -117,9 +128,11 @@ not close the parent authoring stage. The original setup evidence is immutable
 historical preparation proof. Current
 trial authorization, input hashes, settings, results, access blockers, independent
 review and rankings belong to the new trial manifest/report. No later game stage
-is opened by this experiment. The final choice retains full joint-three-view
-ReconViaGen for human/Dromad and the explicitly front-only, user-accepted TripoSG
-Sheeptaur. Required sculpt cleanup and actual garment fitting remain authoring
+is opened by this experiment. The final choice uses front-only TripoSG as the
+default for every new shape and three-view ReconViaGen as the sole execution-
+failure fallback, following B11 and the subsequent explicit selection instruction.
+This supersedes the earlier per-body recommendation. Required sculpt cleanup and
+actual garment fitting remain authoring
 work, not completed benchmark acceptance claims.
 
 ## Authorized uncapped Sheeptaur extension — 2026-10-25
@@ -142,4 +155,6 @@ actual failures and diagnose setup defects. No garment/game rollout is authorize
 Outcome: the same retained latent decoded at13.88GB private RAM/11.15GB sampled
 dedicated GPU, and the full native hybrid exported. Final independent review60/100
 rejects six legs instead of four. The uncapped experiment is complete, but that
-mesh is not accepted for fitting; TripoSG remains the Sheeptaur selection.
+mesh is not accepted for fitting. The model-wide default/fallback policy is B11;
+the uncapped result contributes its actual60/100 to ReconViaGen's three-fixture
+average without changing its raw anatomical rejection or the original10GB table.
