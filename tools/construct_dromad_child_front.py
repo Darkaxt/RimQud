@@ -7,7 +7,7 @@ from PIL import Image,ImageDraw,ImageFont
 import resvg_py
 
 ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'art/conversion/body-dromad-child/v1'
-DONOR=Path('E:/Temp/qud-transplant-probe-pawns-20261019/donor')
+DONOR=Path('E:/Artifacts/RimQud/references/qud-transplant-probe-pawns-20261019/donor')
 def record(p):return dict(path=p.relative_to(ROOT).as_posix(),sha256=hashlib.sha256(p.read_bytes()).hexdigest())
 OUT.mkdir(parents=True,exist_ok=True);assert not (OUT/'constructed-front.svg').exists()
 groups=[]

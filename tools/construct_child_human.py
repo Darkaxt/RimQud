@@ -8,7 +8,7 @@ import resvg_py
 
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'art/conversion/body-human-child/v1'
-DONOR=Path('E:/Temp/qud-transplant-probe-pawns-20261019/donor')
+DONOR=Path('E:/Artifacts/RimQud/references/qud-transplant-probe-pawns-20261019/donor')
 def record(path):
     return dict(path=path.relative_to(ROOT).as_posix(),sha256=hashlib.sha256(path.read_bytes()).hexdigest())
 

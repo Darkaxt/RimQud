@@ -5,6 +5,12 @@ overhaul. Windows, Direct3D11 and the exact inspected builds are required. The
 source uses exact IL anchors and rejects a changed Qud assembly. Inspect new game
 versions before changing those guards.
 
+Retained local inputs and earlier captures have moved out of E: Temp. See
+[artifact storage](artifact-storage.md) for the current reference/runtime paths,
+archive locations and how to restore a historical probe into a fresh run folder.
+The E: Temp commands below describe reproduction output locations, not promised
+permanent storage for the old diagnostic runs.
+
 ## Current ledger-selected integration inputs
 
 The current four-view native-camera test is available separately from the

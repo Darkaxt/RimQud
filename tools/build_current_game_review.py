@@ -86,7 +86,7 @@ def build(root, revision=1):
         assert all(x['plantScale']==2 for x in day['cells'] if x['source'] in ['Dogthorn Tree','Starapple Tree','Starapple Tree Ripe'] and x['mapped'])
         liquid=read('current-liquid-inputs.json')
         evidence.update(fog_shader=shader,fog_frames=fogs,liquid_inputs=liquid,terrain_materials=terrain)
-        references=[('Original POC · RimWorld textures; different capture layout',Path('E:/Temp/qud-transplant-probe-pawns-20261019/joppa-baseline-replacement.png'),'poc-donor-full-map.png'),
+        references=[('Original POC · RimWorld textures; different capture layout',Path('E:/Artifacts/RimQud/references/qud-transplant-probe-pawns-20261019/joppa-baseline-replacement.png'),'poc-donor-full-map.png'),
                     ('Previous current-art rendering',ROOT/'evidence/current-game-rendering-20261021/day-revealed-replacement.png','previous-current-day.png')]
         comparison='<details><summary>Compare vegetation and ground with the original POC</summary><p>The POC is a style/scale reference from an earlier controlled capture. Its viewport and population differ.</p><section class="gallery">'
         for label,source,name in references:

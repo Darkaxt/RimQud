@@ -137,7 +137,7 @@ def construct(root, ident, folder):
                for key, (dep, _) in dependencies.items()]
     write(folder/'dependency-lineage.json', dict(dependencies=lineage, rule='Reuse exact earlier source/reference/manual/refinement/secondary/patch/extraction histories; no new body, profession pose, costume or ImageGen call.'))
     original = next(r for r in read(root/'evidence/village-reference-index.json')['entries'] if r['blueprint'] == actor['blueprint'])
-    mask = Path('E:/Temp/qud-transplant-probe-pawns-20261019/donor')/original['reference_file'].replace('-reference', '-mask')
+    mask = Path('E:/Artifacts/RimQud/references/qud-transplant-probe-pawns-20261019/donor')/original['reference_file'].replace('-reference', '-mask')
     assert digest(mask) == original['native_mask_sha256']
     bindings = {name: dict(entry=fits[name][0]['id'], model=fits[name][0]['current_registration']['model'],
                           instance=item['instance'], part_id=p['id'], parent=p['parent'], slot=p['type'], laterality=p['laterality'], manager=p['manager'], captured_item=item)
