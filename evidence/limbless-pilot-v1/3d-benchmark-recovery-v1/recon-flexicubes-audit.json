@@ -1,0 +1,45 @@
+{
+  "state": "passed",
+  "native_full_mesher_compared": true,
+  "checks": [
+    {
+      "mode": "default",
+      "resolution": 13,
+      "vertices": 302,
+      "faces": 600,
+      "bit_exact_faces": true,
+      "normalization_max_absolute_error": 0.0,
+      "coordinate_max_absolute_error": 2.9802322387695312e-08,
+      "native_repeat_coordinate_max_absolute_error": 2.9802322387695312e-08,
+      "unused_color_omission_geometry_verified": false
+    },
+    {
+      "mode": "learned",
+      "resolution": 13,
+      "vertices": 302,
+      "faces": 600,
+      "bit_exact_faces": true,
+      "normalization_max_absolute_error": 0.0,
+      "coordinate_max_absolute_error": 2.9802322387695312e-08,
+      "native_repeat_coordinate_max_absolute_error": 2.9802322387695312e-08,
+      "unused_color_omission_geometry_verified": true
+    },
+    {
+      "mode": "mixed",
+      "resolution": 13,
+      "vertices": 302,
+      "faces": 600,
+      "bit_exact_faces": true,
+      "normalization_max_absolute_error": 0.0,
+      "coordinate_max_absolute_error": 5.960464477539063e-08,
+      "native_repeat_coordinate_max_absolute_error": 2.9802322387695312e-08,
+      "unused_color_omission_geometry_verified": false
+    }
+  ],
+  "coordinate_tolerance": {
+    "absolute": 2e-06,
+    "relative": 2e-06
+  },
+  "limits": "GPU reductions have floating-point roundoff; exact face indices required, coordinate differences and native self-variation reported",
+  "change": "Gather surface rows before the same pointwise weight normalization; no topology, grid or field changes"
+}

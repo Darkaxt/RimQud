@@ -1,0 +1,15 @@
+{
+  "schema": "rimqud.3d-benchmark-selection.v1",
+  "status": "COMPLETE",
+  "scope": "Seven-candidate reconstruction experiment only; parent authoring Stage1 remains ACTIVE",
+  "winner": {"three_view": "reconviagen-v05", "single_image_baseline": "triposg"},
+  "selected_by_body": [
+    {"body": "human", "candidate": "reconviagen-v05", "mesh_sha256": "1975ba7283eed6d700cd11c4a6cff9834d58f7a5ab7442f65e127f643e086150", "reason": "Best reviewed full joint-three-view result,82/100; coherent chest, abdomen and back. TripoSG79/100 is a much faster single-image alternative with the same2–5h refinement estimate. The3-point subjective score margin is modest, not statistical proof."},
+    {"body": "sheeptaur", "candidate": "triposg", "mesh_sha256": "f38c949a26d2d163628f8b3a9bfe2a890b0809ff7f242c5231ae8f981cbdf222", "reason": "79/100, user-accepted design with four legs verified in underside views. Explicitly a front-only baseline; no successful joint-three-view Sheeptaur is selected. Hi3DGen has six legs, Pixal3D duplicates anatomy, ReconViaGen coarse decoding encounters actual CUDA allocation failure."},
+    {"body": "dromad", "candidate": "reconviagen-v05", "mesh_sha256": "511304f2b03daa70b715b16f2d6a76dc880360f9e5d50bb64e39dc60181dea11", "reason": "Best reviewed full joint-three-view Dromad,77/100, coherent long neck and solid hump. TripoSG72 is faster with lower memory; Pixal3D71 needs more reshaping and has a blade-like hump."}
+  ],
+  "decision": "Retain full ReconViaGen for three-view human/Dromad fidelity and TripoSG for the accepted Sheeptaur and efficient front-only baselines. No single pipeline won every body. Pixal3D's human79 did not transfer reliably to Sheeptaur24 or beat ReconViaGen on Dromad71. TRELLIS.2 FP8 provides the largest memory headroom on human geometry but lower fidelity69; Hi3DGen68, TripoSR38 and SPAR3D31 joint/35 front do not justify further species expansion here.",
+  "limitations": "Selections are experimental authoring candidates. Groin, chest-tip, neck relief and exaggerated fold artifacts still need sculpt cleanup; no topology, garment fitting, rigging or runtime acceptance is claimed. Scores are subjective and labor ranges are skilled estimates. Pixal/SPAR estimated-camera results apply to these drawings and recipes, not model-wide capability. Dedicated GPU maxima are100ms samples, not a hard instantaneous quota; RAM uses audited9.9GB native private-commit enforcement with separate sampled working sets. Full Recon continuation times include retained parent computation; exploratory repairs are separately recorded.",
+  "remaining_benchmark_requirements": [],
+  "production_approved": false
+}

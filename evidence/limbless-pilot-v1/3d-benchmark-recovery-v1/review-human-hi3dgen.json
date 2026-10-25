@@ -1,0 +1,43 @@
+{
+  "schema": "rimqud.3d-independent-review.v1",
+  "body": "human-male-standard",
+  "candidate": "hi3dgen",
+  "variant": "isolated-decode-mv-v7",
+  "mesh_sha256": "2032fc8419b8c6f962f7838ead1dd6faa665a0b8b4173a1d57cce6b385b9bb56",
+  "proof_record_sha_matches_requested_mesh": true,
+  "inspected": {
+    "proof": "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/human/hi3dgen/isolated-decode-mv-v7/artifact/proof/proof.json",
+    "geometry_only_renders": ["azimuth-000.png", "azimuth-045.png", "azimuth-090.png", "azimuth-135.png", "azimuth-180.png", "azimuth-225.png", "azimuth-270.png", "azimuth-315.png"],
+    "orientation": {"front": "270", "back": "090", "sides": ["000", "180"]},
+    "source_drawings": ["D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/inputs/human/body-south.png", "D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/inputs/human/body-east.png", "D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/inputs/human/body-north.png"]
+  },
+  "scores": {
+    "silhouette_proportions": {"score": 24, "maximum": 30, "reason": "Broad shoulder-to-waist taper, pelvis width and substantial side depth communicate the intended torso. Front chest is reduced relative to source and shoulder caps overhang as separate lobes; posterior waist/pelvis silhouette is overly segmented."},
+    "anatomical_volumes": {"score": 19, "maximum": 30, "reason": "Thorax, abdomen and pelvis have real rounded depth across angles. Pectorals, deltoids and abdominal blocks are modeled volumes rather than solely embossed lines. However anterior blocks proliferate downward, back has breast-like scapular lobes and knob tips, and flank/lumbar anatomy becomes stacked pads."},
+    "continuity_novel_angles": {"score": 18, "maximum": 25, "reason": "A coherent thick torso persists through all eight views without the previous plate collapse. Deep shoulder/pectoral seams and segmented side/lower-back transitions remain implausible; rear obliques expose incorrect muscle organization. Visible continuity is not a topology audit."},
+    "unwanted_geometry": {"score": 7, "maximum": 15, "reason": "Invented posterior nipple-like knobs, numerous lumbar/abdominal pads, low-pelvis oval impressions and shoulder cutouts are visible. Neck linework and groin markings are partly converted into sharp relief. No detached component is visually obvious, but component count is unverified."},
+    "total": 68,
+    "maximum": 100
+  },
+  "concrete_defects": [
+    "090/045/135: paired upper-back lobes terminate in nipple-like knobs; north drawing instead shows broad scapular forms without these tips",
+    "000/180 and rear obliques: flank and lumbar transitions are stacked rounded pads with deep divisions instead of continuous trunk mass",
+    "270/225/315: abdominal blocks extend farther down and subdivide more than the source's three main pairs, disrupting lower-abdomen/groin proportions",
+    "Shoulder caps have deep undercuts and notch-like boundaries where they should blend into the armless torso",
+    "Low lateral pelvis has invented oval depressions; gluteal/lumbar placement needs correction against north drawing",
+    "Neck stump/collar and groin contain sharp sculpted linework that should be simplified for a clothing-fitting surface"
+  ],
+  "required_refinement": [
+    "Remove posterior knob tips and reshape upper-back/scapular volumes against north drawing",
+    "Merge excess lumbar/flank pads and correct continuous side silhouette",
+    "Restore the source chest/abdomen hierarchy, simplify excess lower-abdominal blocks and reshape groin/pelvis",
+    "Blend shoulder seams and remove artificial oval impressions/linework relief before testing garment offsets",
+    "Inspect mesh connectivity and topology and verify actual garment fitting after reshaping"
+  ],
+  "refinement_hours": {"minimum": 4, "maximum": 8, "basis": "Skilled sculptor estimate to correct anatomy and obtain a clothing-fitting base from the existing coherent volume; excludes production retopology, rigging, garment creation and game acceptance. Labor remains uncertain without editing the mesh."},
+  "accepted": false,
+  "decision": "Rejected as a ready clothing-fitting sculpt. Usable as a volumetric starting point after substantial anatomy correction; improved depth/detail alone does not satisfy source fidelity.",
+  "confidence": "high for visible geometry and defects across all eight renders; medium for refinement-hours estimate",
+  "anatomy_scope": "Headless/armless template assessed as supplied; no additional limbs or head required",
+  "limits": "Source east is stylized/partly oblique; exact unseen surfaces are uncertain. No claim of measured anatomy, watertightness, topology quality or successful garment fit. Proof-record SHA was verified against requested SHA; mesh bytes were not independently hashed in this bounded review. Resource telemetry was supplied by main agent and was not independently audited here."
+}

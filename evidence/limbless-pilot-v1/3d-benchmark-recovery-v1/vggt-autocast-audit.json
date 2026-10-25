@@ -1,0 +1,21 @@
+{
+  "state": "passed",
+  "native_component": "vggt.layers.block.Block",
+  "torch_version": "2.8.0+cu128",
+  "cuda": "12.8",
+  "all_weights_unchanged_fp32": true,
+  "bit_exact_outputs": true,
+  "max_absolute_error": 0.0,
+  "checks": [
+    {
+      "frozen": false,
+      "live_forward_extra_bytes_inside_autocast": 11722240
+    },
+    {
+      "frozen": true,
+      "live_forward_extra_bytes_inside_autocast": 1625088
+    }
+  ],
+  "model_inference": false,
+  "source": "https://github.com/pytorch/pytorch/blob/v2.8.0/aten/src/ATen/autocast_mode.cpp#L110-L129"
+}

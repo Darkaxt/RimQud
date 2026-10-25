@@ -1,0 +1,42 @@
+{
+  "schema": "rimqud.3d-independent-review.v1",
+  "candidate": "reconviagen-v05",
+  "body": "dromad-male-standard",
+  "variant": "native-full-hybrid-dromad-v7",
+  "complete_candidate": true,
+  "scope": "Completed native three-view1024_cascade geometry, texture omitted; distinct from coarse intermediate. Visual assessment only.",
+  "mesh_sha256": "511304f2b03daa70b715b16f2d6a76dc880360f9e5d50bb64e39dc60181dea11",
+  "mesh_hash_verification": "Actual mesh.glb SHA256 from Get-FileHash matches requested and proof-record hash",
+  "inspected": {
+    "mesh": "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/dromad/reconviagen-v05/native-full-hybrid-dromad-v7/artifact/mesh.glb",
+    "proof": "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/dromad/reconviagen-v05/native-full-hybrid-dromad-v7/artifact/proof/proof.json",
+    "geometry_only_renders": ["D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/dromad/reconviagen-v05/native-full-hybrid-dromad-v7/artifact/proof/azimuth-000.png", "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/dromad/reconviagen-v05/native-full-hybrid-dromad-v7/artifact/proof/azimuth-045.png", "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/dromad/reconviagen-v05/native-full-hybrid-dromad-v7/artifact/proof/azimuth-090.png", "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/dromad/reconviagen-v05/native-full-hybrid-dromad-v7/artifact/proof/azimuth-135.png", "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/dromad/reconviagen-v05/native-full-hybrid-dromad-v7/artifact/proof/azimuth-180.png", "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/dromad/reconviagen-v05/native-full-hybrid-dromad-v7/artifact/proof/azimuth-225.png", "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/dromad/reconviagen-v05/native-full-hybrid-dromad-v7/artifact/proof/azimuth-270.png", "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/dromad/reconviagen-v05/native-full-hybrid-dromad-v7/artifact/proof/azimuth-315.png"],
+    "source_drawings": ["D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/inputs/dromad/body-south.png", "D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/inputs/dromad/body-east.png", "D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/inputs/dromad/body-north.png"],
+    "render_detail": "All eight original-size neutral azimuths inspected"
+  },
+  "orientation": {"front": "270", "back": "090", "sides": ["000", "180"], "confidence": "high"},
+  "scores": {
+    "silhouette_proportions": {"score": 26, "maximum": 30, "reason": "Long forward-leaning neck, substantial solid hump, chest/waist/pelvis hierarchy broadly match actual longer-neck drawings. Side body is strongly muscular/segmented and lateral pelvis differs from smoother source."},
+    "anatomical_volumes": {"score": 24, "maximum": 30, "reason": "Rounded solid neck/hump and full thorax, abdomen, back and pelvis persist through all angles. Neck bulge is an applique-like teardrop, back has oversized central ridge and flank/lumbar pads are oversegmented; chest tips and pelvis details depart from source."},
+    "continuity_novel_angles": {"score": 21, "maximum": 25, "reason": "Coherent rotatable long-neck torso with solid hump and no relief-shell collapse. Deep back ridge/groove, shoulder borders and lumbar bands interrupt smooth transitions; actual topology continuity remains unknown."},
+    "unwanted_invented_geometry": {"score": 6, "maximum": 15, "reason": "Large angular sheet-like groin fragments, duplicated/angular nipple protrusions, raised neck teardrop border and incidental surface ridges are unsupported forms; some anatomy is converted into exaggerated pads."},
+    "total": 77,
+    "maximum": 100
+  },
+  "concrete_defects": [
+    "270/225/315 and sides000/180: groin includes large angular sheet/flap-like protrusions extending beyond body",
+    "270/225/315: nipple areas contain multiple angular nodules instead of single smooth source forms",
+    "Neck front has sharply bounded teardrop applique-like bulge rather than continuous rounded tissue",
+    "090/045/135: long central back ridge/groove is exaggerated and shoulder/scapular masses oversegmented",
+    "000/180 and rear obliques: lumbar bands and lateral pelvis have strong pad-like divisions/deep dimples",
+    "Fine striated relief remains on neck/hump/flank junctions"
+  ],
+  "refinement_hours": {"minimum": 3, "maximum": 6, "basis": "Skilled estimate for correction of visible groin fragments/nipple protrusions, neck bulge and back/flank transitions on this coherent volume. Excludes garments, rigging, production retopology and runtime acceptance; mesh inspection may change effort."},
+  "accepted": true,
+  "acceptance_scope": "Usable refinable experimental Dromad authoring candidate only",
+  "ready_garment_fitting_verified": false,
+  "production_approved": false,
+  "decision": "Accept as an experimental volumetric candidate with correct long-neck/solid-hump identity. Current incidental groin/nipple geometry and exaggerated anatomical boundaries prevent a ready-fitting claim.",
+  "confidence": "high for orientation, full volume and visible artifacts; medium for labor estimate and precise unseen-source fidelity",
+  "limits": "Actual GLB SHA verified. No topology, watertightness, component-count, self-intersection, garment-fitting or runtime/production approval. Source side is stylized/partly oblique; exact lean and hidden surfaces are uncertain. No resource, checkpoint, conditioning or fusion audit and no quality reasoning from polygon count."
+}

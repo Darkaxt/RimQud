@@ -1,0 +1,50 @@
+{
+  "schema": "rimqud.3d-independent-review.v1",
+  "body": "human-male-standard",
+  "candidate": "spar3d",
+  "variant": "native-front-baseline-v2",
+  "scope": "Documented native single-image front baseline; only south used for inference. Distinct from experimental joint-core multi-view result.",
+  "mesh_sha256": "93d60538c5255e18a00a781162bf1c017dfd47dcbcf0e7f6164316cced6666ad",
+  "mesh_hash_verification": "Actual mesh.glb SHA256 from Get-FileHash matches both requested hash and proof.json",
+  "inspected": {
+    "mesh": "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/human/spar3d/native-front-baseline-v2/artifact/mesh.glb",
+    "proof": "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/human/spar3d/native-front-baseline-v2/artifact/proof/proof.json",
+    "geometry_only_renders": ["D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/human/spar3d/native-front-baseline-v2/artifact/proof/azimuth-000.png", "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/human/spar3d/native-front-baseline-v2/artifact/proof/azimuth-045.png", "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/human/spar3d/native-front-baseline-v2/artifact/proof/azimuth-090.png", "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/human/spar3d/native-front-baseline-v2/artifact/proof/azimuth-135.png", "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/human/spar3d/native-front-baseline-v2/artifact/proof/azimuth-180.png", "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/human/spar3d/native-front-baseline-v2/artifact/proof/azimuth-225.png", "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/human/spar3d/native-front-baseline-v2/artifact/proof/azimuth-270.png", "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/human/spar3d/native-front-baseline-v2/artifact/proof/azimuth-315.png"],
+    "render_detail": "All eight original-size neutral renders inspected",
+    "source_drawings": ["C:/Users/darka/Documents/Projects/RimQud/local/limbless-pilot-v1/bodies/human-fixtures/human-male-standard/body-south.png", "C:/Users/darka/Documents/Projects/RimQud/local/limbless-pilot-v1/bodies/human-fixtures/human-male-standard/body-east.png", "C:/Users/darka/Documents/Projects/RimQud/local/limbless-pilot-v1/bodies/human-fixtures/human-male-standard/body-north.png"]
+  },
+  "orientation": {
+    "likely_front": "090",
+    "opposite_surface": "270",
+    "sides": ["000", "180"],
+    "confidence": "low for anatomical front/back, high for side-on plate orientation",
+    "basis": "090 has clearer collar/central abdominal-like relief, but both broad surfaces contain front-like contours and neither establishes north-source anatomy. Do not treat this as a confident back assignment."
+  },
+  "scores": {
+    "source_silhouette": {"score": 22, "maximum": 30, "reason": "Face-on outline retains neck stump, rounded shoulders, broad chest, waist taper and pelvic width. Side silhouette entirely lacks required torso depth."},
+    "anatomical_volumes": {"score": 2, "maximum": 30, "reason": "Extremely thin sheet with barely raised chest/abdomen marks rather than a rounded thorax, back, abdomen and pelvis. Source side anatomy is absent."},
+    "all_angle_coherence": {"score": 4, "maximum": 25, "reason": "Contour remains coherent as a plate, but000/180 collapse almost to a line; obliques expose no usable body volume or front-to-back anatomical transition."},
+    "refinement_cost": {"score": 1, "maximum": 15, "reason": "Higher is less required work. Fundamental torso-volume reconstruction is required; preserving the outline offers little advantage over a clean base. Dense faceted relief also needs replacement."},
+    "total": 29,
+    "maximum": 100
+  },
+  "concrete_defects": [
+    "000/180: nearly line-thin torso depth rather than source's rounded chest, belly and buttocks",
+    "090/270: pectoral/abdominal contours are shallow relief, not anatomical volumes",
+    "045/135/225/315: plate narrows through rotation without revealing coherent shoulders/flanks/back",
+    "Repeated faceting/grid-like relief obscures small anatomical marks",
+    "No distinct north-source scapular/gluteal anatomy on opposite face"
+  ],
+  "refinement_hours": {
+    "minimum": 8,
+    "maximum": 16,
+    "basis": "Skilled estimate for fundamental manual volumetric reconstruction using drawings and possibly the front outline. Effectively replacement/resculpting, not polish; excludes retopology, rigging, garments and game acceptance."
+  },
+  "accepted": false,
+  "acceptance_scope": "Rejected as a usable experimental authoring candidate",
+  "ready_garment_fitting_verified": false,
+  "production_approved": false,
+  "decision": "Native front baseline exports a mesh but remains a near-flat torso silhouette. Reject as an anatomical authoring/fitting foundation.",
+  "confidence": "high for flattening and rejection; low for anatomical front/back assignment, medium for labor estimate",
+  "limits": "This score uses the requested refinement-cost fourth category, rather than earlier unwanted-geometry category. No pipeline root cause or model-wide failure inferred. Exact unseen anatomy, topology, watertightness and actual garment fit unverified. Actual GLB hash verified; resource and inference-setting claims were not independently audited in this visual scope."
+}

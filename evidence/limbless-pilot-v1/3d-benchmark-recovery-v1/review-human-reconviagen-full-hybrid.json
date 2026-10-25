@@ -1,0 +1,41 @@
+{
+  "schema": "rimqud.3d-independent-review.v1",
+  "candidate": "reconviagen-v05",
+  "body": "human-male-standard",
+  "variant": "release-decoder-hybrid-v6",
+  "complete_candidate": true,
+  "scope": "Completed native three-view mesh-conditioned1024_cascade geometry artifact, texture omitted. Distinct from older coarse intermediate. Visual review does not independently audit runtime/checkpoint/fusion claims.",
+  "mesh_sha256": "1975ba7283eed6d700cd11c4a6cff9834d58f7a5ab7442f65e127f643e086150",
+  "mesh_hash_verification": "Actual mesh.glb SHA256 from Get-FileHash equals requested and proof-record hash",
+  "inspected": {
+    "mesh": "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/human/reconviagen-v05/release-decoder-hybrid-v6/artifact/mesh.glb",
+    "proof": "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/human/reconviagen-v05/release-decoder-hybrid-v6/artifact/proof/proof.json",
+    "geometry_only_renders": ["D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/human/reconviagen-v05/release-decoder-hybrid-v6/artifact/proof/azimuth-000.png", "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/human/reconviagen-v05/release-decoder-hybrid-v6/artifact/proof/azimuth-045.png", "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/human/reconviagen-v05/release-decoder-hybrid-v6/artifact/proof/azimuth-090.png", "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/human/reconviagen-v05/release-decoder-hybrid-v6/artifact/proof/azimuth-135.png", "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/human/reconviagen-v05/release-decoder-hybrid-v6/artifact/proof/azimuth-180.png", "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/human/reconviagen-v05/release-decoder-hybrid-v6/artifact/proof/azimuth-225.png", "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/human/reconviagen-v05/release-decoder-hybrid-v6/artifact/proof/azimuth-270.png", "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/human/reconviagen-v05/release-decoder-hybrid-v6/artifact/proof/azimuth-315.png"],
+    "source_drawings": ["D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/inputs/human/body-south.png", "D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/inputs/human/body-east.png", "D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/inputs/human/body-north.png"],
+    "render_detail": "All eight original-size neutral azimuths inspected"
+  },
+  "orientation": {"front": "270", "back": "090", "sides": ["000", "180"], "confidence": "high", "basis": "Pectorals/abdominal pairs anteriorly and scapular/gluteal forms posteriorly"},
+  "scores": {
+    "silhouette_proportions": {"score": 26, "maximum": 30, "reason": "Broad chest/shoulders, neck stump, waist and pelvis closely communicate source; rounded side depth is present. Upper-back/lateral thorax is inflated and abdominal blocks sit high over a long smoother lower abdomen."},
+    "anatomical_volumes": {"score": 25, "maximum": 30, "reason": "Distinct rounded pectorals, paired abdomen, flanks, scapular region and gluteal masses survive all angles. Sternum/upper abdominal relationship is readable. Back and lateral masses remain overly bulbous, neck/collar carries relief-like striations and pelvis is blocky."},
+    "continuity_novel_angles": {"score": 23, "maximum": 25, "reason": "Coherent full torso volume and front-to-back transitions through all eight views, without shell collapse or obvious major fragmentation. Flank-waist and upper-back boundaries are too pronounced; topology continuity is unverified."},
+    "unwanted_invented_geometry": {"score": 8, "maximum": 15, "reason": "Groin has conspicuous spiky strands/ridges from source linework, neck/collar and shoulder surfaces have fine striated relief, nipples have oversized bead-like tips, and minor pits/ripples persist. These are cleanup work rather than valid anatomy."},
+    "total": 82,
+    "maximum": 100
+  },
+  "concrete_defects": [
+    "270/225/315 and000/180: groin linework becomes prominent thin spiky projecting strands; needs removal/resculpting before clothing offsets",
+    "090/045/135: upper-back/scapular and lateral thorax masses are enlarged bulbous forms with deep boundaries versus source's shallower transitions",
+    "270/225/315: abdominal block group ends high, leaving elongated smooth lower abdomen; chest tips/nipples are bead-like",
+    "Neck/collar and upper shoulder areas contain fine raised/striated source-line relief, visible particularly at side/rear obliques",
+    "Pelvis/gluteal base is flattened/blocky; minor pits and surface rippling remain"
+  ],
+  "refinement_hours": {"minimum": 2, "maximum": 5, "basis": "Skilled estimate for removal of groin spikes/line relief, moderation of back/flank masses and local abdomen/pelvis cleanup on this coherent full volume. Excludes garment creation, rigging, production retopology and runtime acceptance; hidden topology can affect effort."},
+  "accepted": true,
+  "acceptance_scope": "Usable experimental authoring candidate requiring localized sculpt cleanup",
+  "ready_garment_fitting_verified": false,
+  "production_approved": false,
+  "decision": "Accept as a promising volumetric experimental authoring candidate. Not a ready garment-fitting or production-approved sculpt: groin spikes, relief artifacts and some anatomical proportion cleanup remain.",
+  "confidence": "high for visible anatomy, orientation and major defects; medium for labor estimate and exact unseen surface fidelity",
+  "limits": "Mesh SHA verified. Neutral renders do not establish watertightness, connected components, self-intersections, topology quality or actual garment fitting. No independent resource/loader/fusion/runtime audit or quality inference from polygon count. Stylized source side is partly oblique and unseen surfaces remain uncertain."
+}

@@ -1,0 +1,3433 @@
+{
+  "state": "COMPLETE",
+  "authority": "user corrective instruction2026-10-25",
+  "inputs": {
+    "human": {
+      "south": {
+        "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\human-fixtures\\human-male-standard\\body-south.png",
+        "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-south.png",
+        "sha256": "64edf105d8819ab5d523091a2c8594cdd9bf05e01160a83d3c532df46047f6eb",
+        "role": "inference_and_evaluation"
+      },
+      "east": {
+        "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\human-fixtures\\human-male-standard\\body-east.png",
+        "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-east.png",
+        "sha256": "e158227b70506576f923bb260fd6c2f5ec2724813db6eeb21a47fe6efbb92eeb",
+        "role": "inference_and_evaluation"
+      },
+      "north": {
+        "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\human-fixtures\\human-male-standard\\body-north.png",
+        "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-north.png",
+        "sha256": "8c1869a52db29d2ace132acb1c8f5601bf1a88c6c772896e19fd35dde78a8543",
+        "role": "inference_and_evaluation"
+      }
+    },
+    "sheeptaur": {
+      "south": {
+        "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\sheeptaur\\male\\standard\\body-south.png",
+        "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\sheeptaur\\body-south.png",
+        "sha256": "a8b7b8423fcd36caa15153f47f680529fcb611fc941f09c44558a6596069b2a5",
+        "role": "inference_and_evaluation"
+      },
+      "east": {
+        "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\sheeptaur\\male\\standard\\body-east.png",
+        "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\sheeptaur\\body-east.png",
+        "sha256": "8c369f0f9e3e9efb5b8a842559449fadfb848cb588885421394b17a129b09edf",
+        "role": "inference_and_evaluation"
+      },
+      "north": {
+        "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\sheeptaur\\male\\standard\\body-north.png",
+        "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\sheeptaur\\body-north.png",
+        "sha256": "a9fc5cccf1714131f560eefad2b2c3e46a2cd2d7a2a5226b1f1429844fed05b8",
+        "role": "inference_and_evaluation"
+      }
+    },
+    "dromad": {
+      "south": {
+        "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\dromad\\male\\standard\\body-south.png",
+        "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\dromad\\body-south.png",
+        "sha256": "9f8b95acc07b3ddb54f25d203598dd0a96965ce77c88c5cd5208b41d76e36100",
+        "role": "inference_and_evaluation"
+      },
+      "east": {
+        "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\dromad\\male\\standard\\body-east.png",
+        "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\dromad\\body-east.png",
+        "sha256": "38d0d16cd3062e8d4f6b0fce2a8bb8c499ac9f848833ed00db75a2f38d9bd275",
+        "role": "inference_and_evaluation"
+      },
+      "north": {
+        "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\dromad\\male\\standard\\body-north.png",
+        "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\dromad\\body-north.png",
+        "sha256": "f22205e79566337e2c20529ef43c1ebbd820664c53fb3e0dcccbfb496b6a0df1",
+        "role": "inference_and_evaluation"
+      }
+    }
+  },
+  "attempts": {
+    "human/triposr/cpu-surface-v2": {
+      "state": "EXPORTED",
+      "reason": "Replace worst-case CUDA triangle buffers with CPU extraction of the same density field and resolution",
+      "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\human\\triposr\\cpu-surface-v2",
+      "started_utc": "2026-10-24T23:05:12.337637+00:00",
+      "input_sha256": "64edf105d8819ab5d523091a2c8594cdd9bf05e01160a83d3c532df46047f6eb",
+      "code": {
+        "trial_worker.py": "08c583fc0def67e7f8584120870caea1483a7b38813a1500398083bc3e9f1c0d",
+        "bounded_extraction.py": "4e22d948af7c414e420364b67cdf30bc66bcd8f37179ceed574f8a1f24a12a92"
+      },
+      "result": {
+        "argv": [
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\envs\\triposr\\Scripts\\python.exe",
+          "-u",
+          "-B",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\code\\cpu-surface-v2\\triposr\\trial_worker.py",
+          "--candidate",
+          "triposr",
+          "--input",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-south.png",
+          "--out",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\human\\triposr\\cpu-surface-v2\\artifact"
+        ],
+        "ram_limit_bytes": 10000000000,
+        "vram_limit_bytes": 10000000000,
+        "native_job_commit_limit_bytes": 9900000000,
+        "measurement_mode": "gpu_supervised",
+        "ram_enforcement": "hard job-wide private commitment; sampled working-set sum",
+        "gpu_enforcement": "sampled process-tree dedicated usage; not hard driver quota",
+        "sample_interval_seconds": 0.1,
+        "samples": 1202,
+        "seen_pids": [
+          47404,
+          53172,
+          90208
+        ],
+        "peak_working_set_sum": 4165664768,
+        "peak_private_sum": 7389933568,
+        "peak_sampled_dedicated_gpu": 3438063616,
+        "peak_sampled_shared_gpu": 75497472,
+        "termination_reason": null,
+        "root_pid": 53172,
+        "exit_code": 0,
+        "peak_job_committed_bytes": 7472930816,
+        "all_descendants_exited": true,
+        "duration_seconds": 121.81404389999807
+      }
+    },
+    "human/hi3dgen/streamed-mv-v3": {
+      "state": "FAILED",
+      "reason": "Use all south east north views through native multidiffusion; avoid duplicate checkpoint materialization and keep only active phase modules on CUDA",
+      "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\human\\hi3dgen\\streamed-mv-v3",
+      "started_utc": "2026-10-24T23:10:41.065730+00:00",
+      "input_sha256": "64edf105d8819ab5d523091a2c8594cdd9bf05e01160a83d3c532df46047f6eb",
+      "code": {
+        "trial_worker.py": "4bf117acece8e851022bea618bd2f6589f395dbdce19311d87f1f3bb0bf003f7",
+        "bounded_extraction.py": "4e22d948af7c414e420364b67cdf30bc66bcd8f37179ceed574f8a1f24a12a92",
+        "bounded_weights.py": "f15392dfa8f72e43f40e5c2f04ed00c1eb7c91ed9a8e650c6ec8dbcbc82f6dc5"
+      },
+      "input_views": [
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\human-fixtures\\human-male-standard\\body-south.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-south.png",
+          "sha256": "64edf105d8819ab5d523091a2c8594cdd9bf05e01160a83d3c532df46047f6eb",
+          "role": "inference_and_evaluation"
+        },
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\human-fixtures\\human-male-standard\\body-east.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-east.png",
+          "sha256": "e158227b70506576f923bb260fd6c2f5ec2724813db6eeb21a47fe6efbb92eeb",
+          "role": "inference_and_evaluation"
+        },
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\human-fixtures\\human-male-standard\\body-north.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-north.png",
+          "sha256": "8c1869a52db29d2ace132acb1c8f5601bf1a88c6c772896e19fd35dde78a8543",
+          "role": "inference_and_evaluation"
+        }
+      ],
+      "protocol": "native_multi_image",
+      "result": {
+        "argv": [
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\envs\\hi3dgen\\Scripts\\python.exe",
+          "-u",
+          "-B",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\code\\streamed-mv-v3\\hi3dgen\\trial_worker.py",
+          "--candidate",
+          "hi3dgen",
+          "--input",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-south.png",
+          "--out",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\human\\hi3dgen\\streamed-mv-v3\\artifact",
+          "--additional-views",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-east.png",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-north.png"
+        ],
+        "ram_limit_bytes": 10000000000,
+        "vram_limit_bytes": 10000000000,
+        "native_job_commit_limit_bytes": 9900000000,
+        "measurement_mode": "gpu_supervised",
+        "ram_enforcement": "hard job-wide private commitment; sampled working-set sum",
+        "gpu_enforcement": "sampled process-tree dedicated usage; not hard driver quota",
+        "sample_interval_seconds": 0.1,
+        "samples": 1697,
+        "seen_pids": [
+          13680,
+          29352,
+          94528,
+          102720
+        ],
+        "peak_working_set_sum": 6709415936,
+        "peak_private_sum": 9879146496,
+        "peak_sampled_dedicated_gpu": 5199683584,
+        "peak_sampled_shared_gpu": 75497472,
+        "termination_reason": null,
+        "root_pid": 13680,
+        "exit_code": 3221225477,
+        "peak_job_committed_bytes": 9912623104,
+        "all_descendants_exited": true,
+        "duration_seconds": 172.70394640002633
+      }
+    },
+    "human/hi3dgen/isolated-mv-v4": {
+      "state": "FAILED",
+      "reason": "Release NiRNE process and CUDA context before geometry; empty-initialize DINOv2 and assign the same mmap checkpoint; retain native three-view conditioning",
+      "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\human\\hi3dgen\\isolated-mv-v4",
+      "started_utc": "2026-10-24T23:16:10.877362+00:00",
+      "input_sha256": "64edf105d8819ab5d523091a2c8594cdd9bf05e01160a83d3c532df46047f6eb",
+      "code": {
+        "trial_worker.py": "bd76e4fab8e55ce20b0bad634087d54f8d31763ba2e685de82d7d25ae2eb33ae",
+        "bounded_extraction.py": "4e22d948af7c414e420364b67cdf30bc66bcd8f37179ceed574f8a1f24a12a92",
+        "bounded_weights.py": "f15392dfa8f72e43f40e5c2f04ed00c1eb7c91ed9a8e650c6ec8dbcbc82f6dc5"
+      },
+      "input_views": [
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\human-fixtures\\human-male-standard\\body-south.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-south.png",
+          "sha256": "64edf105d8819ab5d523091a2c8594cdd9bf05e01160a83d3c532df46047f6eb",
+          "role": "inference_and_evaluation"
+        },
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\human-fixtures\\human-male-standard\\body-east.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-east.png",
+          "sha256": "e158227b70506576f923bb260fd6c2f5ec2724813db6eeb21a47fe6efbb92eeb",
+          "role": "inference_and_evaluation"
+        },
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\human-fixtures\\human-male-standard\\body-north.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-north.png",
+          "sha256": "8c1869a52db29d2ace132acb1c8f5601bf1a88c6c772896e19fd35dde78a8543",
+          "role": "inference_and_evaluation"
+        }
+      ],
+      "protocol": "native_multi_image",
+      "result": {
+        "argv": [
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\envs\\hi3dgen\\Scripts\\python.exe",
+          "-u",
+          "-B",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\code\\isolated-mv-v4\\hi3dgen\\trial_worker.py",
+          "--candidate",
+          "hi3dgen",
+          "--input",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-south.png",
+          "--out",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\human\\hi3dgen\\isolated-mv-v4\\artifact",
+          "--additional-views",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-east.png",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-north.png"
+        ],
+        "ram_limit_bytes": 10000000000,
+        "vram_limit_bytes": 10000000000,
+        "native_job_commit_limit_bytes": 9900000000,
+        "measurement_mode": "gpu_supervised",
+        "ram_enforcement": "hard job-wide private commitment; sampled working-set sum",
+        "gpu_enforcement": "sampled process-tree dedicated usage; not hard driver quota",
+        "sample_interval_seconds": 0.1,
+        "samples": 2026,
+        "seen_pids": [
+          32760,
+          49816,
+          67340,
+          75072,
+          84380,
+          99316
+        ],
+        "peak_working_set_sum": 6668042240,
+        "peak_private_sum": 9899905024,
+        "peak_sampled_dedicated_gpu": 5199683584,
+        "peak_sampled_shared_gpu": 75497472,
+        "termination_reason": null,
+        "root_pid": 84380,
+        "exit_code": 1,
+        "peak_job_committed_bytes": 9933516800,
+        "all_descendants_exited": true,
+        "duration_seconds": 205.77129830000922
+      }
+    },
+    "human/hi3dgen/retired-mv-v5": {
+      "state": "FAILED",
+      "reason": "Retire completed phase modules instead of copying their unused weights back to RAM; previous run reached all50 sparse steps then failed in model.cpu allocation",
+      "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\human\\hi3dgen\\retired-mv-v5",
+      "started_utc": "2026-10-24T23:20:51.037069+00:00",
+      "input_sha256": "64edf105d8819ab5d523091a2c8594cdd9bf05e01160a83d3c532df46047f6eb",
+      "code": {
+        "trial_worker.py": "466bd0b228b19a0308c92e01fa714d76a8f25d3afb66e620c61f5fc2f6c57db9",
+        "bounded_extraction.py": "4e22d948af7c414e420364b67cdf30bc66bcd8f37179ceed574f8a1f24a12a92",
+        "bounded_weights.py": "f15392dfa8f72e43f40e5c2f04ed00c1eb7c91ed9a8e650c6ec8dbcbc82f6dc5"
+      },
+      "input_views": [
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\human-fixtures\\human-male-standard\\body-south.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-south.png",
+          "sha256": "64edf105d8819ab5d523091a2c8594cdd9bf05e01160a83d3c532df46047f6eb",
+          "role": "inference_and_evaluation"
+        },
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\human-fixtures\\human-male-standard\\body-east.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-east.png",
+          "sha256": "e158227b70506576f923bb260fd6c2f5ec2724813db6eeb21a47fe6efbb92eeb",
+          "role": "inference_and_evaluation"
+        },
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\human-fixtures\\human-male-standard\\body-north.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-north.png",
+          "sha256": "8c1869a52db29d2ace132acb1c8f5601bf1a88c6c772896e19fd35dde78a8543",
+          "role": "inference_and_evaluation"
+        }
+      ],
+      "protocol": "native_multi_image",
+      "result": {
+        "argv": [
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\envs\\hi3dgen\\Scripts\\python.exe",
+          "-u",
+          "-B",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\code\\retired-mv-v5\\hi3dgen\\trial_worker.py",
+          "--candidate",
+          "hi3dgen",
+          "--input",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-south.png",
+          "--out",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\human\\hi3dgen\\retired-mv-v5\\artifact",
+          "--additional-views",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-east.png",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-north.png"
+        ],
+        "ram_limit_bytes": 10000000000,
+        "vram_limit_bytes": 10000000000,
+        "native_job_commit_limit_bytes": 9900000000,
+        "measurement_mode": "gpu_supervised",
+        "ram_enforcement": "hard job-wide private commitment; sampled working-set sum",
+        "gpu_enforcement": "sampled process-tree dedicated usage; not hard driver quota",
+        "sample_interval_seconds": 0.1,
+        "samples": 1354,
+        "seen_pids": [
+          9864,
+          29428,
+          29944,
+          33656,
+          64864,
+          68940
+        ],
+        "peak_working_set_sum": 6733123584,
+        "peak_private_sum": 8357134336,
+        "peak_sampled_dedicated_gpu": 5199683584,
+        "peak_sampled_shared_gpu": 75497472,
+        "termination_reason": null,
+        "root_pid": 68940,
+        "exit_code": 3221225477,
+        "peak_job_committed_bytes": 8357134336,
+        "all_descendants_exited": true,
+        "duration_seconds": 137.71580159995938
+      }
+    },
+    "human/hi3dgen/fatal-only-mv-v6": {
+      "state": "FAILED",
+      "reason": "Isolate Python312 native crash that interrupted the timed faulthandler frame dump at geometry sampling; retain fatal dumps and progress logs, remove asynchronous timed stack traversal, unchanged weights/seed/views/budgets",
+      "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\human\\hi3dgen\\fatal-only-mv-v6",
+      "started_utc": "2026-10-24T23:26:15.378706+00:00",
+      "input_sha256": "64edf105d8819ab5d523091a2c8594cdd9bf05e01160a83d3c532df46047f6eb",
+      "code": {
+        "trial_worker.py": "39873ea8dd654f516e99df91c026dd6ad6bb79d6938bb83ba5d6b5e31d2b8a80",
+        "bounded_extraction.py": "4e22d948af7c414e420364b67cdf30bc66bcd8f37179ceed574f8a1f24a12a92",
+        "bounded_weights.py": "f15392dfa8f72e43f40e5c2f04ed00c1eb7c91ed9a8e650c6ec8dbcbc82f6dc5"
+      },
+      "input_views": [
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\human-fixtures\\human-male-standard\\body-south.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-south.png",
+          "sha256": "64edf105d8819ab5d523091a2c8594cdd9bf05e01160a83d3c532df46047f6eb",
+          "role": "inference_and_evaluation"
+        },
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\human-fixtures\\human-male-standard\\body-east.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-east.png",
+          "sha256": "e158227b70506576f923bb260fd6c2f5ec2724813db6eeb21a47fe6efbb92eeb",
+          "role": "inference_and_evaluation"
+        },
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\human-fixtures\\human-male-standard\\body-north.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-north.png",
+          "sha256": "8c1869a52db29d2ace132acb1c8f5601bf1a88c6c772896e19fd35dde78a8543",
+          "role": "inference_and_evaluation"
+        }
+      ],
+      "protocol": "native_multi_image",
+      "result": {
+        "argv": [
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\envs\\hi3dgen\\Scripts\\python.exe",
+          "-u",
+          "-B",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\code\\fatal-only-mv-v6\\hi3dgen\\trial_worker.py",
+          "--candidate",
+          "hi3dgen",
+          "--input",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-south.png",
+          "--out",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\human\\hi3dgen\\fatal-only-mv-v6\\artifact",
+          "--additional-views",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-east.png",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-north.png"
+        ],
+        "ram_limit_bytes": 10000000000,
+        "vram_limit_bytes": 10000000000,
+        "native_job_commit_limit_bytes": 9900000000,
+        "measurement_mode": "gpu_supervised",
+        "ram_enforcement": "hard job-wide private commitment; sampled working-set sum",
+        "gpu_enforcement": "sampled process-tree dedicated usage; not hard driver quota",
+        "sample_interval_seconds": 0.1,
+        "samples": 1506,
+        "seen_pids": [
+          17600,
+          32512,
+          70128,
+          93176,
+          96308
+        ],
+        "peak_working_set_sum": 6702297088,
+        "peak_private_sum": 9791438848,
+        "peak_sampled_dedicated_gpu": 6812409856,
+        "peak_sampled_shared_gpu": 75497472,
+        "termination_reason": null,
+        "root_pid": 93176,
+        "exit_code": 1,
+        "peak_job_committed_bytes": 9961172992,
+        "all_descendants_exited": true,
+        "duration_seconds": 153.08697260002373
+      }
+    },
+    "human/hi3dgen/isolated-decode-mv-v7": {
+      "state": "EXPORTED",
+      "reason": "Continue the exact v6 structured latent in a fresh decoder-only process; v6 completed native three-view sampling but the decoder GroupNorm702MiB allocation failed near the job commitment cap",
+      "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\human\\hi3dgen\\isolated-decode-mv-v7",
+      "started_utc": "2026-10-24T23:29:24.704873+00:00",
+      "input_sha256": "64edf105d8819ab5d523091a2c8594cdd9bf05e01160a83d3c532df46047f6eb",
+      "code": {
+        "trial_worker.py": "b3c4b1b10a09a612d8ec36621ce602980c8a9045be50f26a00007003c3f268a2",
+        "bounded_extraction.py": "4e22d948af7c414e420364b67cdf30bc66bcd8f37179ceed574f8a1f24a12a92",
+        "bounded_weights.py": "f15392dfa8f72e43f40e5c2f04ed00c1eb7c91ed9a8e650c6ec8dbcbc82f6dc5"
+      },
+      "input_views": [
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\human-fixtures\\human-male-standard\\body-south.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-south.png",
+          "sha256": "64edf105d8819ab5d523091a2c8594cdd9bf05e01160a83d3c532df46047f6eb",
+          "role": "inference_and_evaluation"
+        },
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\human-fixtures\\human-male-standard\\body-east.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-east.png",
+          "sha256": "e158227b70506576f923bb260fd6c2f5ec2724813db6eeb21a47fe6efbb92eeb",
+          "role": "inference_and_evaluation"
+        },
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\human-fixtures\\human-male-standard\\body-north.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-north.png",
+          "sha256": "8c1869a52db29d2ace132acb1c8f5601bf1a88c6c772896e19fd35dde78a8543",
+          "role": "inference_and_evaluation"
+        }
+      ],
+      "protocol": "native_multi_image",
+      "continuation": {
+        "attempt": "human/hi3dgen/fatal-only-mv-v6",
+        "latent_sha256": "8dfef3dce022134194f06545cb2a621e2c62b0b4f02d236b6f73ac2943ed1266",
+        "parent_duration_seconds": 153.08697260002373
+      },
+      "result": {
+        "argv": [
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\envs\\hi3dgen\\Scripts\\python.exe",
+          "-u",
+          "-B",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\code\\isolated-decode-mv-v7\\hi3dgen\\trial_worker.py",
+          "--candidate",
+          "hi3dgen",
+          "--input",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-south.png",
+          "--out",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\human\\hi3dgen\\isolated-decode-mv-v7\\artifact",
+          "--additional-views",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-east.png",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-north.png",
+          "--resume-latent",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\human\\hi3dgen\\fatal-only-mv-v6\\artifact\\structured-latent.pt"
+        ],
+        "ram_limit_bytes": 10000000000,
+        "vram_limit_bytes": 10000000000,
+        "native_job_commit_limit_bytes": 9900000000,
+        "measurement_mode": "gpu_supervised",
+        "ram_enforcement": "hard job-wide private commitment; sampled working-set sum",
+        "gpu_enforcement": "sampled process-tree dedicated usage; not hard driver quota",
+        "sample_interval_seconds": 0.1,
+        "samples": 336,
+        "seen_pids": [
+          28500,
+          40368,
+          50500,
+          56064
+        ],
+        "peak_working_set_sum": 1913372672,
+        "peak_private_sum": 9817251840,
+        "peak_sampled_dedicated_gpu": 7825342464,
+        "peak_sampled_shared_gpu": 75497472,
+        "termination_reason": null,
+        "root_pid": 40368,
+        "exit_code": 0,
+        "peak_job_committed_bytes": 9949536256,
+        "all_descendants_exited": true,
+        "duration_seconds": 34.15260249999119
+      }
+    },
+    "human/triposg/streamed-baseline-v2": {
+      "invalid_configuration": "Generic FlowMatchEulerDiscreteScheduler substituted for checkpoint-declared RectifiedFlowScheduler; opposite update direction. Preserved diagnostic, excluded from model-quality ranking.",
+      "state": "FAILED",
+      "reason": "Correct original Windows safetensors storage-loading crash with meta initialization and exact per-tensor CUDA FP16 assignment; single-image-only comparison baseline, not the native three-view comparison",
+      "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\human\\triposg\\streamed-baseline-v2",
+      "started_utc": "2026-10-24T23:30:46.722266+00:00",
+      "input_sha256": "64edf105d8819ab5d523091a2c8594cdd9bf05e01160a83d3c532df46047f6eb",
+      "code": {
+        "trial_worker.py": "b3c4b1b10a09a612d8ec36621ce602980c8a9045be50f26a00007003c3f268a2",
+        "bounded_extraction.py": "4e22d948af7c414e420364b67cdf30bc66bcd8f37179ceed574f8a1f24a12a92",
+        "bounded_weights.py": "f15392dfa8f72e43f40e5c2f04ed00c1eb7c91ed9a8e650c6ec8dbcbc82f6dc5"
+      },
+      "input_views": [
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\human-fixtures\\human-male-standard\\body-south.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-south.png",
+          "sha256": "64edf105d8819ab5d523091a2c8594cdd9bf05e01160a83d3c532df46047f6eb",
+          "role": "inference_and_evaluation"
+        }
+      ],
+      "protocol": "single_image_baseline",
+      "result": {
+        "argv": [
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\envs\\triposg\\Scripts\\python.exe",
+          "-u",
+          "-B",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\code\\streamed-baseline-v2\\triposg\\trial_worker.py",
+          "--candidate",
+          "triposg",
+          "--input",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-south.png",
+          "--out",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\human\\triposg\\streamed-baseline-v2\\artifact"
+        ],
+        "ram_limit_bytes": 10000000000,
+        "vram_limit_bytes": 10000000000,
+        "native_job_commit_limit_bytes": 9900000000,
+        "measurement_mode": "gpu_supervised",
+        "ram_enforcement": "hard job-wide private commitment; sampled working-set sum",
+        "gpu_enforcement": "sampled process-tree dedicated usage; not hard driver quota",
+        "sample_interval_seconds": 0.1,
+        "samples": 1365,
+        "seen_pids": [
+          55780,
+          65548,
+          94724
+        ],
+        "peak_working_set_sum": 1421459456,
+        "peak_private_sum": 7375880192,
+        "peak_sampled_dedicated_gpu": 4786540544,
+        "peak_sampled_shared_gpu": 75497472,
+        "termination_reason": null,
+        "root_pid": 55780,
+        "exit_code": 1,
+        "peak_job_committed_bytes": 7377981440,
+        "all_descendants_exited": true,
+        "duration_seconds": 138.52838940004585
+      }
+    },
+    "sheeptaur/hi3dgen/sheep-phases-mv-v8": {
+      "state": "FAILED",
+      "reason": "Transfer the human-leading native three-view recipe to Sheeptaur, with deterministic process exit between normal prediction, geometry sampling and decoding; unchanged seed42, original256 mesh resolution and50/6 sampling steps",
+      "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\sheeptaur\\hi3dgen\\sheep-phases-mv-v8",
+      "started_utc": "2026-10-24T23:33:51.146147+00:00",
+      "input_sha256": "a8b7b8423fcd36caa15153f47f680529fcb611fc941f09c44558a6596069b2a5",
+      "code": {
+        "trial_worker.py": "c7fbf584014a9233510265b1ae84d2dbfb61d79931c1021fc19f3dc4c6531017",
+        "bounded_extraction.py": "4e22d948af7c414e420364b67cdf30bc66bcd8f37179ceed574f8a1f24a12a92",
+        "bounded_weights.py": "f15392dfa8f72e43f40e5c2f04ed00c1eb7c91ed9a8e650c6ec8dbcbc82f6dc5"
+      },
+      "input_views": [
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\sheeptaur\\male\\standard\\body-south.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\sheeptaur\\body-south.png",
+          "sha256": "a8b7b8423fcd36caa15153f47f680529fcb611fc941f09c44558a6596069b2a5",
+          "role": "inference_and_evaluation"
+        },
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\sheeptaur\\male\\standard\\body-east.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\sheeptaur\\body-east.png",
+          "sha256": "8c369f0f9e3e9efb5b8a842559449fadfb848cb588885421394b17a129b09edf",
+          "role": "inference_and_evaluation"
+        },
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\sheeptaur\\male\\standard\\body-north.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\sheeptaur\\body-north.png",
+          "sha256": "a9fc5cccf1714131f560eefad2b2c3e46a2cd2d7a2a5226b1f1429844fed05b8",
+          "role": "inference_and_evaluation"
+        }
+      ],
+      "protocol": "native_multi_image",
+      "result": {
+        "argv": [
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\envs\\hi3dgen\\Scripts\\python.exe",
+          "-u",
+          "-B",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\code\\sheep-phases-mv-v8\\hi3dgen\\trial_worker.py",
+          "--candidate",
+          "hi3dgen",
+          "--input",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\sheeptaur\\body-south.png",
+          "--out",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\sheeptaur\\hi3dgen\\sheep-phases-mv-v8\\artifact",
+          "--additional-views",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\sheeptaur\\body-east.png",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\sheeptaur\\body-north.png"
+        ],
+        "ram_limit_bytes": 10000000000,
+        "vram_limit_bytes": 10000000000,
+        "native_job_commit_limit_bytes": 9900000000,
+        "measurement_mode": "gpu_supervised",
+        "ram_enforcement": "hard job-wide private commitment; sampled working-set sum",
+        "gpu_enforcement": "sampled process-tree dedicated usage; not hard driver quota",
+        "sample_interval_seconds": 0.1,
+        "samples": 1517,
+        "seen_pids": [
+          9224,
+          27808,
+          39652,
+          41912,
+          57164,
+          57420,
+          61780,
+          64648,
+          78620,
+          84416
+        ],
+        "peak_working_set_sum": 6719610880,
+        "peak_private_sum": 9859923968,
+        "peak_sampled_dedicated_gpu": 7108108288,
+        "peak_sampled_shared_gpu": 75497472,
+        "termination_reason": null,
+        "root_pid": 78620,
+        "exit_code": 1,
+        "peak_job_committed_bytes": 9965711360,
+        "all_descendants_exited": true,
+        "duration_seconds": 154.34397360001458
+      }
+    },
+    "sheeptaur/hi3dgen/sheep-group-decode-v9": {
+      "state": "FAILED",
+      "reason": "Continue unchanged three-view v8 latent with complete-group FP32 normalization; equivalent full group statistics avoid the upstream whole-feature float/zero/transpose copies that caused1.06GiB decoder allocation failure; numerical audit passes",
+      "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\sheeptaur\\hi3dgen\\sheep-group-decode-v9",
+      "started_utc": "2026-10-24T23:38:43.000782+00:00",
+      "input_sha256": "a8b7b8423fcd36caa15153f47f680529fcb611fc941f09c44558a6596069b2a5",
+      "code": {
+        "trial_worker.py": "2de4de0f527459bde56856e7fa7f1bab8ae92ea98cc75d3e18ab4629f5ff0d61",
+        "bounded_extraction.py": "4e22d948af7c414e420364b67cdf30bc66bcd8f37179ceed574f8a1f24a12a92",
+        "bounded_weights.py": "f15392dfa8f72e43f40e5c2f04ed00c1eb7c91ed9a8e650c6ec8dbcbc82f6dc5",
+        "bounded_norm.py": "e5257bb0a0359ba2fc1418c53c91a920037e537829367d8db5baa00a99696593"
+      },
+      "input_views": [
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\sheeptaur\\male\\standard\\body-south.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\sheeptaur\\body-south.png",
+          "sha256": "a8b7b8423fcd36caa15153f47f680529fcb611fc941f09c44558a6596069b2a5",
+          "role": "inference_and_evaluation"
+        },
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\sheeptaur\\male\\standard\\body-east.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\sheeptaur\\body-east.png",
+          "sha256": "8c369f0f9e3e9efb5b8a842559449fadfb848cb588885421394b17a129b09edf",
+          "role": "inference_and_evaluation"
+        },
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\sheeptaur\\male\\standard\\body-north.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\sheeptaur\\body-north.png",
+          "sha256": "a9fc5cccf1714131f560eefad2b2c3e46a2cd2d7a2a5226b1f1429844fed05b8",
+          "role": "inference_and_evaluation"
+        }
+      ],
+      "protocol": "native_multi_image",
+      "continuation": {
+        "attempt": "sheeptaur/hi3dgen/sheep-phases-mv-v8",
+        "latent_sha256": "083cd929f18a843c913c89b46dd527e0faba76c686c8e86b625bef07e7d1f741",
+        "parent_duration_seconds": 154.34397360001458
+      },
+      "result": {
+        "argv": [
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\envs\\hi3dgen\\Scripts\\python.exe",
+          "-u",
+          "-B",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\code\\sheep-group-decode-v9\\hi3dgen\\trial_worker.py",
+          "--candidate",
+          "hi3dgen",
+          "--input",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\sheeptaur\\body-south.png",
+          "--out",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\sheeptaur\\hi3dgen\\sheep-group-decode-v9\\artifact",
+          "--additional-views",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\sheeptaur\\body-east.png",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\sheeptaur\\body-north.png",
+          "--resume-latent",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\sheeptaur\\hi3dgen\\sheep-phases-mv-v8\\artifact\\geometry-stage\\structured-latent.pt"
+        ],
+        "ram_limit_bytes": 10000000000,
+        "vram_limit_bytes": 10000000000,
+        "native_job_commit_limit_bytes": 9900000000,
+        "measurement_mode": "gpu_supervised",
+        "ram_enforcement": "hard job-wide private commitment; sampled working-set sum",
+        "gpu_enforcement": "sampled process-tree dedicated usage; not hard driver quota",
+        "sample_interval_seconds": 0.1,
+        "samples": 265,
+        "seen_pids": [
+          60152,
+          84072,
+          94820
+        ],
+        "peak_working_set_sum": 1454276608,
+        "peak_private_sum": 9887547392,
+        "peak_sampled_dedicated_gpu": 7716286464,
+        "peak_sampled_shared_gpu": 75497472,
+        "termination_reason": null,
+        "root_pid": 84072,
+        "exit_code": 1,
+        "peak_job_committed_bytes": 9954414592,
+        "all_descendants_exited": true,
+        "duration_seconds": 26.89641510002548
+      }
+    },
+    "sheeptaur/hi3dgen/sheep-implicit-decode-v10": {
+      "state": "FAILED",
+      "reason": "Continue unchanged v8 latent; group normalization passed, subsequent native-GEMM convolution workspace hit the same job cap. Use source-supported masked implicit GEMM to avoid gathered-feature workspace without changing shape resolution",
+      "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\sheeptaur\\hi3dgen\\sheep-implicit-decode-v10",
+      "started_utc": "2026-10-24T23:41:55.475901+00:00",
+      "input_sha256": "a8b7b8423fcd36caa15153f47f680529fcb611fc941f09c44558a6596069b2a5",
+      "code": {
+        "trial_worker.py": "7403cd42b5aeeeb36ea20f2a1c0ea1c499587807a17031a00b0a0f336e71429b",
+        "bounded_extraction.py": "4e22d948af7c414e420364b67cdf30bc66bcd8f37179ceed574f8a1f24a12a92",
+        "bounded_weights.py": "f15392dfa8f72e43f40e5c2f04ed00c1eb7c91ed9a8e650c6ec8dbcbc82f6dc5",
+        "bounded_norm.py": "e5257bb0a0359ba2fc1418c53c91a920037e537829367d8db5baa00a99696593"
+      },
+      "input_views": [
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\sheeptaur\\male\\standard\\body-south.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\sheeptaur\\body-south.png",
+          "sha256": "a8b7b8423fcd36caa15153f47f680529fcb611fc941f09c44558a6596069b2a5",
+          "role": "inference_and_evaluation"
+        },
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\sheeptaur\\male\\standard\\body-east.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\sheeptaur\\body-east.png",
+          "sha256": "8c369f0f9e3e9efb5b8a842559449fadfb848cb588885421394b17a129b09edf",
+          "role": "inference_and_evaluation"
+        },
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\sheeptaur\\male\\standard\\body-north.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\sheeptaur\\body-north.png",
+          "sha256": "a9fc5cccf1714131f560eefad2b2c3e46a2cd2d7a2a5226b1f1429844fed05b8",
+          "role": "inference_and_evaluation"
+        }
+      ],
+      "protocol": "native_multi_image",
+      "continuation": {
+        "attempt": "sheeptaur/hi3dgen/sheep-phases-mv-v8",
+        "latent_sha256": "083cd929f18a843c913c89b46dd527e0faba76c686c8e86b625bef07e7d1f741",
+        "parent_duration_seconds": 154.34397360001458
+      },
+      "result": {
+        "argv": [
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\envs\\hi3dgen\\Scripts\\python.exe",
+          "-u",
+          "-B",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\code\\sheep-implicit-decode-v10\\hi3dgen\\trial_worker.py",
+          "--candidate",
+          "hi3dgen",
+          "--input",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\sheeptaur\\body-south.png",
+          "--out",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\sheeptaur\\hi3dgen\\sheep-implicit-decode-v10\\artifact",
+          "--additional-views",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\sheeptaur\\body-east.png",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\sheeptaur\\body-north.png",
+          "--resume-latent",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\sheeptaur\\hi3dgen\\sheep-phases-mv-v8\\artifact\\geometry-stage\\structured-latent.pt"
+        ],
+        "ram_limit_bytes": 10000000000,
+        "vram_limit_bytes": 10000000000,
+        "native_job_commit_limit_bytes": 9900000000,
+        "measurement_mode": "gpu_supervised",
+        "ram_enforcement": "hard job-wide private commitment; sampled working-set sum",
+        "gpu_enforcement": "sampled process-tree dedicated usage; not hard driver quota",
+        "sample_interval_seconds": 0.1,
+        "samples": 408,
+        "seen_pids": [
+          67720,
+          72720,
+          73824,
+          91484
+        ],
+        "peak_working_set_sum": 1476419584,
+        "peak_private_sum": 9600884736,
+        "peak_sampled_dedicated_gpu": 7074553856,
+        "peak_sampled_shared_gpu": 75497472,
+        "termination_reason": null,
+        "root_pid": 67720,
+        "exit_code": 1,
+        "peak_job_committed_bytes": 9953755136,
+        "all_descendants_exited": true,
+        "duration_seconds": 41.37695560004795
+      }
+    },
+    "sheeptaur/hi3dgen/sheep-no-cube-decode-v11": {
+      "state": "EXPORTED",
+      "reason": "Source audit finds unused reg_c cube table allocated256^3x8 int64 =1.074GB and never read by current marching cubes. Release it before decoding the unchanged v8 latent at full resolution; retain bounded normalization and return to native convolution",
+      "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\sheeptaur\\hi3dgen\\sheep-no-cube-decode-v11",
+      "started_utc": "2026-10-24T23:43:48.581405+00:00",
+      "input_sha256": "a8b7b8423fcd36caa15153f47f680529fcb611fc941f09c44558a6596069b2a5",
+      "code": {
+        "trial_worker.py": "1caee1bd0a624231916006bb6b9213518bd12c721243afcd933ae0f04d4c3aa5",
+        "bounded_extraction.py": "4e22d948af7c414e420364b67cdf30bc66bcd8f37179ceed574f8a1f24a12a92",
+        "bounded_weights.py": "f15392dfa8f72e43f40e5c2f04ed00c1eb7c91ed9a8e650c6ec8dbcbc82f6dc5",
+        "bounded_norm.py": "e5257bb0a0359ba2fc1418c53c91a920037e537829367d8db5baa00a99696593"
+      },
+      "input_views": [
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\sheeptaur\\male\\standard\\body-south.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\sheeptaur\\body-south.png",
+          "sha256": "a8b7b8423fcd36caa15153f47f680529fcb611fc941f09c44558a6596069b2a5",
+          "role": "inference_and_evaluation"
+        },
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\sheeptaur\\male\\standard\\body-east.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\sheeptaur\\body-east.png",
+          "sha256": "8c369f0f9e3e9efb5b8a842559449fadfb848cb588885421394b17a129b09edf",
+          "role": "inference_and_evaluation"
+        },
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\sheeptaur\\male\\standard\\body-north.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\sheeptaur\\body-north.png",
+          "sha256": "a9fc5cccf1714131f560eefad2b2c3e46a2cd2d7a2a5226b1f1429844fed05b8",
+          "role": "inference_and_evaluation"
+        }
+      ],
+      "protocol": "native_multi_image",
+      "continuation": {
+        "attempt": "sheeptaur/hi3dgen/sheep-phases-mv-v8",
+        "latent_sha256": "083cd929f18a843c913c89b46dd527e0faba76c686c8e86b625bef07e7d1f741",
+        "parent_duration_seconds": 154.34397360001458
+      },
+      "result": {
+        "argv": [
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\envs\\hi3dgen\\Scripts\\python.exe",
+          "-u",
+          "-B",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\code\\sheep-no-cube-decode-v11\\hi3dgen\\trial_worker.py",
+          "--candidate",
+          "hi3dgen",
+          "--input",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\sheeptaur\\body-south.png",
+          "--out",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\sheeptaur\\hi3dgen\\sheep-no-cube-decode-v11\\artifact",
+          "--additional-views",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\sheeptaur\\body-east.png",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\sheeptaur\\body-north.png",
+          "--resume-latent",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\sheeptaur\\hi3dgen\\sheep-phases-mv-v8\\artifact\\geometry-stage\\structured-latent.pt"
+        ],
+        "ram_limit_bytes": 10000000000,
+        "vram_limit_bytes": 10000000000,
+        "native_job_commit_limit_bytes": 9900000000,
+        "measurement_mode": "gpu_supervised",
+        "ram_enforcement": "hard job-wide private commitment; sampled working-set sum",
+        "gpu_enforcement": "sampled process-tree dedicated usage; not hard driver quota",
+        "sample_interval_seconds": 0.1,
+        "samples": 249,
+        "seen_pids": [
+          50200,
+          58392,
+          64116
+        ],
+        "peak_working_set_sum": 1893060608,
+        "peak_private_sum": 9888636928,
+        "peak_sampled_dedicated_gpu": 7844212736,
+        "peak_sampled_shared_gpu": 75497472,
+        "termination_reason": null,
+        "root_pid": 58392,
+        "exit_code": 0,
+        "peak_job_committed_bytes": 9955745792,
+        "all_descendants_exited": true,
+        "duration_seconds": 25.229728600010276
+      }
+    },
+    "dromad/hi3dgen/dromad-phases-mv-v12": {
+      "state": "EXPORTED",
+      "reason": "Transfer native three-view recipe to Dromad after human and sheep exports; deterministic phase process exit, complete-group FP32 normalization and release of source-confirmed unused1.074GB cube table; full resolution, seed42 and50/6 steps",
+      "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\dromad\\hi3dgen\\dromad-phases-mv-v12",
+      "started_utc": "2026-10-24T23:45:08.343762+00:00",
+      "input_sha256": "9f8b95acc07b3ddb54f25d203598dd0a96965ce77c88c5cd5208b41d76e36100",
+      "code": {
+        "trial_worker.py": "16936305371f6377d1de8f32bc614cf38b8156ec2d4de89bb992933b0039e836",
+        "bounded_extraction.py": "4e22d948af7c414e420364b67cdf30bc66bcd8f37179ceed574f8a1f24a12a92",
+        "bounded_weights.py": "f15392dfa8f72e43f40e5c2f04ed00c1eb7c91ed9a8e650c6ec8dbcbc82f6dc5",
+        "bounded_norm.py": "e5257bb0a0359ba2fc1418c53c91a920037e537829367d8db5baa00a99696593"
+      },
+      "input_views": [
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\dromad\\male\\standard\\body-south.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\dromad\\body-south.png",
+          "sha256": "9f8b95acc07b3ddb54f25d203598dd0a96965ce77c88c5cd5208b41d76e36100",
+          "role": "inference_and_evaluation"
+        },
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\dromad\\male\\standard\\body-east.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\dromad\\body-east.png",
+          "sha256": "38d0d16cd3062e8d4f6b0fce2a8bb8c499ac9f848833ed00db75a2f38d9bd275",
+          "role": "inference_and_evaluation"
+        },
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\dromad\\male\\standard\\body-north.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\dromad\\body-north.png",
+          "sha256": "f22205e79566337e2c20529ef43c1ebbd820664c53fb3e0dcccbfb496b6a0df1",
+          "role": "inference_and_evaluation"
+        }
+      ],
+      "protocol": "native_multi_image",
+      "result": {
+        "argv": [
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\envs\\hi3dgen\\Scripts\\python.exe",
+          "-u",
+          "-B",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\code\\dromad-phases-mv-v12\\hi3dgen\\trial_worker.py",
+          "--candidate",
+          "hi3dgen",
+          "--input",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\dromad\\body-south.png",
+          "--out",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\dromad\\hi3dgen\\dromad-phases-mv-v12\\artifact",
+          "--additional-views",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\dromad\\body-east.png",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\dromad\\body-north.png"
+        ],
+        "ram_limit_bytes": 10000000000,
+        "vram_limit_bytes": 10000000000,
+        "native_job_commit_limit_bytes": 9900000000,
+        "measurement_mode": "gpu_supervised",
+        "ram_enforcement": "hard job-wide private commitment; sampled working-set sum",
+        "gpu_enforcement": "sampled process-tree dedicated usage; not hard driver quota",
+        "sample_interval_seconds": 0.1,
+        "samples": 1586,
+        "seen_pids": [
+          7088,
+          35492,
+          46060,
+          53428,
+          60024,
+          90848,
+          91912,
+          98012,
+          100400
+        ],
+        "peak_working_set_sum": 6737543168,
+        "peak_private_sum": 7800852480,
+        "peak_sampled_dedicated_gpu": 5199683584,
+        "peak_sampled_shared_gpu": 75497472,
+        "termination_reason": null,
+        "root_pid": 53428,
+        "exit_code": 0,
+        "peak_job_committed_bytes": 7811432448,
+        "all_descendants_exited": true,
+        "duration_seconds": 160.84755279996898
+      }
+    },
+    "human/triposg/typed-baseline-v3": {
+      "invalid_configuration": "Generic FlowMatchEulerDiscreteScheduler substituted for checkpoint-declared RectifiedFlowScheduler; opposite update direction. Preserved diagnostic, excluded from model-quality ranking.",
+      "state": "FAILED",
+      "reason": "Original loader correction completed all50 sampling steps; upstream flash-grid generation later produced FP32 queries for FP16 VAE. Cast only at learned decoder boundary, preserve FP32 grid/extraction, and save sampled latent before decoding for recovery",
+      "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\human\\triposg\\typed-baseline-v3",
+      "started_utc": "2026-10-24T23:48:21.030890+00:00",
+      "input_sha256": "64edf105d8819ab5d523091a2c8594cdd9bf05e01160a83d3c532df46047f6eb",
+      "code": {
+        "trial_worker.py": "16936305371f6377d1de8f32bc614cf38b8156ec2d4de89bb992933b0039e836",
+        "bounded_extraction.py": "4e22d948af7c414e420364b67cdf30bc66bcd8f37179ceed574f8a1f24a12a92",
+        "bounded_weights.py": "f15392dfa8f72e43f40e5c2f04ed00c1eb7c91ed9a8e650c6ec8dbcbc82f6dc5",
+        "bounded_norm.py": "e5257bb0a0359ba2fc1418c53c91a920037e537829367d8db5baa00a99696593"
+      },
+      "input_views": [
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\human-fixtures\\human-male-standard\\body-south.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-south.png",
+          "sha256": "64edf105d8819ab5d523091a2c8594cdd9bf05e01160a83d3c532df46047f6eb",
+          "role": "inference_and_evaluation"
+        }
+      ],
+      "protocol": "single_image_baseline",
+      "result": {
+        "argv": [
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\envs\\triposg\\Scripts\\python.exe",
+          "-u",
+          "-B",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\code\\typed-baseline-v3\\triposg\\trial_worker.py",
+          "--candidate",
+          "triposg",
+          "--input",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-south.png",
+          "--out",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\human\\triposg\\typed-baseline-v3\\artifact"
+        ],
+        "ram_limit_bytes": 10000000000,
+        "vram_limit_bytes": 10000000000,
+        "native_job_commit_limit_bytes": 9900000000,
+        "measurement_mode": "gpu_supervised",
+        "ram_enforcement": "hard job-wide private commitment; sampled working-set sum",
+        "gpu_enforcement": "sampled process-tree dedicated usage; not hard driver quota",
+        "sample_interval_seconds": 0.1,
+        "samples": 1048,
+        "seen_pids": [
+          40428,
+          53260,
+          94756
+        ],
+        "peak_working_set_sum": 1411792896,
+        "peak_private_sum": 7383859200,
+        "peak_sampled_dedicated_gpu": 4786540544,
+        "peak_sampled_shared_gpu": 75497472,
+        "termination_reason": null,
+        "root_pid": 53260,
+        "exit_code": 1,
+        "peak_job_committed_bytes": 7385124864,
+        "all_descendants_exited": true,
+        "duration_seconds": 106.16259919997538
+      }
+    },
+    "human/triposg/buffer-decode-baseline-v4": {
+      "invalid_configuration": "Saved latent was sampled with the wrong generic scheduler. Fragment mesh and independent review remain valid artifact observations, not a valid TripoSG quality evaluation.",
+      "state": "EXPORTED",
+      "reason": "Reproduced loader defect with a nonpersistent Fourier-frequency buffer remainingFP32: parameter streaming omitted upstream model.to(dtype) conversion. Loader regression now passes. Decode exact saved v3 latent with VAE-only process at unchanged512/octree9 resolution",
+      "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\human\\triposg\\buffer-decode-baseline-v4",
+      "started_utc": "2026-10-24T23:53:37.655827+00:00",
+      "input_sha256": "64edf105d8819ab5d523091a2c8594cdd9bf05e01160a83d3c532df46047f6eb",
+      "code": {
+        "trial_worker.py": "86a4f6fd64447d7ef903e37e6af3ea8e9db49c14b233c93bc260208725a2421b",
+        "bounded_extraction.py": "4e22d948af7c414e420364b67cdf30bc66bcd8f37179ceed574f8a1f24a12a92",
+        "bounded_weights.py": "8f0feb8ffce4546e70ebc5fc1660f977825461cdf86224bda89735e2673e7353",
+        "bounded_norm.py": "e5257bb0a0359ba2fc1418c53c91a920037e537829367d8db5baa00a99696593"
+      },
+      "input_views": [
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\human-fixtures\\human-male-standard\\body-south.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-south.png",
+          "sha256": "64edf105d8819ab5d523091a2c8594cdd9bf05e01160a83d3c532df46047f6eb",
+          "role": "inference_and_evaluation"
+        }
+      ],
+      "protocol": "single_image_baseline",
+      "continuation": {
+        "attempt": "human/triposg/typed-baseline-v3",
+        "latent_sha256": "48aa4e86a22a535e23342899ae8473ebe93a37858041918bcfdc8749051287fe",
+        "parent_duration_seconds": 106.16259919997538
+      },
+      "result": {
+        "argv": [
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\envs\\triposg\\Scripts\\python.exe",
+          "-u",
+          "-B",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\code\\buffer-decode-baseline-v4\\triposg\\trial_worker.py",
+          "--candidate",
+          "triposg",
+          "--input",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-south.png",
+          "--out",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\human\\triposg\\buffer-decode-baseline-v4\\artifact",
+          "--resume-latent",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\human\\triposg\\typed-baseline-v3\\artifact\\latent.pt"
+        ],
+        "ram_limit_bytes": 10000000000,
+        "vram_limit_bytes": 10000000000,
+        "native_job_commit_limit_bytes": 9900000000,
+        "measurement_mode": "gpu_supervised",
+        "ram_enforcement": "hard job-wide private commitment; sampled working-set sum",
+        "gpu_enforcement": "sampled process-tree dedicated usage; not hard driver quota",
+        "sample_interval_seconds": 0.1,
+        "samples": 237,
+        "seen_pids": [
+          48376,
+          68120,
+          100884
+        ],
+        "peak_working_set_sum": 1806991360,
+        "peak_private_sum": 6097444864,
+        "peak_sampled_dedicated_gpu": 3656171520,
+        "peak_sampled_shared_gpu": 75497472,
+        "termination_reason": null,
+        "root_pid": 48376,
+        "exit_code": 0,
+        "peak_job_committed_bytes": 6097502208,
+        "all_descendants_exited": true,
+        "duration_seconds": 23.983097499993164
+      }
+    },
+    "human/triposg/complete-fp16-baseline-v5": {
+      "invalid_configuration": "Generic FlowMatchEulerDiscreteScheduler substituted for checkpoint-declared RectifiedFlowScheduler; opposite update direction. Fragment mesh and independent review preserved; excluded from model-quality ranking.",
+      "state": "EXPORTED",
+      "reason": "Verify the full integrated loader correction, not only saved-latent decoding: all floating buffers follow upstream FP16 conversion. Retire completed transformer/encoder before mesh extraction to preserve10GB budget; same source, seed42,50steps and octree9. Previous fragment output remains preserved and reviewed.",
+      "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\human\\triposg\\complete-fp16-baseline-v5",
+      "started_utc": "2026-10-24T23:58:47.033615+00:00",
+      "input_sha256": "64edf105d8819ab5d523091a2c8594cdd9bf05e01160a83d3c532df46047f6eb",
+      "code": {
+        "trial_worker.py": "4064f91ba88828972def2aec04d314c59309df424104362aa11937e9e7100730",
+        "bounded_extraction.py": "4e22d948af7c414e420364b67cdf30bc66bcd8f37179ceed574f8a1f24a12a92",
+        "bounded_weights.py": "8f0feb8ffce4546e70ebc5fc1660f977825461cdf86224bda89735e2673e7353",
+        "bounded_norm.py": "e5257bb0a0359ba2fc1418c53c91a920037e537829367d8db5baa00a99696593"
+      },
+      "input_views": [
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\human-fixtures\\human-male-standard\\body-south.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-south.png",
+          "sha256": "64edf105d8819ab5d523091a2c8594cdd9bf05e01160a83d3c532df46047f6eb",
+          "role": "inference_and_evaluation"
+        }
+      ],
+      "protocol": "single_image_baseline",
+      "result": {
+        "argv": [
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\envs\\triposg\\Scripts\\python.exe",
+          "-u",
+          "-B",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\code\\complete-fp16-baseline-v5\\triposg\\trial_worker.py",
+          "--candidate",
+          "triposg",
+          "--input",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-south.png",
+          "--out",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\human\\triposg\\complete-fp16-baseline-v5\\artifact"
+        ],
+        "ram_limit_bytes": 10000000000,
+        "vram_limit_bytes": 10000000000,
+        "native_job_commit_limit_bytes": 9900000000,
+        "measurement_mode": "gpu_supervised",
+        "ram_enforcement": "hard job-wide private commitment; sampled working-set sum",
+        "gpu_enforcement": "sampled process-tree dedicated usage; not hard driver quota",
+        "sample_interval_seconds": 0.1,
+        "samples": 503,
+        "seen_pids": [
+          18280,
+          32668,
+          85064
+        ],
+        "peak_working_set_sum": 1917026304,
+        "peak_private_sum": 7355469824,
+        "peak_sampled_dedicated_gpu": 4786540544,
+        "peak_sampled_shared_gpu": 75497472,
+        "termination_reason": null,
+        "root_pid": 32668,
+        "exit_code": 0,
+        "peak_job_committed_bytes": 7355731968,
+        "all_descendants_exited": true,
+        "duration_seconds": 50.957892600039486
+      }
+    },
+    "human/triposg/native-scheduler-baseline-v6": {
+      "state": "EXPORTED",
+      "reason": "Repair checkpoint scheduler binding: native RectifiedFlowScheduler has the opposite update sign to the incorrectly substituted generic Euler scheduler. Same input, seed42,50steps and octree9; preserve earlier invalid configuration artifacts.",
+      "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\human\\triposg\\native-scheduler-baseline-v6",
+      "started_utc": "2026-10-25T00:29:05.028992+00:00",
+      "input_sha256": "64edf105d8819ab5d523091a2c8594cdd9bf05e01160a83d3c532df46047f6eb",
+      "code": {
+        "trial_worker.py": "aff683b0ba300eb2fac4d166950d560748331c3790b97bd26ff0fbc7ae10189e",
+        "bounded_extraction.py": "4e22d948af7c414e420364b67cdf30bc66bcd8f37179ceed574f8a1f24a12a92",
+        "bounded_weights.py": "03d1981e0279514e7e79b143e35e9cc42145325e2a91a8a5677f3faa8205ec7e",
+        "bounded_norm.py": "e5257bb0a0359ba2fc1418c53c91a920037e537829367d8db5baa00a99696593",
+        "spar3d_adapter.py": "b469382201f0d10d8793964a1390e38b0eade007736b4c86b6c6b39260f98b22"
+      },
+      "input_views": [
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\human-fixtures\\human-male-standard\\body-south.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-south.png",
+          "sha256": "64edf105d8819ab5d523091a2c8594cdd9bf05e01160a83d3c532df46047f6eb",
+          "role": "inference_and_evaluation"
+        }
+      ],
+      "protocol": "single_image_baseline",
+      "result": {
+        "argv": [
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\envs\\triposg\\Scripts\\python.exe",
+          "-u",
+          "-B",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\code\\native-scheduler-baseline-v6\\triposg\\trial_worker.py",
+          "--candidate",
+          "triposg",
+          "--input",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-south.png",
+          "--out",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\human\\triposg\\native-scheduler-baseline-v6\\artifact"
+        ],
+        "ram_limit_bytes": 10000000000,
+        "vram_limit_bytes": 10000000000,
+        "native_job_commit_limit_bytes": 9900000000,
+        "measurement_mode": "gpu_supervised",
+        "ram_enforcement": "hard job-wide private commitment; sampled working-set sum",
+        "gpu_enforcement": "sampled process-tree dedicated usage; not hard driver quota",
+        "sample_interval_seconds": 0.1,
+        "samples": 1199,
+        "seen_pids": [
+          14392,
+          23896,
+          34672
+        ],
+        "peak_working_set_sum": 2233032704,
+        "peak_private_sum": 9858629632,
+        "peak_sampled_dedicated_gpu": 6967599104,
+        "peak_sampled_shared_gpu": 75497472,
+        "termination_reason": null,
+        "root_pid": 34672,
+        "exit_code": 0,
+        "peak_job_committed_bytes": 9925738496,
+        "all_descendants_exited": true,
+        "duration_seconds": 122.15601450001122
+      }
+    },
+    "sheeptaur/triposg/native-scheduler-sheep-v7": {
+      "state": "EXPORTED",
+      "reason": "Corrected native-scheduler human baseline exported a coherent torso and scored79 with2-5hours refinement; evaluate species transfer using the same corrected official single-image recipe, seed42,50steps and octree9. This is a labeled front-only baseline, not a three-view result.",
+      "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\sheeptaur\\triposg\\native-scheduler-sheep-v7",
+      "started_utc": "2026-10-25T00:34:07.021497+00:00",
+      "input_sha256": "a8b7b8423fcd36caa15153f47f680529fcb611fc941f09c44558a6596069b2a5",
+      "code": {
+        "trial_worker.py": "aff683b0ba300eb2fac4d166950d560748331c3790b97bd26ff0fbc7ae10189e",
+        "bounded_extraction.py": "4e22d948af7c414e420364b67cdf30bc66bcd8f37179ceed574f8a1f24a12a92",
+        "bounded_weights.py": "03d1981e0279514e7e79b143e35e9cc42145325e2a91a8a5677f3faa8205ec7e",
+        "bounded_norm.py": "e5257bb0a0359ba2fc1418c53c91a920037e537829367d8db5baa00a99696593",
+        "spar3d_adapter.py": "b469382201f0d10d8793964a1390e38b0eade007736b4c86b6c6b39260f98b22"
+      },
+      "input_views": [
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\sheeptaur\\male\\standard\\body-south.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\sheeptaur\\body-south.png",
+          "sha256": "a8b7b8423fcd36caa15153f47f680529fcb611fc941f09c44558a6596069b2a5",
+          "role": "inference_and_evaluation"
+        }
+      ],
+      "protocol": "single_image_baseline",
+      "result": {
+        "argv": [
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\envs\\triposg\\Scripts\\python.exe",
+          "-u",
+          "-B",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\code\\native-scheduler-sheep-v7\\triposg\\trial_worker.py",
+          "--candidate",
+          "triposg",
+          "--input",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\sheeptaur\\body-south.png",
+          "--out",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\sheeptaur\\triposg\\native-scheduler-sheep-v7\\artifact"
+        ],
+        "ram_limit_bytes": 10000000000,
+        "vram_limit_bytes": 10000000000,
+        "native_job_commit_limit_bytes": 9900000000,
+        "measurement_mode": "gpu_supervised",
+        "ram_enforcement": "hard job-wide private commitment; sampled working-set sum",
+        "gpu_enforcement": "sampled process-tree dedicated usage; not hard driver quota",
+        "sample_interval_seconds": 0.1,
+        "samples": 1987,
+        "seen_pids": [
+          66408,
+          87228,
+          90676
+        ],
+        "peak_working_set_sum": 2328354816,
+        "peak_private_sum": 8231231488,
+        "peak_sampled_dedicated_gpu": 4786540544,
+        "peak_sampled_shared_gpu": 75497472,
+        "termination_reason": null,
+        "root_pid": 90676,
+        "exit_code": 0,
+        "peak_job_committed_bytes": 8231272448,
+        "all_descendants_exited": true,
+        "duration_seconds": 202.52692440000828
+      }
+    },
+    "dromad/triposg/native-scheduler-dromad-v8": {
+      "state": "EXPORTED",
+      "reason": "Evaluate Dromad transfer after the corrected human baseline scored79; identical official custom scheduler, seed42,50steps and octree9. Front-only baseline; north/east are evaluation references, not joint conditioning.",
+      "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\dromad\\triposg\\native-scheduler-dromad-v8",
+      "started_utc": "2026-10-25T00:38:49.549535+00:00",
+      "input_sha256": "9f8b95acc07b3ddb54f25d203598dd0a96965ce77c88c5cd5208b41d76e36100",
+      "code": {
+        "trial_worker.py": "aff683b0ba300eb2fac4d166950d560748331c3790b97bd26ff0fbc7ae10189e",
+        "bounded_extraction.py": "4e22d948af7c414e420364b67cdf30bc66bcd8f37179ceed574f8a1f24a12a92",
+        "bounded_weights.py": "03d1981e0279514e7e79b143e35e9cc42145325e2a91a8a5677f3faa8205ec7e",
+        "bounded_norm.py": "e5257bb0a0359ba2fc1418c53c91a920037e537829367d8db5baa00a99696593",
+        "spar3d_adapter.py": "b469382201f0d10d8793964a1390e38b0eade007736b4c86b6c6b39260f98b22"
+      },
+      "input_views": [
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\dromad\\male\\standard\\body-south.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\dromad\\body-south.png",
+          "sha256": "9f8b95acc07b3ddb54f25d203598dd0a96965ce77c88c5cd5208b41d76e36100",
+          "role": "inference_and_evaluation"
+        }
+      ],
+      "protocol": "single_image_baseline",
+      "result": {
+        "argv": [
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\envs\\triposg\\Scripts\\python.exe",
+          "-u",
+          "-B",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\code\\native-scheduler-dromad-v8\\triposg\\trial_worker.py",
+          "--candidate",
+          "triposg",
+          "--input",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\dromad\\body-south.png",
+          "--out",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\dromad\\triposg\\native-scheduler-dromad-v8\\artifact"
+        ],
+        "ram_limit_bytes": 10000000000,
+        "vram_limit_bytes": 10000000000,
+        "native_job_commit_limit_bytes": 9900000000,
+        "measurement_mode": "gpu_supervised",
+        "ram_enforcement": "hard job-wide private commitment; sampled working-set sum",
+        "gpu_enforcement": "sampled process-tree dedicated usage; not hard driver quota",
+        "sample_interval_seconds": 0.1,
+        "samples": 1730,
+        "seen_pids": [
+          68192,
+          71056,
+          94496
+        ],
+        "peak_working_set_sum": 2108866560,
+        "peak_private_sum": 7385341952,
+        "peak_sampled_dedicated_gpu": 4786540544,
+        "peak_sampled_shared_gpu": 75497472,
+        "termination_reason": null,
+        "root_pid": 94496,
+        "exit_code": 0,
+        "peak_job_committed_bytes": 7386374144,
+        "all_descendants_exited": true,
+        "duration_seconds": 175.895940300019
+      }
+    },
+    "human/spar3d/joint-core-mv-v1": {
+      "state": "EXPORTED",
+      "reason": "Verified official checkpoint; native core joint three-view image/camera tensors, estimated poses, exact streamed components and native low-VRAM phase order. Full160 isosurface, seed42; geometry-only benchmark.",
+      "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\human\\spar3d\\joint-core-mv-v1",
+      "started_utc": "2026-10-25T01:03:04.421856+00:00",
+      "input_sha256": "64edf105d8819ab5d523091a2c8594cdd9bf05e01160a83d3c532df46047f6eb",
+      "code": {
+        "trial_worker.py": "aff683b0ba300eb2fac4d166950d560748331c3790b97bd26ff0fbc7ae10189e",
+        "bounded_extraction.py": "4e22d948af7c414e420364b67cdf30bc66bcd8f37179ceed574f8a1f24a12a92",
+        "bounded_weights.py": "0ebbcd3de02dc4e6e12c42e46b8c53adcc162ca576a62d80470899a0ebee7237",
+        "bounded_norm.py": "e5257bb0a0359ba2fc1418c53c91a920037e537829367d8db5baa00a99696593",
+        "spar3d_adapter.py": "b469382201f0d10d8793964a1390e38b0eade007736b4c86b6c6b39260f98b22"
+      },
+      "input_views": [
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\human-fixtures\\human-male-standard\\body-south.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-south.png",
+          "sha256": "64edf105d8819ab5d523091a2c8594cdd9bf05e01160a83d3c532df46047f6eb",
+          "role": "inference_and_evaluation"
+        },
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\human-fixtures\\human-male-standard\\body-east.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-east.png",
+          "sha256": "e158227b70506576f923bb260fd6c2f5ec2724813db6eeb21a47fe6efbb92eeb",
+          "role": "inference_and_evaluation"
+        },
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\human-fixtures\\human-male-standard\\body-north.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-north.png",
+          "sha256": "8c1869a52db29d2ace132acb1c8f5601bf1a88c6c772896e19fd35dde78a8543",
+          "role": "inference_and_evaluation"
+        }
+      ],
+      "protocol": "experimental_native_core_posed_multi_image",
+      "checkpoint": {
+        "repo": "stabilityai/stable-point-aware-3d",
+        "revision": "5699918cb34f55cd7d828493d2725f3038313761",
+        "size": 7326949440,
+        "sha256": "62673b63fd9dad425e74b213ffe8501262d9621d5174310ac33017747be31f58"
+      },
+      "result": {
+        "argv": [
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\envs\\spar3d\\Scripts\\python.exe",
+          "-u",
+          "-B",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\code\\joint-core-mv-v1\\spar3d\\trial_worker.py",
+          "--candidate",
+          "spar3d",
+          "--input",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-south.png",
+          "--out",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\human\\spar3d\\joint-core-mv-v1\\artifact",
+          "--additional-views",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-east.png",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-north.png"
+        ],
+        "ram_limit_bytes": 10000000000,
+        "vram_limit_bytes": 10000000000,
+        "native_job_commit_limit_bytes": 9900000000,
+        "measurement_mode": "gpu_supervised",
+        "ram_enforcement": "hard job-wide private commitment; sampled working-set sum",
+        "gpu_enforcement": "sampled process-tree dedicated usage; not hard driver quota",
+        "sample_interval_seconds": 0.1,
+        "samples": 1506,
+        "seen_pids": [
+          25284,
+          65388,
+          67316
+        ],
+        "peak_working_set_sum": 2067431424,
+        "peak_private_sum": 9841786880,
+        "peak_sampled_dedicated_gpu": 7395418112,
+        "peak_sampled_shared_gpu": 75497472,
+        "termination_reason": null,
+        "root_pid": 67316,
+        "exit_code": 0,
+        "peak_job_committed_bytes": 9841786880,
+        "all_descendants_exited": true,
+        "duration_seconds": 153.17837949999375
+      }
+    },
+    "human/spar3d/native-front-baseline-v2": {
+      "state": "EXPORTED",
+      "reason": "The experimental joint three-view core produced a thin plate. Test the documented native single-image conditioning and foreground crop with the same seed42/checkpoint/32steps/full160 isosurface to separate model fidelity from unsupported multi-view conditioning assumptions. Preserve and review both protocols.",
+      "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\human\\spar3d\\native-front-baseline-v2",
+      "started_utc": "2026-10-25T01:08:30.755612+00:00",
+      "input_sha256": "64edf105d8819ab5d523091a2c8594cdd9bf05e01160a83d3c532df46047f6eb",
+      "code": {
+        "trial_worker.py": "aff683b0ba300eb2fac4d166950d560748331c3790b97bd26ff0fbc7ae10189e",
+        "bounded_extraction.py": "4e22d948af7c414e420364b67cdf30bc66bcd8f37179ceed574f8a1f24a12a92",
+        "bounded_weights.py": "0ebbcd3de02dc4e6e12c42e46b8c53adcc162ca576a62d80470899a0ebee7237",
+        "bounded_norm.py": "e5257bb0a0359ba2fc1418c53c91a920037e537829367d8db5baa00a99696593",
+        "spar3d_adapter.py": "e2a7016896caa5fc7d665d010c19b90b71495b617aef87faf4afa7eaca015ae4"
+      },
+      "input_views": [
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\human-fixtures\\human-male-standard\\body-south.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-south.png",
+          "sha256": "64edf105d8819ab5d523091a2c8594cdd9bf05e01160a83d3c532df46047f6eb",
+          "role": "inference_and_evaluation"
+        }
+      ],
+      "protocol": "single_image_baseline",
+      "checkpoint": {
+        "repo": "stabilityai/stable-point-aware-3d",
+        "revision": "5699918cb34f55cd7d828493d2725f3038313761",
+        "size": 7326949440,
+        "sha256": "62673b63fd9dad425e74b213ffe8501262d9621d5174310ac33017747be31f58"
+      },
+      "result": {
+        "argv": [
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\envs\\spar3d\\Scripts\\python.exe",
+          "-u",
+          "-B",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\code\\native-front-baseline-v2\\spar3d\\trial_worker.py",
+          "--candidate",
+          "spar3d",
+          "--input",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-south.png",
+          "--out",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\human\\spar3d\\native-front-baseline-v2\\artifact"
+        ],
+        "ram_limit_bytes": 10000000000,
+        "vram_limit_bytes": 10000000000,
+        "native_job_commit_limit_bytes": 9900000000,
+        "measurement_mode": "gpu_supervised",
+        "ram_enforcement": "hard job-wide private commitment; sampled working-set sum",
+        "gpu_enforcement": "sampled process-tree dedicated usage; not hard driver quota",
+        "sample_interval_seconds": 0.1,
+        "samples": 577,
+        "seen_pids": [
+          3504,
+          41888,
+          79456
+        ],
+        "peak_working_set_sum": 2083958784,
+        "peak_private_sum": 9776750592,
+        "peak_sampled_dedicated_gpu": 7326212096,
+        "peak_sampled_shared_gpu": 75497472,
+        "termination_reason": null,
+        "root_pid": 41888,
+        "exit_code": 0,
+        "peak_job_committed_bytes": 9776750592,
+        "all_descendants_exited": true,
+        "duration_seconds": 58.54510649997974
+      }
+    },
+    "sheeptaur/spar3d/native-front-sheep-v3": {
+      "state": "EXPORTED",
+      "reason": "Complete the documented SPAR3D baseline species comparison with identical seed42,32 native point diffusion steps and full160 isosurface. Human baseline exported within both limits but was thin; test the more volumetric quadruped silhouette without adding estimated camera conditioning.",
+      "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\sheeptaur\\spar3d\\native-front-sheep-v3",
+      "started_utc": "2026-10-25T01:15:40.915213+00:00",
+      "input_sha256": "a8b7b8423fcd36caa15153f47f680529fcb611fc941f09c44558a6596069b2a5",
+      "code": {
+        "trial_worker.py": "aff683b0ba300eb2fac4d166950d560748331c3790b97bd26ff0fbc7ae10189e",
+        "bounded_extraction.py": "4e22d948af7c414e420364b67cdf30bc66bcd8f37179ceed574f8a1f24a12a92",
+        "bounded_weights.py": "0ebbcd3de02dc4e6e12c42e46b8c53adcc162ca576a62d80470899a0ebee7237",
+        "bounded_norm.py": "e5257bb0a0359ba2fc1418c53c91a920037e537829367d8db5baa00a99696593",
+        "spar3d_adapter.py": "e2a7016896caa5fc7d665d010c19b90b71495b617aef87faf4afa7eaca015ae4"
+      },
+      "input_views": [
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\sheeptaur\\male\\standard\\body-south.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\sheeptaur\\body-south.png",
+          "sha256": "a8b7b8423fcd36caa15153f47f680529fcb611fc941f09c44558a6596069b2a5",
+          "role": "inference_and_evaluation"
+        }
+      ],
+      "protocol": "single_image_baseline",
+      "checkpoint": {
+        "repo": "stabilityai/stable-point-aware-3d",
+        "revision": "5699918cb34f55cd7d828493d2725f3038313761",
+        "size": 7326949440,
+        "sha256": "62673b63fd9dad425e74b213ffe8501262d9621d5174310ac33017747be31f58"
+      },
+      "result": {
+        "argv": [
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\envs\\spar3d\\Scripts\\python.exe",
+          "-u",
+          "-B",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\code\\native-front-sheep-v3\\spar3d\\trial_worker.py",
+          "--candidate",
+          "spar3d",
+          "--input",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\sheeptaur\\body-south.png",
+          "--out",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\sheeptaur\\spar3d\\native-front-sheep-v3\\artifact"
+        ],
+        "ram_limit_bytes": 10000000000,
+        "vram_limit_bytes": 10000000000,
+        "native_job_commit_limit_bytes": 9900000000,
+        "measurement_mode": "gpu_supervised",
+        "ram_enforcement": "hard job-wide private commitment; sampled working-set sum",
+        "gpu_enforcement": "sampled process-tree dedicated usage; not hard driver quota",
+        "sample_interval_seconds": 0.1,
+        "samples": 1228,
+        "seen_pids": [
+          31860,
+          44648,
+          56224
+        ],
+        "peak_working_set_sum": 2077564928,
+        "peak_private_sum": 9792991232,
+        "peak_sampled_dedicated_gpu": 7326212096,
+        "peak_sampled_shared_gpu": 75497472,
+        "termination_reason": null,
+        "root_pid": 56224,
+        "exit_code": 0,
+        "peak_job_committed_bytes": 9792991232,
+        "all_descendants_exited": true,
+        "duration_seconds": 124.27160779997939
+      }
+    },
+    "human/reconviagen-v05/native-three-view-coarse-v1": {
+      "state": "FAILED",
+      "setup_error": "Launcher pre-created the directory that resources.supervise requires to create exclusively. FileExistsError at resources.py:233, before Job construction or native process launch. Corrected by assigning a separate new measurement subdirectory; original code/bindings preserved.",
+      "model_process_started": false,
+      "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\human\\reconviagen-v05\\native-three-view-coarse-v1",
+      "reason": "Run the exact native VGGT/DINOv2 coarse geometry required by ReconViaGen v0.5, phase-separated under unchanged10GB limits. Preserve the intermediate for the required later DINOv3 hybrid continuation; do not count it as a completed candidate.",
+      "started_utc": "2026-10-25T01:27:36.557641+00:00",
+      "protocol": "native_multi_image_coarse_intermediate",
+      "complete_candidate": false,
+      "input_views": [
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\human-fixtures\\human-male-standard\\body-south.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-south.png",
+          "sha256": "64edf105d8819ab5d523091a2c8594cdd9bf05e01160a83d3c532df46047f6eb",
+          "role": "inference_and_evaluation",
+          "view": "south"
+        },
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\human-fixtures\\human-male-standard\\body-east.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-east.png",
+          "sha256": "e158227b70506576f923bb260fd6c2f5ec2724813db6eeb21a47fe6efbb92eeb",
+          "role": "inference_and_evaluation",
+          "view": "east"
+        },
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\human-fixtures\\human-male-standard\\body-north.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-north.png",
+          "sha256": "8c1869a52db29d2ace132acb1c8f5601bf1a88c6c772896e19fd35dde78a8543",
+          "role": "inference_and_evaluation",
+          "view": "north"
+        }
+      ],
+      "code": {
+        "bounded_weights.py": "0ebbcd3de02dc4e6e12c42e46b8c53adcc162ca576a62d80470899a0ebee7237",
+        "recon_coarse.py": "9b5ad86027c7a961a21e83bdf6f4d20d336a7e6c8ba88895fb2721f908765879"
+      }
+    },
+    "human/reconviagen-v05/native-three-view-coarse-v2": {
+      "state": "FAILED",
+      "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\human\\reconviagen-v05\\native-three-view-coarse-v2",
+      "reason": "Corrected the launcher measurement-directory collision before native launch. Run the same published VGGT/DINOv2 joint three-view coarse geometry, native25/25steps, seed42 and unchanged10GB limits. Coarse output remains an intermediate requiring the DINOv3 hybrid stage.",
+      "started_utc": "2026-10-25T01:28:10.528133+00:00",
+      "protocol": "native_multi_image_coarse_intermediate",
+      "complete_candidate": false,
+      "input_views": [
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\human-fixtures\\human-male-standard\\body-south.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-south.png",
+          "sha256": "64edf105d8819ab5d523091a2c8594cdd9bf05e01160a83d3c532df46047f6eb",
+          "role": "inference_and_evaluation",
+          "view": "south"
+        },
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\human-fixtures\\human-male-standard\\body-east.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-east.png",
+          "sha256": "e158227b70506576f923bb260fd6c2f5ec2724813db6eeb21a47fe6efbb92eeb",
+          "role": "inference_and_evaluation",
+          "view": "east"
+        },
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\human-fixtures\\human-male-standard\\body-north.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-north.png",
+          "sha256": "8c1869a52db29d2ace132acb1c8f5601bf1a88c6c772896e19fd35dde78a8543",
+          "role": "inference_and_evaluation",
+          "view": "north"
+        }
+      ],
+      "code": {
+        "bounded_weights.py": "0ebbcd3de02dc4e6e12c42e46b8c53adcc162ca576a62d80470899a0ebee7237",
+        "recon_coarse.py": "4b98c3ec5b797f7f34f10e5948d35e56012564f06cac9de5677e57758c721ae9"
+      },
+      "result": {
+        "argv": [
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\envs\\reconviagen-v05\\Scripts\\python.exe",
+          "-u",
+          "-B",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\human\\reconviagen-v05\\native-three-view-coarse-v2\\code\\recon_coarse.py",
+          "--phase",
+          "all",
+          "--out",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\human\\reconviagen-v05\\native-three-view-coarse-v2\\artifact"
+        ],
+        "ram_limit_bytes": 10000000000,
+        "vram_limit_bytes": 10000000000,
+        "native_job_commit_limit_bytes": 9900000000,
+        "measurement_mode": "gpu_supervised",
+        "ram_enforcement": "hard job-wide private commitment; sampled working-set sum",
+        "gpu_enforcement": "sampled process-tree dedicated usage; not hard driver quota",
+        "sample_interval_seconds": 0.1,
+        "samples": 1218,
+        "seen_pids": [
+          19696,
+          29260,
+          49876,
+          89800,
+          104172
+        ],
+        "peak_working_set_sum": 2763644928,
+        "peak_private_sum": 9888153600,
+        "peak_sampled_dedicated_gpu": 6955012096,
+        "peak_sampled_shared_gpu": 75497472,
+        "termination_reason": null,
+        "root_pid": 104172,
+        "exit_code": 4294967295,
+        "peak_job_committed_bytes": 9955184640,
+        "all_descendants_exited": true,
+        "duration_seconds": 123.45990370004438
+      }
+    },
+    "human/reconviagen-v05/frozen-vggt-three-view-coarse-v3": {
+      "state": "FAILED",
+      "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\human\\reconviagen-v05\\frozen-vggt-three-view-coarse-v3",
+      "reason": "VGGT feature extraction exhausted native job commitment while autocast retained copies of gradient-bearing FP32 leaves. Freeze inference-only aggregator parameters: native-block GPU audit is bit exact and retains original FP32 weights, while live autocast memory drops. Keep all3views/native518/default25steps and the unchanged10GB caps.",
+      "started_utc": "2026-10-25T01:33:54.002942+00:00",
+      "protocol": "native_multi_image_coarse_intermediate",
+      "complete_candidate": false,
+      "input_views": [
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\human-fixtures\\human-male-standard\\body-south.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-south.png",
+          "sha256": "64edf105d8819ab5d523091a2c8594cdd9bf05e01160a83d3c532df46047f6eb",
+          "role": "inference_and_evaluation",
+          "view": "south"
+        },
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\human-fixtures\\human-male-standard\\body-east.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-east.png",
+          "sha256": "e158227b70506576f923bb260fd6c2f5ec2724813db6eeb21a47fe6efbb92eeb",
+          "role": "inference_and_evaluation",
+          "view": "east"
+        },
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\human-fixtures\\human-male-standard\\body-north.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-north.png",
+          "sha256": "8c1869a52db29d2ace132acb1c8f5601bf1a88c6c772896e19fd35dde78a8543",
+          "role": "inference_and_evaluation",
+          "view": "north"
+        }
+      ],
+      "source_revision": "19a902f54edb52194bc78dbea37d60278a2cddbe",
+      "code": {
+        "bounded_weights.py": "0ebbcd3de02dc4e6e12c42e46b8c53adcc162ca576a62d80470899a0ebee7237",
+        "recon_coarse.py": "3011eebb4217af8ba9841b5a888e47723919ba08bae95c042ab48c7457332beb"
+      },
+      "result": {
+        "argv": [
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\envs\\reconviagen-v05\\Scripts\\python.exe",
+          "-u",
+          "-B",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\human\\reconviagen-v05\\frozen-vggt-three-view-coarse-v3\\code\\recon_coarse.py",
+          "--phase",
+          "all",
+          "--out",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\human\\reconviagen-v05\\frozen-vggt-three-view-coarse-v3\\artifact"
+        ],
+        "ram_limit_bytes": 10000000000,
+        "vram_limit_bytes": 10000000000,
+        "native_job_commit_limit_bytes": 9900000000,
+        "measurement_mode": "gpu_supervised",
+        "ram_enforcement": "hard job-wide private commitment; sampled working-set sum",
+        "gpu_enforcement": "sampled process-tree dedicated usage; not hard driver quota",
+        "sample_interval_seconds": 0.1,
+        "samples": 1629,
+        "seen_pids": [
+          11344,
+          34520,
+          37372,
+          38368,
+          39232,
+          57456,
+          59416,
+          60760,
+          61824,
+          78364,
+          86756,
+          89980,
+          92216,
+          95320
+        ],
+        "peak_working_set_sum": 2601005056,
+        "peak_private_sum": 9860124672,
+        "peak_sampled_dedicated_gpu": 7703703552,
+        "peak_sampled_shared_gpu": 75497472,
+        "termination_reason": null,
+        "root_pid": 11344,
+        "exit_code": 1,
+        "peak_job_committed_bytes": 9964748800,
+        "all_descendants_exited": true,
+        "duration_seconds": 164.90990179998334
+      }
+    },
+    "human/reconviagen-v05/surface-weights-decode-v4": {
+      "state": "INTERMEDIATE_EXPORTED",
+      "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\human\\reconviagen-v05\\surface-weights-decode-v4",
+      "reason": "Decode the exact saved v3 three-view latent without regeneration. Avoid native full-grid weight-normalization temporaries by selecting surface rows first; full-mesher audit preserves exact face indices with float32 coordinate roundoff no larger than6e-8. Omit unused dense color interpolation, whose geometry invariance is also audited. Keep full256 mesher and original caps.",
+      "started_utc": "2026-10-25T01:42:05.708175+00:00",
+      "protocol": "native_multi_image_coarse_intermediate",
+      "complete_candidate": false,
+      "input_views": [
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\human-fixtures\\human-male-standard\\body-south.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-south.png",
+          "sha256": "64edf105d8819ab5d523091a2c8594cdd9bf05e01160a83d3c532df46047f6eb",
+          "role": "inference_and_evaluation",
+          "view": "south"
+        },
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\human-fixtures\\human-male-standard\\body-east.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-east.png",
+          "sha256": "e158227b70506576f923bb260fd6c2f5ec2724813db6eeb21a47fe6efbb92eeb",
+          "role": "inference_and_evaluation",
+          "view": "east"
+        },
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\human-fixtures\\human-male-standard\\body-north.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-north.png",
+          "sha256": "8c1869a52db29d2ace132acb1c8f5601bf1a88c6c772896e19fd35dde78a8543",
+          "role": "inference_and_evaluation",
+          "view": "north"
+        }
+      ],
+      "source_revision": "19a902f54edb52194bc78dbea37d60278a2cddbe",
+      "code": {
+        "bounded_flexicubes.py": "3e2193d97533b58513a73d4208d8f2117b73528c14d89ae2046a6c9d3c24d3aa",
+        "bounded_weights.py": "0ebbcd3de02dc4e6e12c42e46b8c53adcc162ca576a62d80470899a0ebee7237",
+        "recon_coarse.py": "ed42706afa18f546413d5b53cad0f95f0b7c578ae273b32271a64eb3eea697b7"
+      },
+      "continuation": {
+        "attempt": "human/reconviagen-v05/frozen-vggt-three-view-coarse-v3",
+        "latent_sha256": "4ec6be16045a44153e57385351f115ce934a04912697abb8bb8b7ab9d7300934"
+      },
+      "result": {
+        "argv": [
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\envs\\reconviagen-v05\\Scripts\\python.exe",
+          "-u",
+          "-B",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\human\\reconviagen-v05\\surface-weights-decode-v4\\code\\recon_coarse.py",
+          "--phase",
+          "all",
+          "--out",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\human\\reconviagen-v05\\surface-weights-decode-v4\\artifact",
+          "--resume-latent",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\human\\reconviagen-v05\\frozen-vggt-three-view-coarse-v3\\artifact\\structured-latent.pt"
+        ],
+        "ram_limit_bytes": 10000000000,
+        "vram_limit_bytes": 10000000000,
+        "native_job_commit_limit_bytes": 9900000000,
+        "measurement_mode": "gpu_supervised",
+        "ram_enforcement": "hard job-wide private commitment; sampled working-set sum",
+        "gpu_enforcement": "sampled process-tree dedicated usage; not hard driver quota",
+        "sample_interval_seconds": 0.1,
+        "samples": 278,
+        "seen_pids": [
+          50244,
+          62084,
+          72736,
+          86060,
+          86760
+        ],
+        "peak_working_set_sum": 2064293888,
+        "peak_private_sum": 9872396288,
+        "peak_sampled_dedicated_gpu": 7703703552,
+        "peak_sampled_shared_gpu": 75497472,
+        "termination_reason": null,
+        "root_pid": 50244,
+        "exit_code": 0,
+        "peak_job_committed_bytes": 9966927872,
+        "all_descendants_exited": true,
+        "duration_seconds": 28.153310099965893
+      }
+    },
+    "sheeptaur/reconviagen-v05/native-three-view-coarse-sheep-v5": {
+      "state": "FAILED",
+      "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\sheeptaur\\reconviagen-v05\\native-three-view-coarse-sheep-v5",
+      "reason": "Evaluate native coarse three-view transfer after useful human volume; required intermediate for the unfinished hybrid stage; preserve four-leg anatomy and 10GB limits",
+      "started_utc": "2026-10-25T01:53:59.358026+00:00",
+      "protocol": "native_multi_image_coarse_intermediate",
+      "complete_candidate": false,
+      "input_views": [
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\sheeptaur\\male\\standard\\body-south.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\sheeptaur\\body-south.png",
+          "sha256": "a8b7b8423fcd36caa15153f47f680529fcb611fc941f09c44558a6596069b2a5",
+          "role": "inference_and_evaluation",
+          "view": "south"
+        },
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\sheeptaur\\male\\standard\\body-east.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\sheeptaur\\body-east.png",
+          "sha256": "8c369f0f9e3e9efb5b8a842559449fadfb848cb588885421394b17a129b09edf",
+          "role": "inference_and_evaluation",
+          "view": "east"
+        },
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\sheeptaur\\male\\standard\\body-north.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\sheeptaur\\body-north.png",
+          "sha256": "a9fc5cccf1714131f560eefad2b2c3e46a2cd2d7a2a5226b1f1429844fed05b8",
+          "role": "inference_and_evaluation",
+          "view": "north"
+        }
+      ],
+      "source_revision": "19a902f54edb52194bc78dbea37d60278a2cddbe",
+      "code": {
+        "bounded_flexicubes.py": "3e2193d97533b58513a73d4208d8f2117b73528c14d89ae2046a6c9d3c24d3aa",
+        "bounded_weights.py": "0ebbcd3de02dc4e6e12c42e46b8c53adcc162ca576a62d80470899a0ebee7237",
+        "recon_coarse.py": "ed42706afa18f546413d5b53cad0f95f0b7c578ae273b32271a64eb3eea697b7"
+      },
+      "result": {
+        "argv": [
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\envs\\reconviagen-v05\\Scripts\\python.exe",
+          "-u",
+          "-B",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\sheeptaur\\reconviagen-v05\\native-three-view-coarse-sheep-v5\\code\\recon_coarse.py",
+          "--phase",
+          "all",
+          "--out",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\sheeptaur\\reconviagen-v05\\native-three-view-coarse-sheep-v5\\artifact"
+        ],
+        "ram_limit_bytes": 10000000000,
+        "vram_limit_bytes": 10000000000,
+        "native_job_commit_limit_bytes": 9900000000,
+        "measurement_mode": "gpu_supervised",
+        "ram_enforcement": "hard job-wide private commitment; sampled working-set sum",
+        "gpu_enforcement": "sampled process-tree dedicated usage; not hard driver quota",
+        "sample_interval_seconds": 0.1,
+        "samples": 1609,
+        "seen_pids": [
+          13584,
+          19844,
+          23692,
+          29088,
+          42776,
+          43236,
+          50444,
+          51184,
+          55096,
+          56032,
+          76112,
+          78676,
+          101424,
+          101920
+        ],
+        "peak_working_set_sum": 2614112256,
+        "peak_private_sum": 9874604032,
+        "peak_sampled_dedicated_gpu": 7512862720,
+        "peak_sampled_shared_gpu": 75497472,
+        "termination_reason": null,
+        "root_pid": 42776,
+        "exit_code": 1,
+        "peak_job_committed_bytes": 9965826048,
+        "all_descendants_exited": true,
+        "duration_seconds": 163.0325764999725
+      }
+    },
+    "human/trellis2-fp8/native-three-view-v1": {
+      "state": "FAILED",
+      "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\human\\trellis2-fp8\\native-three-view-v1",
+      "reason": "Official DINOv3 access and native dependencies resolved; run the pinned native FP8 three-view 1024 cascade under original 10GB limits",
+      "started_utc": "2026-10-25T02:03:24.607430+00:00",
+      "complete_candidate": true,
+      "protocol": "native_named_three_view",
+      "input_views": [
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\human-fixtures\\human-male-standard\\body-south.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-south.png",
+          "sha256": "64edf105d8819ab5d523091a2c8594cdd9bf05e01160a83d3c532df46047f6eb",
+          "role": "inference_and_evaluation",
+          "view": "south"
+        },
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\human-fixtures\\human-male-standard\\body-east.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-east.png",
+          "sha256": "e158227b70506576f923bb260fd6c2f5ec2724813db6eeb21a47fe6efbb92eeb",
+          "role": "inference_and_evaluation",
+          "view": "east"
+        },
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\human-fixtures\\human-male-standard\\body-north.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-north.png",
+          "sha256": "8c1869a52db29d2ace132acb1c8f5601bf1a88c6c772896e19fd35dde78a8543",
+          "role": "inference_and_evaluation",
+          "view": "north"
+        }
+      ],
+      "source_revision": "b0e84c0f29857a444e8bcb5b9be2ea218e96efd0",
+      "worker_sha256": "1ab11f6063d98f9d541d8459080604a9b82543c668dfa55899629a293bd2a3cd",
+      "result": {
+        "argv": [
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\envs\\trellis2-fp8\\Scripts\\python.exe",
+          "-u",
+          "-B",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\human\\trellis2-fp8\\native-three-view-v1\\code\\trellis_fp8.py",
+          "--worker",
+          "--out",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\human\\trellis2-fp8\\native-three-view-v1\\artifact"
+        ],
+        "ram_limit_bytes": 10000000000,
+        "vram_limit_bytes": 10000000000,
+        "native_job_commit_limit_bytes": 9900000000,
+        "measurement_mode": "gpu_supervised",
+        "ram_enforcement": "hard job-wide private commitment; sampled working-set sum",
+        "gpu_enforcement": "sampled process-tree dedicated usage; not hard driver quota",
+        "sample_interval_seconds": 0.1,
+        "samples": 1657,
+        "seen_pids": [
+          39720,
+          70808,
+          87400
+        ],
+        "peak_working_set_sum": 6869643264,
+        "peak_private_sum": 9386479616,
+        "peak_sampled_dedicated_gpu": 1884061696,
+        "peak_sampled_shared_gpu": 75497472,
+        "termination_reason": null,
+        "root_pid": 87400,
+        "exit_code": 3221225477,
+        "peak_job_committed_bytes": 10379902976,
+        "all_descendants_exited": true,
+        "duration_seconds": 167.9504912000266
+      }
+    },
+    "human/trellis2-fp8/bounded-three-view-v2": {
+      "state": "FAILED",
+      "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\human\\trellis2-fp8\\bounded-three-view-v2",
+      "reason": "Replace native random full-model allocation with audited mixed-FP8 empty-model weight streaming; preserve checkpoint math, all three views, seed42, full1024 cascade and 10GB limits",
+      "started_utc": "2026-10-25T02:14:31.640258+00:00",
+      "complete_candidate": true,
+      "protocol": "native_named_three_view",
+      "input_views": [
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\human-fixtures\\human-male-standard\\body-south.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-south.png",
+          "sha256": "64edf105d8819ab5d523091a2c8594cdd9bf05e01160a83d3c532df46047f6eb",
+          "role": "inference_and_evaluation",
+          "view": "south"
+        },
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\human-fixtures\\human-male-standard\\body-east.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-east.png",
+          "sha256": "e158227b70506576f923bb260fd6c2f5ec2724813db6eeb21a47fe6efbb92eeb",
+          "role": "inference_and_evaluation",
+          "view": "east"
+        },
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\human-fixtures\\human-male-standard\\body-north.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-north.png",
+          "sha256": "8c1869a52db29d2ace132acb1c8f5601bf1a88c6c772896e19fd35dde78a8543",
+          "role": "inference_and_evaluation",
+          "view": "north"
+        }
+      ],
+      "source_revision": "b0e84c0f29857a444e8bcb5b9be2ea218e96efd0",
+      "worker_sha256": "70a01e132146b981d6fcdf33a2ff017edff9570ed560732102c15bcc37e9db54",
+      "bounded_loading": true,
+      "loader_sha256": "ef629873f19b083b8b33587d25e4a985098b80a0717b77ff607b5c842cb8a39b",
+      "result": {
+        "argv": [
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\envs\\trellis2-fp8\\Scripts\\python.exe",
+          "-u",
+          "-B",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\human\\trellis2-fp8\\bounded-three-view-v2\\code\\trellis_fp8.py",
+          "--worker",
+          "--out",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\human\\trellis2-fp8\\bounded-three-view-v2\\artifact",
+          "--bounded-loading"
+        ],
+        "ram_limit_bytes": 10000000000,
+        "vram_limit_bytes": 10000000000,
+        "native_job_commit_limit_bytes": 9900000000,
+        "measurement_mode": "gpu_supervised",
+        "ram_enforcement": "hard job-wide private commitment; sampled working-set sum",
+        "gpu_enforcement": "sampled process-tree dedicated usage; not hard driver quota",
+        "sample_interval_seconds": 0.1,
+        "samples": 319,
+        "seen_pids": [
+          37452,
+          52176,
+          86860
+        ],
+        "peak_working_set_sum": 2895261696,
+        "peak_private_sum": 6079213568,
+        "peak_sampled_dedicated_gpu": 1884061696,
+        "peak_sampled_shared_gpu": 75497472,
+        "termination_reason": null,
+        "root_pid": 86860,
+        "exit_code": 1,
+        "peak_job_committed_bytes": 6079213568,
+        "all_descendants_exited": true,
+        "duration_seconds": 32.30121920001693
+      }
+    },
+    "human/trellis2-fp8/bounded-three-view-v3": {
+      "state": "FAILED",
+      "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\human\\trellis2-fp8\\bounded-three-view-v3",
+      "reason": "Recreate only the native omitted deterministic RoPE buffer with audited native formulas; keep strict learned weights, all three views, seed42, full1024 cascade and 10GB limits",
+      "started_utc": "2026-10-25T02:17:10.789028+00:00",
+      "complete_candidate": true,
+      "protocol": "native_named_three_view",
+      "input_views": [
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\human-fixtures\\human-male-standard\\body-south.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-south.png",
+          "sha256": "64edf105d8819ab5d523091a2c8594cdd9bf05e01160a83d3c532df46047f6eb",
+          "role": "inference_and_evaluation",
+          "view": "south"
+        },
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\human-fixtures\\human-male-standard\\body-east.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-east.png",
+          "sha256": "e158227b70506576f923bb260fd6c2f5ec2724813db6eeb21a47fe6efbb92eeb",
+          "role": "inference_and_evaluation",
+          "view": "east"
+        },
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\human-fixtures\\human-male-standard\\body-north.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-north.png",
+          "sha256": "8c1869a52db29d2ace132acb1c8f5601bf1a88c6c772896e19fd35dde78a8543",
+          "role": "inference_and_evaluation",
+          "view": "north"
+        }
+      ],
+      "source_revision": "b0e84c0f29857a444e8bcb5b9be2ea218e96efd0",
+      "worker_sha256": "8bb6682c640d2af250fc52448a3b755249020edc63c5f1e0d7b736121407f22c",
+      "bounded_loading": true,
+      "loader_sha256": "4d35b020af3b5c2d61c6ba0d4b8a03ff2152c3b24e88014e45aa05993e32c1bf",
+      "result": {
+        "argv": [
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\envs\\trellis2-fp8\\Scripts\\python.exe",
+          "-u",
+          "-B",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\human\\trellis2-fp8\\bounded-three-view-v3\\code\\trellis_fp8.py",
+          "--worker",
+          "--out",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\human\\trellis2-fp8\\bounded-three-view-v3\\artifact",
+          "--bounded-loading"
+        ],
+        "ram_limit_bytes": 10000000000,
+        "vram_limit_bytes": 10000000000,
+        "native_job_commit_limit_bytes": 9900000000,
+        "measurement_mode": "gpu_supervised",
+        "ram_enforcement": "hard job-wide private commitment; sampled working-set sum",
+        "gpu_enforcement": "sampled process-tree dedicated usage; not hard driver quota",
+        "sample_interval_seconds": 0.1,
+        "samples": 1694,
+        "seen_pids": [
+          6152,
+          7784,
+          13764,
+          14456,
+          15896,
+          17352,
+          24184,
+          25160,
+          26148,
+          27876,
+          29612,
+          31124,
+          33428,
+          33856,
+          34240,
+          34772,
+          38524,
+          39216,
+          39432,
+          40236,
+          41292,
+          42664,
+          43232,
+          44160,
+          44688,
+          47840,
+          48248,
+          49388,
+          49820,
+          49892,
+          50620,
+          52784,
+          56660,
+          56776,
+          60280,
+          60448,
+          61152,
+          61448,
+          61820,
+          63220,
+          66992,
+          67240,
+          68224,
+          69792,
+          70744,
+          72736,
+          74260,
+          74764,
+          76048,
+          76116,
+          76644,
+          78016,
+          78044,
+          79776,
+          83644,
+          84364,
+          86352,
+          86908,
+          87828,
+          89032,
+          90252,
+          92548,
+          92732,
+          93928,
+          94552,
+          94604,
+          94884,
+          95608,
+          96816,
+          99452,
+          101752,
+          101816,
+          101984,
+          102196,
+          104444
+        ],
+        "peak_working_set_sum": 4863848448,
+        "peak_private_sum": 9899900928,
+        "peak_sampled_dedicated_gpu": 3295457280,
+        "peak_sampled_shared_gpu": 75497472,
+        "termination_reason": null,
+        "root_pid": 93928,
+        "exit_code": 1,
+        "peak_job_committed_bytes": 9933504512,
+        "all_descendants_exited": true,
+        "duration_seconds": 171.47266490000766
+      }
+    },
+    "human/trellis2-fp8/retire-flows-three-view-v4": {
+      "state": "EXPORTED",
+      "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\human\\trellis2-fp8\\retire-flows-three-view-v4",
+      "reason": "Release finished flow weights instead of allocating redundant CPU copies; keep native sampled math, full1024 cascade, all three views and 10GB limits",
+      "started_utc": "2026-10-25T02:22:38.658075+00:00",
+      "complete_candidate": true,
+      "protocol": "native_named_three_view",
+      "input_views": [
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\human-fixtures\\human-male-standard\\body-south.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-south.png",
+          "sha256": "64edf105d8819ab5d523091a2c8594cdd9bf05e01160a83d3c532df46047f6eb",
+          "role": "inference_and_evaluation",
+          "view": "south"
+        },
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\human-fixtures\\human-male-standard\\body-east.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-east.png",
+          "sha256": "e158227b70506576f923bb260fd6c2f5ec2724813db6eeb21a47fe6efbb92eeb",
+          "role": "inference_and_evaluation",
+          "view": "east"
+        },
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\human-fixtures\\human-male-standard\\body-north.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-north.png",
+          "sha256": "8c1869a52db29d2ace132acb1c8f5601bf1a88c6c772896e19fd35dde78a8543",
+          "role": "inference_and_evaluation",
+          "view": "north"
+        }
+      ],
+      "source_revision": "b0e84c0f29857a444e8bcb5b9be2ea218e96efd0",
+      "worker_sha256": "734e64eaea9ac565133d6da46a8f9e6c45dea1b9d486fa3587af8c9d58a91e98",
+      "bounded_loading": true,
+      "retire_flows": true,
+      "loader_sha256": "4d35b020af3b5c2d61c6ba0d4b8a03ff2152c3b24e88014e45aa05993e32c1bf",
+      "result": {
+        "argv": [
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\envs\\trellis2-fp8\\Scripts\\python.exe",
+          "-u",
+          "-B",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\human\\trellis2-fp8\\retire-flows-three-view-v4\\code\\trellis_fp8.py",
+          "--worker",
+          "--out",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\human\\trellis2-fp8\\retire-flows-three-view-v4\\artifact",
+          "--bounded-loading",
+          "--retire-flows"
+        ],
+        "ram_limit_bytes": 10000000000,
+        "vram_limit_bytes": 10000000000,
+        "native_job_commit_limit_bytes": 9900000000,
+        "measurement_mode": "gpu_supervised",
+        "ram_enforcement": "hard job-wide private commitment; sampled working-set sum",
+        "gpu_enforcement": "sampled process-tree dedicated usage; not hard driver quota",
+        "sample_interval_seconds": 0.1,
+        "samples": 1235,
+        "seen_pids": [
+          57000,
+          59784,
+          65016,
+          81180
+        ],
+        "peak_working_set_sum": 4607123456,
+        "peak_private_sum": 8195502080,
+        "peak_sampled_dedicated_gpu": 3295457280,
+        "peak_sampled_shared_gpu": 75497472,
+        "termination_reason": null,
+        "root_pid": 81180,
+        "exit_code": 0,
+        "peak_job_committed_bytes": 8195502080,
+        "all_descendants_exited": true,
+        "duration_seconds": 125.5052875999827
+      }
+    },
+    "human/pixal3d/native-three-view-v1": {
+      "state": "FAILED",
+      "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\human\\pixal3d\\native-three-view-v1",
+      "reason": "Complete native MV geometry with official DINOv3 and published MV checkpoints; phase-stream residency preserves 10GB limits and native sampling settings",
+      "complete_candidate": true,
+      "started_utc": "2026-10-25T02:31:54.278745+00:00",
+      "protocol": "native_posed_three_view_estimated_cameras",
+      "input_views": [
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\human-fixtures\\human-male-standard\\body-south.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-south.png",
+          "sha256": "64edf105d8819ab5d523091a2c8594cdd9bf05e01160a83d3c532df46047f6eb",
+          "role": "inference_and_evaluation",
+          "view": "south"
+        },
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\human-fixtures\\human-male-standard\\body-east.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-east.png",
+          "sha256": "e158227b70506576f923bb260fd6c2f5ec2724813db6eeb21a47fe6efbb92eeb",
+          "role": "inference_and_evaluation",
+          "view": "east"
+        },
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\human-fixtures\\human-male-standard\\body-north.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-north.png",
+          "sha256": "8c1869a52db29d2ace132acb1c8f5601bf1a88c6c772896e19fd35dde78a8543",
+          "role": "inference_and_evaluation",
+          "view": "north"
+        }
+      ],
+      "source_revision": "f7cf38429b0bd264f1995f0f8743a88b1c728b94",
+      "code": {
+        "bounded_weights.py": "4d35b020af3b5c2d61c6ba0d4b8a03ff2152c3b24e88014e45aa05993e32c1bf",
+        "pixal_mv.py": "21bb5e74b16ff05a37736d751eaab783fff7e07636ce0a436e8b2f23a104e8ee",
+        "pixal_views.py": "00004794ba49bd55e0c0699471c52f196e0f3dd939601f89aa26d0f46d70eb18"
+      },
+      "mv_weight_revision": "b0cb2e1b794cab9aa0ac38a95d794a4d9337437f",
+      "result": {
+        "argv": [
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\envs\\pixal3d\\Scripts\\python.exe",
+          "-u",
+          "-B",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\human\\pixal3d\\native-three-view-v1\\code\\pixal_mv.py",
+          "--phase",
+          "all",
+          "--out",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\human\\pixal3d\\native-three-view-v1\\artifact"
+        ],
+        "ram_limit_bytes": 10000000000,
+        "vram_limit_bytes": 10000000000,
+        "native_job_commit_limit_bytes": 9900000000,
+        "measurement_mode": "gpu_supervised",
+        "ram_enforcement": "hard job-wide private commitment; sampled working-set sum",
+        "gpu_enforcement": "sampled process-tree dedicated usage; not hard driver quota",
+        "sample_interval_seconds": 0.1,
+        "samples": 2146,
+        "seen_pids": [
+          13888,
+          31196,
+          35900,
+          37760,
+          44164,
+          84072,
+          90900
+        ],
+        "peak_working_set_sum": 4653424640,
+        "peak_private_sum": 9893081088,
+        "peak_sampled_dedicated_gpu": 7082942464,
+        "peak_sampled_shared_gpu": 75497472,
+        "termination_reason": null,
+        "root_pid": 90900,
+        "exit_code": 4294967295,
+        "peak_job_committed_bytes": 9926557696,
+        "all_descendants_exited": true,
+        "duration_seconds": 218.5997059000074
+      }
+    },
+    "human/pixal3d/retire-dino-three-view-v2": {
+      "state": "FAILED",
+      "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\human\\pixal3d\\retire-dino-three-view-v2",
+      "reason": "Retire completed DINO weights before native NAF projection; unchanged three-view features and native1024 geometry settings",
+      "complete_candidate": true,
+      "started_utc": "2026-10-25T02:37:16.689130+00:00",
+      "protocol": "native_posed_three_view_estimated_cameras",
+      "input_views": [
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\human-fixtures\\human-male-standard\\body-south.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-south.png",
+          "sha256": "64edf105d8819ab5d523091a2c8594cdd9bf05e01160a83d3c532df46047f6eb",
+          "role": "inference_and_evaluation",
+          "view": "south"
+        },
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\human-fixtures\\human-male-standard\\body-east.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-east.png",
+          "sha256": "e158227b70506576f923bb260fd6c2f5ec2724813db6eeb21a47fe6efbb92eeb",
+          "role": "inference_and_evaluation",
+          "view": "east"
+        },
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\human-fixtures\\human-male-standard\\body-north.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-north.png",
+          "sha256": "8c1869a52db29d2ace132acb1c8f5601bf1a88c6c772896e19fd35dde78a8543",
+          "role": "inference_and_evaluation",
+          "view": "north"
+        }
+      ],
+      "source_revision": "f7cf38429b0bd264f1995f0f8743a88b1c728b94",
+      "code": {
+        "bounded_weights.py": "4d35b020af3b5c2d61c6ba0d4b8a03ff2152c3b24e88014e45aa05993e32c1bf",
+        "pixal_mv.py": "31a730e0990c7c5c24f856e6230eca80b8d0210e3d3cd5571da8c60d95a554db",
+        "pixal_views.py": "00004794ba49bd55e0c0699471c52f196e0f3dd939601f89aa26d0f46d70eb18"
+      },
+      "mv_weight_revision": "b0cb2e1b794cab9aa0ac38a95d794a4d9337437f",
+      "result": {
+        "argv": [
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\envs\\pixal3d\\Scripts\\python.exe",
+          "-u",
+          "-B",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\human\\pixal3d\\retire-dino-three-view-v2\\code\\pixal_mv.py",
+          "--phase",
+          "all",
+          "--out",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\human\\pixal3d\\retire-dino-three-view-v2\\artifact"
+        ],
+        "ram_limit_bytes": 10000000000,
+        "vram_limit_bytes": 10000000000,
+        "native_job_commit_limit_bytes": 9900000000,
+        "measurement_mode": "gpu_supervised",
+        "ram_enforcement": "hard job-wide private commitment; sampled working-set sum",
+        "gpu_enforcement": "sampled process-tree dedicated usage; not hard driver quota",
+        "sample_interval_seconds": 0.1,
+        "samples": 729,
+        "seen_pids": [
+          30928,
+          33784,
+          54124,
+          73412,
+          80336,
+          98592,
+          99420
+        ],
+        "peak_working_set_sum": 4652937216,
+        "peak_private_sum": 9517535232,
+        "peak_sampled_dedicated_gpu": 3654070272,
+        "peak_sampled_shared_gpu": 75497472,
+        "termination_reason": null,
+        "root_pid": 30928,
+        "exit_code": 1,
+        "peak_job_committed_bytes": 9517535232,
+        "all_descendants_exited": true,
+        "duration_seconds": 74.25622719997773
+      }
+    },
+    "human/pixal3d/cuda-naf-three-view-v3": {
+      "state": "FAILED",
+      "invalid_configuration": "Adapter upsample coordinates used round against63 instead of native truncate against64. Corrected in v4; original failed HR NAF allocation is preserved and independent of point count.",
+      "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\human\\pixal3d\\cuda-naf-three-view-v3",
+      "reason": "Bind NAF to actual pipeline cuda device after DINO retirement; preserve native three-view forward, precision and1024 settings",
+      "complete_candidate": true,
+      "started_utc": "2026-10-25T02:39:15.863681+00:00",
+      "protocol": "native_posed_three_view_estimated_cameras",
+      "input_views": [
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\human-fixtures\\human-male-standard\\body-south.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-south.png",
+          "sha256": "64edf105d8819ab5d523091a2c8594cdd9bf05e01160a83d3c532df46047f6eb",
+          "role": "inference_and_evaluation",
+          "view": "south"
+        },
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\human-fixtures\\human-male-standard\\body-east.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-east.png",
+          "sha256": "e158227b70506576f923bb260fd6c2f5ec2724813db6eeb21a47fe6efbb92eeb",
+          "role": "inference_and_evaluation",
+          "view": "east"
+        },
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\human-fixtures\\human-male-standard\\body-north.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-north.png",
+          "sha256": "8c1869a52db29d2ace132acb1c8f5601bf1a88c6c772896e19fd35dde78a8543",
+          "role": "inference_and_evaluation",
+          "view": "north"
+        }
+      ],
+      "source_revision": "f7cf38429b0bd264f1995f0f8743a88b1c728b94",
+      "code": {
+        "bounded_weights.py": "4d35b020af3b5c2d61c6ba0d4b8a03ff2152c3b24e88014e45aa05993e32c1bf",
+        "pixal_mv.py": "9f7df88b3e8976cbb9b789028837785b4fb245b168b4c469b3ba0cb5f02420b9",
+        "pixal_views.py": "00004794ba49bd55e0c0699471c52f196e0f3dd939601f89aa26d0f46d70eb18"
+      },
+      "mv_weight_revision": "b0cb2e1b794cab9aa0ac38a95d794a4d9337437f",
+      "result": {
+        "argv": [
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\envs\\pixal3d\\Scripts\\python.exe",
+          "-u",
+          "-B",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\human\\pixal3d\\cuda-naf-three-view-v3\\code\\pixal_mv.py",
+          "--phase",
+          "all",
+          "--out",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\human\\pixal3d\\cuda-naf-three-view-v3\\artifact"
+        ],
+        "ram_limit_bytes": 10000000000,
+        "vram_limit_bytes": 10000000000,
+        "native_job_commit_limit_bytes": 9900000000,
+        "measurement_mode": "gpu_supervised",
+        "ram_enforcement": "hard job-wide private commitment; sampled working-set sum",
+        "gpu_enforcement": "sampled process-tree dedicated usage; not hard driver quota",
+        "sample_interval_seconds": 0.1,
+        "samples": 1704,
+        "seen_pids": [
+          10740,
+          15600,
+          23628,
+          24016,
+          30044,
+          32196,
+          34968,
+          36932,
+          38916,
+          43468,
+          43628,
+          43804,
+          55840,
+          60916,
+          62520,
+          62872,
+          69536,
+          71708,
+          73892,
+          82324,
+          86380,
+          87956,
+          88092,
+          91132,
+          93200,
+          94948,
+          102680,
+          103016,
+          103488,
+          104400
+        ],
+        "peak_working_set_sum": 4738469888,
+        "peak_private_sum": 9707671552,
+        "peak_sampled_dedicated_gpu": 7527542784,
+        "peak_sampled_shared_gpu": 75497472,
+        "termination_reason": null,
+        "root_pid": 104400,
+        "exit_code": 1,
+        "peak_job_committed_bytes": 9958371328,
+        "all_descendants_exited": true,
+        "duration_seconds": 173.560371199972
+      }
+    },
+    "human/pixal3d/sparse-projection-three-view-v4": {
+      "state": "FAILED",
+      "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\human\\pixal3d\\sparse-projection-three-view-v4",
+      "reason": "Select identical sparse points before native pointwise projection with native CUDA equivalence audit; correct coordinate quantization to pinned native formula",
+      "complete_candidate": true,
+      "started_utc": "2026-10-25T02:43:53.389556+00:00",
+      "protocol": "native_posed_three_view_estimated_cameras",
+      "input_views": [
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\human-fixtures\\human-male-standard\\body-south.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-south.png",
+          "sha256": "64edf105d8819ab5d523091a2c8594cdd9bf05e01160a83d3c532df46047f6eb",
+          "role": "inference_and_evaluation",
+          "view": "south"
+        },
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\human-fixtures\\human-male-standard\\body-east.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-east.png",
+          "sha256": "e158227b70506576f923bb260fd6c2f5ec2724813db6eeb21a47fe6efbb92eeb",
+          "role": "inference_and_evaluation",
+          "view": "east"
+        },
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\human-fixtures\\human-male-standard\\body-north.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-north.png",
+          "sha256": "8c1869a52db29d2ace132acb1c8f5601bf1a88c6c772896e19fd35dde78a8543",
+          "role": "inference_and_evaluation",
+          "view": "north"
+        }
+      ],
+      "source_revision": "f7cf38429b0bd264f1995f0f8743a88b1c728b94",
+      "code": {
+        "bounded_pixal_projection.py": "023d6c621599d493433fad598199795443bb98a0381caec880741670e801bb69",
+        "bounded_weights.py": "4d35b020af3b5c2d61c6ba0d4b8a03ff2152c3b24e88014e45aa05993e32c1bf",
+        "pixal_mv.py": "61b1ac0e3ea1795136841e03ca83ad95e066eac82b9798c3f8d6835e2c7bdaba",
+        "pixal_views.py": "00004794ba49bd55e0c0699471c52f196e0f3dd939601f89aa26d0f46d70eb18"
+      },
+      "mv_weight_revision": "b0cb2e1b794cab9aa0ac38a95d794a4d9337437f",
+      "result": {
+        "argv": [
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\envs\\pixal3d\\Scripts\\python.exe",
+          "-u",
+          "-B",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\human\\pixal3d\\sparse-projection-three-view-v4\\code\\pixal_mv.py",
+          "--phase",
+          "all",
+          "--out",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\human\\pixal3d\\sparse-projection-three-view-v4\\artifact"
+        ],
+        "ram_limit_bytes": 10000000000,
+        "vram_limit_bytes": 10000000000,
+        "native_job_commit_limit_bytes": 9900000000,
+        "measurement_mode": "gpu_supervised",
+        "ram_enforcement": "hard job-wide private commitment; sampled working-set sum",
+        "gpu_enforcement": "sampled process-tree dedicated usage; not hard driver quota",
+        "sample_interval_seconds": 0.1,
+        "samples": 2347,
+        "seen_pids": [
+          21176,
+          28172,
+          28784,
+          30884,
+          31528,
+          38004,
+          63892,
+          65328,
+          71232,
+          80456,
+          84592,
+          91572,
+          94788,
+          102744
+        ],
+        "peak_working_set_sum": 4721688576,
+        "peak_private_sum": 9842548736,
+        "peak_sampled_dedicated_gpu": 6223101952,
+        "peak_sampled_shared_gpu": 75497472,
+        "termination_reason": null,
+        "root_pid": 65328,
+        "exit_code": 4294967295,
+        "peak_job_committed_bytes": 9919520768,
+        "all_descendants_exited": true,
+        "duration_seconds": 239.0604447000078
+      }
+    },
+    "human/reconviagen-v05/native-full-hybrid-v5": {
+      "state": "FAILED",
+      "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\human\\reconviagen-v05\\native-full-hybrid-v5",
+      "reason": "Complete the published mesh-conditioned1024 cascade with all three native adaptive-guidance views and original BF16 weights, reusing the exact reviewed coarse mesh",
+      "complete_candidate": true,
+      "started_utc": "2026-10-25T02:50:07.469669+00:00",
+      "protocol": "native_three_view_full_mesh_hybrid1024_cascade",
+      "input_views": [
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\human-fixtures\\human-male-standard\\body-south.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-south.png",
+          "sha256": "64edf105d8819ab5d523091a2c8594cdd9bf05e01160a83d3c532df46047f6eb",
+          "role": "inference_and_evaluation",
+          "view": "south"
+        },
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\human-fixtures\\human-male-standard\\body-east.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-east.png",
+          "sha256": "e158227b70506576f923bb260fd6c2f5ec2724813db6eeb21a47fe6efbb92eeb",
+          "role": "inference_and_evaluation",
+          "view": "east"
+        },
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\human-fixtures\\human-male-standard\\body-north.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-north.png",
+          "sha256": "8c1869a52db29d2ace132acb1c8f5601bf1a88c6c772896e19fd35dde78a8543",
+          "role": "inference_and_evaluation",
+          "view": "north"
+        }
+      ],
+      "source_revision": "19a902f54edb52194bc78dbea37d60278a2cddbe",
+      "code": {
+        "bounded_weights.py": "4d35b020af3b5c2d61c6ba0d4b8a03ff2152c3b24e88014e45aa05993e32c1bf",
+        "recon_hybrid.py": "47dfef9c4295b8fae752304dd1d671e44bcbcb8e215e9f91677fbd3859ac885d"
+      },
+      "geometry_asset_revision": "af44b45f2e35a493886929c6d786e563ec68364d",
+      "geometry_assets": {
+        "ckpts/shape_dec_next_dc_f16c32_fp16.json": {
+          "path": "ckpts\\shape_dec_next_dc_f16c32_fp16.json",
+          "bytes": 678,
+          "sha256": "5f1b856dffce79466fb18f5f0eefc08f08c673b24b3c05b20359c0b6d318a209"
+        },
+        "ckpts/shape_dec_next_dc_f16c32_fp16.safetensors": {
+          "path": "ckpts\\shape_dec_next_dc_f16c32_fp16.safetensors",
+          "bytes": 948490494,
+          "sha256": "e3b718d3e43e4f8780e9a24ac6fff231811a67e3b058e336e10fe654c911d581"
+        },
+        "ckpts/slat_flow_img2shape_dit_1_3B_1024_bf16.json": {
+          "path": "ckpts\\slat_flow_img2shape_dit_1_3B_1024_bf16.json",
+          "bytes": 458,
+          "sha256": "7ebd6d367393f52fee9e92c2b3d727a9026a338549c6a6fa84c7ea122140ffdd"
+        },
+        "ckpts/slat_flow_img2shape_dit_1_3B_1024_bf16.safetensors": {
+          "path": "ckpts\\slat_flow_img2shape_dit_1_3B_1024_bf16.safetensors",
+          "bytes": 2584574424,
+          "sha256": "07cd0596f634c5adc1890023d16023afc5eed02fb84b22bb23aff5bf0030fbbd"
+        },
+        "ckpts/slat_flow_img2shape_dit_1_3B_512_bf16.json": {
+          "path": "ckpts\\slat_flow_img2shape_dit_1_3B_512_bf16.json",
+          "bytes": 458,
+          "sha256": "ddbd7a1d34ce9a8e7af2f6ef9ae686d9ab49f69e62dacb98d8409b511cdbd5e2"
+        },
+        "ckpts/slat_flow_img2shape_dit_1_3B_512_bf16.safetensors": {
+          "path": "ckpts\\slat_flow_img2shape_dit_1_3B_512_bf16.safetensors",
+          "bytes": 2584574424,
+          "sha256": "ec5e0917ef9b7e25ad51dffc7d19687a42019871f94239f2fa7f86264c55b70f"
+        },
+        "pipeline.json": {
+          "path": "pipeline.json",
+          "bytes": 4186,
+          "sha256": "222c359ab1ed9bc6735a640a34f95d47f8681b9bc4aaa101bfb80274676253c6"
+        }
+      },
+      "continuation": {
+        "attempt": "human/reconviagen-v05/surface-weights-decode-v4",
+        "mesh_sha256": "d68e075e1334f5ff31878b89b1a7b883b245d40009c9c045e708d0c69de0c47a",
+        "mesh_path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\human\\reconviagen-v05\\surface-weights-decode-v4\\artifact\\mesh.glb"
+      },
+      "result": {
+        "argv": [
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\envs\\reconviagen-v05\\Scripts\\python.exe",
+          "-u",
+          "-B",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\human\\reconviagen-v05\\native-full-hybrid-v5\\code\\recon_hybrid.py",
+          "--phase",
+          "all",
+          "--out",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\human\\reconviagen-v05\\native-full-hybrid-v5\\artifact"
+        ],
+        "ram_limit_bytes": 10000000000,
+        "vram_limit_bytes": 10000000000,
+        "native_job_commit_limit_bytes": 9900000000,
+        "measurement_mode": "gpu_supervised",
+        "ram_enforcement": "hard job-wide private commitment; sampled working-set sum",
+        "gpu_enforcement": "sampled process-tree dedicated usage; not hard driver quota",
+        "sample_interval_seconds": 0.1,
+        "samples": 3582,
+        "seen_pids": [
+          7900,
+          22936,
+          26692,
+          31412,
+          31572,
+          44812,
+          45592,
+          65440,
+          69080,
+          77100,
+          78308,
+          84620,
+          87224,
+          92496,
+          92932,
+          93508
+        ],
+        "peak_working_set_sum": 2795098112,
+        "peak_private_sum": 9899270144,
+        "peak_sampled_dedicated_gpu": 6411845632,
+        "peak_sampled_shared_gpu": 75497472,
+        "termination_reason": null,
+        "root_pid": 92932,
+        "exit_code": 1,
+        "peak_job_committed_bytes": 9956855808,
+        "all_descendants_exited": true,
+        "duration_seconds": 364.72138090000954
+      }
+    },
+    "human/reconviagen-v05/release-decoder-hybrid-v6": {
+      "state": "EXPORTED",
+      "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\human\\reconviagen-v05\\release-decoder-hybrid-v6",
+      "reason": "Release completed decoder and unused subdivision caches before unchanged native hole filling; resume exact saved hybrid latent",
+      "complete_candidate": true,
+      "started_utc": "2026-10-25T02:57:57.995515+00:00",
+      "protocol": "native_three_view_full_mesh_hybrid1024_cascade",
+      "input_views": [
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\human-fixtures\\human-male-standard\\body-south.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-south.png",
+          "sha256": "64edf105d8819ab5d523091a2c8594cdd9bf05e01160a83d3c532df46047f6eb",
+          "role": "inference_and_evaluation",
+          "view": "south"
+        },
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\human-fixtures\\human-male-standard\\body-east.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-east.png",
+          "sha256": "e158227b70506576f923bb260fd6c2f5ec2724813db6eeb21a47fe6efbb92eeb",
+          "role": "inference_and_evaluation",
+          "view": "east"
+        },
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\human-fixtures\\human-male-standard\\body-north.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-north.png",
+          "sha256": "8c1869a52db29d2ace132acb1c8f5601bf1a88c6c772896e19fd35dde78a8543",
+          "role": "inference_and_evaluation",
+          "view": "north"
+        }
+      ],
+      "source_revision": "19a902f54edb52194bc78dbea37d60278a2cddbe",
+      "code": {
+        "bounded_weights.py": "4d35b020af3b5c2d61c6ba0d4b8a03ff2152c3b24e88014e45aa05993e32c1bf",
+        "recon_hybrid.py": "709ab7eab303c33cda9e913294b34d06fab6d93ebf49320e8ac83da9c78a2fd4"
+      },
+      "geometry_asset_revision": "af44b45f2e35a493886929c6d786e563ec68364d",
+      "geometry_assets": {
+        "ckpts/shape_dec_next_dc_f16c32_fp16.json": {
+          "path": "ckpts\\shape_dec_next_dc_f16c32_fp16.json",
+          "bytes": 678,
+          "sha256": "5f1b856dffce79466fb18f5f0eefc08f08c673b24b3c05b20359c0b6d318a209"
+        },
+        "ckpts/shape_dec_next_dc_f16c32_fp16.safetensors": {
+          "path": "ckpts\\shape_dec_next_dc_f16c32_fp16.safetensors",
+          "bytes": 948490494,
+          "sha256": "e3b718d3e43e4f8780e9a24ac6fff231811a67e3b058e336e10fe654c911d581"
+        },
+        "ckpts/slat_flow_img2shape_dit_1_3B_1024_bf16.json": {
+          "path": "ckpts\\slat_flow_img2shape_dit_1_3B_1024_bf16.json",
+          "bytes": 458,
+          "sha256": "7ebd6d367393f52fee9e92c2b3d727a9026a338549c6a6fa84c7ea122140ffdd"
+        },
+        "ckpts/slat_flow_img2shape_dit_1_3B_1024_bf16.safetensors": {
+          "path": "ckpts\\slat_flow_img2shape_dit_1_3B_1024_bf16.safetensors",
+          "bytes": 2584574424,
+          "sha256": "07cd0596f634c5adc1890023d16023afc5eed02fb84b22bb23aff5bf0030fbbd"
+        },
+        "ckpts/slat_flow_img2shape_dit_1_3B_512_bf16.json": {
+          "path": "ckpts\\slat_flow_img2shape_dit_1_3B_512_bf16.json",
+          "bytes": 458,
+          "sha256": "ddbd7a1d34ce9a8e7af2f6ef9ae686d9ab49f69e62dacb98d8409b511cdbd5e2"
+        },
+        "ckpts/slat_flow_img2shape_dit_1_3B_512_bf16.safetensors": {
+          "path": "ckpts\\slat_flow_img2shape_dit_1_3B_512_bf16.safetensors",
+          "bytes": 2584574424,
+          "sha256": "ec5e0917ef9b7e25ad51dffc7d19687a42019871f94239f2fa7f86264c55b70f"
+        },
+        "pipeline.json": {
+          "path": "pipeline.json",
+          "bytes": 4186,
+          "sha256": "222c359ab1ed9bc6735a640a34f95d47f8681b9bc4aaa101bfb80274676253c6"
+        }
+      },
+      "continuation": {
+        "attempt": "human/reconviagen-v05/native-full-hybrid-v5",
+        "latent_sha256": "8188d5be11e43cd0db31c4ba7d0625ac358404ae94c537b1f28e1b4913f6b055"
+      },
+      "result": {
+        "argv": [
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\envs\\reconviagen-v05\\Scripts\\python.exe",
+          "-u",
+          "-B",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\human\\reconviagen-v05\\release-decoder-hybrid-v6\\code\\recon_hybrid.py",
+          "--phase",
+          "all",
+          "--out",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\human\\reconviagen-v05\\release-decoder-hybrid-v6\\artifact",
+          "--resume-latent",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\human\\reconviagen-v05\\native-full-hybrid-v5\\artifact\\structured-latent.pt"
+        ],
+        "ram_limit_bytes": 10000000000,
+        "vram_limit_bytes": 10000000000,
+        "native_job_commit_limit_bytes": 9900000000,
+        "measurement_mode": "gpu_supervised",
+        "ram_enforcement": "hard job-wide private commitment; sampled working-set sum",
+        "gpu_enforcement": "sampled process-tree dedicated usage; not hard driver quota",
+        "sample_interval_seconds": 0.1,
+        "samples": 259,
+        "seen_pids": [
+          39036,
+          49692,
+          58660,
+          98984,
+          102364
+        ],
+        "peak_working_set_sum": 3075764224,
+        "peak_private_sum": 9502175232,
+        "peak_sampled_dedicated_gpu": 5644283904,
+        "peak_sampled_shared_gpu": 75497472,
+        "termination_reason": null,
+        "root_pid": 58660,
+        "exit_code": 0,
+        "peak_job_committed_bytes": 9958174720,
+        "all_descendants_exited": true,
+        "duration_seconds": 26.37423099996522
+      }
+    },
+    "human/pixal3d/release-decoder-three-view-v5": {
+      "state": "FAILED",
+      "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\human\\pixal3d\\release-decoder-three-view-v5",
+      "reason": "Release finished decoder and unused subdivision caches before native hole filling; resume the exact hash-bound native MV latent without new sampling",
+      "complete_candidate": true,
+      "started_utc": "2026-10-25T02:59:07.980287+00:00",
+      "protocol": "native_posed_three_view_estimated_cameras",
+      "input_views": [
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\human-fixtures\\human-male-standard\\body-south.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-south.png",
+          "sha256": "64edf105d8819ab5d523091a2c8594cdd9bf05e01160a83d3c532df46047f6eb",
+          "role": "inference_and_evaluation",
+          "view": "south"
+        },
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\human-fixtures\\human-male-standard\\body-east.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-east.png",
+          "sha256": "e158227b70506576f923bb260fd6c2f5ec2724813db6eeb21a47fe6efbb92eeb",
+          "role": "inference_and_evaluation",
+          "view": "east"
+        },
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\human-fixtures\\human-male-standard\\body-north.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-north.png",
+          "sha256": "8c1869a52db29d2ace132acb1c8f5601bf1a88c6c772896e19fd35dde78a8543",
+          "role": "inference_and_evaluation",
+          "view": "north"
+        }
+      ],
+      "source_revision": "f7cf38429b0bd264f1995f0f8743a88b1c728b94",
+      "code": {
+        "bounded_pixal_projection.py": "023d6c621599d493433fad598199795443bb98a0381caec880741670e801bb69",
+        "bounded_weights.py": "4d35b020af3b5c2d61c6ba0d4b8a03ff2152c3b24e88014e45aa05993e32c1bf",
+        "pixal_mv.py": "32369bf24ad50ce3b733fb860145b4456342ffedc550323b8cab6fe6f93dede5",
+        "pixal_views.py": "00004794ba49bd55e0c0699471c52f196e0f3dd939601f89aa26d0f46d70eb18"
+      },
+      "mv_weight_revision": "b0cb2e1b794cab9aa0ac38a95d794a4d9337437f",
+      "continuation": {
+        "attempt": "human/pixal3d/sparse-projection-three-view-v4",
+        "latent_sha256": "ac1caf1660e70d85aabfe084108ab16fa6dd342acd7f7a4592ccb94b9fd7001a"
+      },
+      "result": {
+        "argv": [
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\envs\\pixal3d\\Scripts\\python.exe",
+          "-u",
+          "-B",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\human\\pixal3d\\release-decoder-three-view-v5\\code\\pixal_mv.py",
+          "--phase",
+          "all",
+          "--out",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\human\\pixal3d\\release-decoder-three-view-v5\\artifact",
+          "--resume-latent",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\human\\pixal3d\\sparse-projection-three-view-v4\\artifact\\structured-latent.pt"
+        ],
+        "ram_limit_bytes": 10000000000,
+        "vram_limit_bytes": 10000000000,
+        "native_job_commit_limit_bytes": 9900000000,
+        "measurement_mode": "gpu_supervised",
+        "ram_enforcement": "hard job-wide private commitment; sampled working-set sum",
+        "gpu_enforcement": "sampled process-tree dedicated usage; not hard driver quota",
+        "sample_interval_seconds": 0.1,
+        "samples": 301,
+        "seen_pids": [
+          41664,
+          49084,
+          61276,
+          62736,
+          67612,
+          85904
+        ],
+        "peak_working_set_sum": 2089402368,
+        "peak_private_sum": 9899999232,
+        "peak_sampled_dedicated_gpu": 6309085184,
+        "peak_sampled_shared_gpu": 75497472,
+        "termination_reason": null,
+        "root_pid": 61276,
+        "exit_code": 1,
+        "peak_job_committed_bytes": 9933553664,
+        "all_descendants_exited": true,
+        "duration_seconds": 30.6798165999935
+      }
+    },
+    "human/pixal3d/retire-cpu-offload-three-view-v6": {
+      "state": "EXPORTED",
+      "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\human\\pixal3d\\retire-cpu-offload-three-view-v6",
+      "reason": "Discard finished decoder weights at native final cpu offload instead of allocating an unused CPU copy; unchanged saved native MV latent and final hole fill",
+      "complete_candidate": true,
+      "started_utc": "2026-10-25T03:00:25.509533+00:00",
+      "protocol": "native_posed_three_view_estimated_cameras",
+      "input_views": [
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\human-fixtures\\human-male-standard\\body-south.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-south.png",
+          "sha256": "64edf105d8819ab5d523091a2c8594cdd9bf05e01160a83d3c532df46047f6eb",
+          "role": "inference_and_evaluation",
+          "view": "south"
+        },
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\human-fixtures\\human-male-standard\\body-east.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-east.png",
+          "sha256": "e158227b70506576f923bb260fd6c2f5ec2724813db6eeb21a47fe6efbb92eeb",
+          "role": "inference_and_evaluation",
+          "view": "east"
+        },
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\human-fixtures\\human-male-standard\\body-north.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-north.png",
+          "sha256": "8c1869a52db29d2ace132acb1c8f5601bf1a88c6c772896e19fd35dde78a8543",
+          "role": "inference_and_evaluation",
+          "view": "north"
+        }
+      ],
+      "source_revision": "f7cf38429b0bd264f1995f0f8743a88b1c728b94",
+      "code": {
+        "bounded_pixal_projection.py": "023d6c621599d493433fad598199795443bb98a0381caec880741670e801bb69",
+        "bounded_weights.py": "4d35b020af3b5c2d61c6ba0d4b8a03ff2152c3b24e88014e45aa05993e32c1bf",
+        "pixal_mv.py": "15f69e7cb9b02007ad21b2b82bff45d0ed9ba0397a816f6653a6ddcc6f81e01d",
+        "pixal_views.py": "00004794ba49bd55e0c0699471c52f196e0f3dd939601f89aa26d0f46d70eb18"
+      },
+      "mv_weight_revision": "b0cb2e1b794cab9aa0ac38a95d794a4d9337437f",
+      "continuation": {
+        "attempt": "human/pixal3d/sparse-projection-three-view-v4",
+        "latent_sha256": "ac1caf1660e70d85aabfe084108ab16fa6dd342acd7f7a4592ccb94b9fd7001a"
+      },
+      "result": {
+        "argv": [
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\envs\\pixal3d\\Scripts\\python.exe",
+          "-u",
+          "-B",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\human\\pixal3d\\retire-cpu-offload-three-view-v6\\code\\pixal_mv.py",
+          "--phase",
+          "all",
+          "--out",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\human\\pixal3d\\retire-cpu-offload-three-view-v6\\artifact",
+          "--resume-latent",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\human\\pixal3d\\sparse-projection-three-view-v4\\artifact\\structured-latent.pt"
+        ],
+        "ram_limit_bytes": 10000000000,
+        "vram_limit_bytes": 10000000000,
+        "native_job_commit_limit_bytes": 9900000000,
+        "measurement_mode": "gpu_supervised",
+        "ram_enforcement": "hard job-wide private commitment; sampled working-set sum",
+        "gpu_enforcement": "sampled process-tree dedicated usage; not hard driver quota",
+        "sample_interval_seconds": 0.1,
+        "samples": 313,
+        "seen_pids": [
+          34820,
+          36012,
+          37404,
+          52100,
+          54688,
+          69664
+        ],
+        "peak_working_set_sum": 2270031872,
+        "peak_private_sum": 9517572096,
+        "peak_sampled_dedicated_gpu": 6309085184,
+        "peak_sampled_shared_gpu": 75497472,
+        "termination_reason": null,
+        "root_pid": 54688,
+        "exit_code": 0,
+        "peak_job_committed_bytes": 9920876544,
+        "all_descendants_exited": true,
+        "duration_seconds": 31.9049737000023
+      }
+    },
+    "dromad/reconviagen-v05/native-three-view-coarse-dromad-v6": {
+      "state": "INTERMEDIATE_EXPORTED",
+      "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\dromad\\reconviagen-v05\\native-three-view-coarse-dromad-v6",
+      "reason": "B10 species challenge: full ReconViaGen human82 versus TripoSG79; native joint three-view Dromad coarse phase for the full hybrid under unchanged resource limits",
+      "started_utc": "2026-10-25T03:05:01.637809+00:00",
+      "protocol": "native_multi_image_coarse_intermediate",
+      "complete_candidate": false,
+      "input_views": [
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\dromad\\male\\standard\\body-south.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\dromad\\body-south.png",
+          "sha256": "9f8b95acc07b3ddb54f25d203598dd0a96965ce77c88c5cd5208b41d76e36100",
+          "role": "inference_and_evaluation",
+          "view": "south"
+        },
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\dromad\\male\\standard\\body-east.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\dromad\\body-east.png",
+          "sha256": "38d0d16cd3062e8d4f6b0fce2a8bb8c499ac9f848833ed00db75a2f38d9bd275",
+          "role": "inference_and_evaluation",
+          "view": "east"
+        },
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\dromad\\male\\standard\\body-north.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\dromad\\body-north.png",
+          "sha256": "f22205e79566337e2c20529ef43c1ebbd820664c53fb3e0dcccbfb496b6a0df1",
+          "role": "inference_and_evaluation",
+          "view": "north"
+        }
+      ],
+      "source_revision": "19a902f54edb52194bc78dbea37d60278a2cddbe",
+      "code": {
+        "bounded_flexicubes.py": "3e2193d97533b58513a73d4208d8f2117b73528c14d89ae2046a6c9d3c24d3aa",
+        "bounded_weights.py": "4d35b020af3b5c2d61c6ba0d4b8a03ff2152c3b24e88014e45aa05993e32c1bf",
+        "recon_coarse.py": "ed42706afa18f546413d5b53cad0f95f0b7c578ae273b32271a64eb3eea697b7"
+      },
+      "result": {
+        "argv": [
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\envs\\reconviagen-v05\\Scripts\\python.exe",
+          "-u",
+          "-B",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\dromad\\reconviagen-v05\\native-three-view-coarse-dromad-v6\\code\\recon_coarse.py",
+          "--phase",
+          "all",
+          "--out",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\dromad\\reconviagen-v05\\native-three-view-coarse-dromad-v6\\artifact"
+        ],
+        "ram_limit_bytes": 10000000000,
+        "vram_limit_bytes": 10000000000,
+        "native_job_commit_limit_bytes": 9900000000,
+        "measurement_mode": "gpu_supervised",
+        "ram_enforcement": "hard job-wide private commitment; sampled working-set sum",
+        "gpu_enforcement": "sampled process-tree dedicated usage; not hard driver quota",
+        "sample_interval_seconds": 0.1,
+        "samples": 2027,
+        "seen_pids": [
+          27620,
+          41292,
+          46188,
+          53712,
+          58428,
+          61452,
+          66964,
+          78196,
+          81888,
+          83992,
+          86488,
+          90152,
+          90256,
+          91880
+        ],
+        "peak_working_set_sum": 2639056896,
+        "peak_private_sum": 9870249984,
+        "peak_sampled_dedicated_gpu": 7395426304,
+        "peak_sampled_shared_gpu": 75497472,
+        "termination_reason": null,
+        "root_pid": 27620,
+        "exit_code": 0,
+        "peak_job_committed_bytes": 9954635776,
+        "all_descendants_exited": true,
+        "duration_seconds": 206.34513440000592
+      }
+    },
+    "dromad/reconviagen-v05/native-full-hybrid-dromad-v7": {
+      "state": "EXPORTED",
+      "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\dromad\\reconviagen-v05\\native-full-hybrid-dromad-v7",
+      "reason": "Complete the B10 Dromad native three-view1024 hybrid challenge from the exact measured coarse mesh; same full native weights and resource limits as human",
+      "complete_candidate": true,
+      "started_utc": "2026-10-25T03:11:18.193403+00:00",
+      "protocol": "native_three_view_full_mesh_hybrid1024_cascade",
+      "input_views": [
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\dromad\\male\\standard\\body-south.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\dromad\\body-south.png",
+          "sha256": "9f8b95acc07b3ddb54f25d203598dd0a96965ce77c88c5cd5208b41d76e36100",
+          "role": "inference_and_evaluation",
+          "view": "south"
+        },
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\dromad\\male\\standard\\body-east.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\dromad\\body-east.png",
+          "sha256": "38d0d16cd3062e8d4f6b0fce2a8bb8c499ac9f848833ed00db75a2f38d9bd275",
+          "role": "inference_and_evaluation",
+          "view": "east"
+        },
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\dromad\\male\\standard\\body-north.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\dromad\\body-north.png",
+          "sha256": "f22205e79566337e2c20529ef43c1ebbd820664c53fb3e0dcccbfb496b6a0df1",
+          "role": "inference_and_evaluation",
+          "view": "north"
+        }
+      ],
+      "source_revision": "19a902f54edb52194bc78dbea37d60278a2cddbe",
+      "code": {
+        "bounded_weights.py": "4d35b020af3b5c2d61c6ba0d4b8a03ff2152c3b24e88014e45aa05993e32c1bf",
+        "recon_hybrid.py": "12e8b1c2ded5502d9248499933493d9afb608def0e031bf62ee166b923b219cc"
+      },
+      "geometry_asset_revision": "af44b45f2e35a493886929c6d786e563ec68364d",
+      "geometry_assets": {
+        "ckpts/shape_dec_next_dc_f16c32_fp16.json": {
+          "path": "ckpts\\shape_dec_next_dc_f16c32_fp16.json",
+          "bytes": 678,
+          "sha256": "5f1b856dffce79466fb18f5f0eefc08f08c673b24b3c05b20359c0b6d318a209"
+        },
+        "ckpts/shape_dec_next_dc_f16c32_fp16.safetensors": {
+          "path": "ckpts\\shape_dec_next_dc_f16c32_fp16.safetensors",
+          "bytes": 948490494,
+          "sha256": "e3b718d3e43e4f8780e9a24ac6fff231811a67e3b058e336e10fe654c911d581"
+        },
+        "ckpts/slat_flow_img2shape_dit_1_3B_1024_bf16.json": {
+          "path": "ckpts\\slat_flow_img2shape_dit_1_3B_1024_bf16.json",
+          "bytes": 458,
+          "sha256": "7ebd6d367393f52fee9e92c2b3d727a9026a338549c6a6fa84c7ea122140ffdd"
+        },
+        "ckpts/slat_flow_img2shape_dit_1_3B_1024_bf16.safetensors": {
+          "path": "ckpts\\slat_flow_img2shape_dit_1_3B_1024_bf16.safetensors",
+          "bytes": 2584574424,
+          "sha256": "07cd0596f634c5adc1890023d16023afc5eed02fb84b22bb23aff5bf0030fbbd"
+        },
+        "ckpts/slat_flow_img2shape_dit_1_3B_512_bf16.json": {
+          "path": "ckpts\\slat_flow_img2shape_dit_1_3B_512_bf16.json",
+          "bytes": 458,
+          "sha256": "ddbd7a1d34ce9a8e7af2f6ef9ae686d9ab49f69e62dacb98d8409b511cdbd5e2"
+        },
+        "ckpts/slat_flow_img2shape_dit_1_3B_512_bf16.safetensors": {
+          "path": "ckpts\\slat_flow_img2shape_dit_1_3B_512_bf16.safetensors",
+          "bytes": 2584574424,
+          "sha256": "ec5e0917ef9b7e25ad51dffc7d19687a42019871f94239f2fa7f86264c55b70f"
+        },
+        "pipeline.json": {
+          "path": "pipeline.json",
+          "bytes": 4186,
+          "sha256": "222c359ab1ed9bc6735a640a34f95d47f8681b9bc4aaa101bfb80274676253c6"
+        }
+      },
+      "continuation": {
+        "attempt": "dromad/reconviagen-v05/native-three-view-coarse-dromad-v6",
+        "mesh_sha256": "29ca51051d7da2db591cacc882304a609789e44eb85f0bae738eff7c17486834",
+        "mesh_path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\dromad\\reconviagen-v05\\native-three-view-coarse-dromad-v6\\artifact\\mesh.glb"
+      },
+      "result": {
+        "argv": [
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\envs\\reconviagen-v05\\Scripts\\python.exe",
+          "-u",
+          "-B",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\dromad\\reconviagen-v05\\native-full-hybrid-dromad-v7\\code\\recon_hybrid.py",
+          "--phase",
+          "all",
+          "--out",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\dromad\\reconviagen-v05\\native-full-hybrid-dromad-v7\\artifact"
+        ],
+        "ram_limit_bytes": 10000000000,
+        "vram_limit_bytes": 10000000000,
+        "native_job_commit_limit_bytes": 9900000000,
+        "measurement_mode": "gpu_supervised",
+        "ram_enforcement": "hard job-wide private commitment; sampled working-set sum",
+        "gpu_enforcement": "sampled process-tree dedicated usage; not hard driver quota",
+        "sample_interval_seconds": 0.1,
+        "samples": 2473,
+        "seen_pids": [
+          8440,
+          15124,
+          19496,
+          19856,
+          21412,
+          22424,
+          23680,
+          24572,
+          25928,
+          29592,
+          31432,
+          31560,
+          35080,
+          36364,
+          47348,
+          49636,
+          49672,
+          52328,
+          52444,
+          59716,
+          60684,
+          61376,
+          64240,
+          65008,
+          66964,
+          67468,
+          67972,
+          68536,
+          69376,
+          75308,
+          75936,
+          76644,
+          80648,
+          81416,
+          82516,
+          83428,
+          83784,
+          84020,
+          86308,
+          87548,
+          88416,
+          93504,
+          94004,
+          97408,
+          98548,
+          99504,
+          99808,
+          100592
+        ],
+        "peak_working_set_sum": 2928214016,
+        "peak_private_sum": 9573691392,
+        "peak_sampled_dedicated_gpu": 5384237056,
+        "peak_sampled_shared_gpu": 75497472,
+        "termination_reason": null,
+        "root_pid": 97408,
+        "exit_code": 0,
+        "peak_job_committed_bytes": 9574608896,
+        "all_descendants_exited": true,
+        "duration_seconds": 251.78122379997512
+      }
+    },
+    "sheeptaur/pixal3d/native-mv-species-sheep-v7": {
+      "state": "EXPORTED",
+      "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\sheeptaur\\pixal3d\\native-mv-species-sheep-v7",
+      "reason": "B10 close challenger: native Pixal3D human79 ties TripoSG; joint three-view Sheeptaur1024 geometry with unchanged seed, precision, framing and resource limits",
+      "complete_candidate": true,
+      "started_utc": "2026-10-25T03:17:41.099305+00:00",
+      "protocol": "native_posed_three_view_estimated_cameras",
+      "input_views": [
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\sheeptaur\\male\\standard\\body-south.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\sheeptaur\\body-south.png",
+          "sha256": "a8b7b8423fcd36caa15153f47f680529fcb611fc941f09c44558a6596069b2a5",
+          "role": "inference_and_evaluation",
+          "view": "south"
+        },
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\sheeptaur\\male\\standard\\body-east.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\sheeptaur\\body-east.png",
+          "sha256": "8c369f0f9e3e9efb5b8a842559449fadfb848cb588885421394b17a129b09edf",
+          "role": "inference_and_evaluation",
+          "view": "east"
+        },
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\sheeptaur\\male\\standard\\body-north.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\sheeptaur\\body-north.png",
+          "sha256": "a9fc5cccf1714131f560eefad2b2c3e46a2cd2d7a2a5226b1f1429844fed05b8",
+          "role": "inference_and_evaluation",
+          "view": "north"
+        }
+      ],
+      "source_revision": "f7cf38429b0bd264f1995f0f8743a88b1c728b94",
+      "code": {
+        "bounded_pixal_projection.py": "023d6c621599d493433fad598199795443bb98a0381caec880741670e801bb69",
+        "bounded_weights.py": "4d35b020af3b5c2d61c6ba0d4b8a03ff2152c3b24e88014e45aa05993e32c1bf",
+        "pixal_mv.py": "15f69e7cb9b02007ad21b2b82bff45d0ed9ba0397a816f6653a6ddcc6f81e01d",
+        "pixal_views.py": "00004794ba49bd55e0c0699471c52f196e0f3dd939601f89aa26d0f46d70eb18"
+      },
+      "mv_weight_revision": "b0cb2e1b794cab9aa0ac38a95d794a4d9337437f",
+      "result": {
+        "argv": [
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\envs\\pixal3d\\Scripts\\python.exe",
+          "-u",
+          "-B",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\sheeptaur\\pixal3d\\native-mv-species-sheep-v7\\code\\pixal_mv.py",
+          "--phase",
+          "all",
+          "--out",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\sheeptaur\\pixal3d\\native-mv-species-sheep-v7\\artifact"
+        ],
+        "ram_limit_bytes": 10000000000,
+        "vram_limit_bytes": 10000000000,
+        "native_job_commit_limit_bytes": 9900000000,
+        "measurement_mode": "gpu_supervised",
+        "ram_enforcement": "hard job-wide private commitment; sampled working-set sum",
+        "gpu_enforcement": "sampled process-tree dedicated usage; not hard driver quota",
+        "sample_interval_seconds": 0.1,
+        "samples": 2394,
+        "seen_pids": [
+          3020,
+          3864,
+          7624,
+          12448,
+          21640,
+          23692,
+          23864,
+          26332,
+          30540,
+          34256,
+          41096,
+          47024,
+          55444,
+          56264,
+          58924,
+          60384,
+          61580,
+          63784,
+          65184,
+          65384,
+          65392,
+          65500,
+          65720,
+          73524,
+          75300,
+          75864,
+          82960,
+          85388,
+          85896,
+          95708,
+          95808,
+          96108,
+          97628,
+          99400,
+          100536,
+          102372
+        ],
+        "peak_working_set_sum": 4741496832,
+        "peak_private_sum": 9537298432,
+        "peak_sampled_dedicated_gpu": 5952569344,
+        "peak_sampled_shared_gpu": 75497472,
+        "termination_reason": null,
+        "root_pid": 65500,
+        "exit_code": 0,
+        "peak_job_committed_bytes": 9537298432,
+        "all_descendants_exited": true,
+        "duration_seconds": 243.8094498999999
+      }
+    },
+    "dromad/pixal3d/native-mv-species-dromad-v8": {
+      "state": "EXPORTED",
+      "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\dromad\\pixal3d\\native-mv-species-dromad-v8",
+      "reason": "B10 close challenger: compare native Pixal3D joint three-view Dromad1024 geometry with TripoSG and full ReconViaGen under the same resource limits",
+      "complete_candidate": true,
+      "started_utc": "2026-10-25T03:22:57.890470+00:00",
+      "protocol": "native_posed_three_view_estimated_cameras",
+      "input_views": [
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\dromad\\male\\standard\\body-south.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\dromad\\body-south.png",
+          "sha256": "9f8b95acc07b3ddb54f25d203598dd0a96965ce77c88c5cd5208b41d76e36100",
+          "role": "inference_and_evaluation",
+          "view": "south"
+        },
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\dromad\\male\\standard\\body-east.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\dromad\\body-east.png",
+          "sha256": "38d0d16cd3062e8d4f6b0fce2a8bb8c499ac9f848833ed00db75a2f38d9bd275",
+          "role": "inference_and_evaluation",
+          "view": "east"
+        },
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\dromad\\male\\standard\\body-north.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\dromad\\body-north.png",
+          "sha256": "f22205e79566337e2c20529ef43c1ebbd820664c53fb3e0dcccbfb496b6a0df1",
+          "role": "inference_and_evaluation",
+          "view": "north"
+        }
+      ],
+      "source_revision": "f7cf38429b0bd264f1995f0f8743a88b1c728b94",
+      "code": {
+        "bounded_pixal_projection.py": "023d6c621599d493433fad598199795443bb98a0381caec880741670e801bb69",
+        "bounded_weights.py": "4d35b020af3b5c2d61c6ba0d4b8a03ff2152c3b24e88014e45aa05993e32c1bf",
+        "pixal_mv.py": "15f69e7cb9b02007ad21b2b82bff45d0ed9ba0397a816f6653a6ddcc6f81e01d",
+        "pixal_views.py": "00004794ba49bd55e0c0699471c52f196e0f3dd939601f89aa26d0f46d70eb18"
+      },
+      "mv_weight_revision": "b0cb2e1b794cab9aa0ac38a95d794a4d9337437f",
+      "result": {
+        "argv": [
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\envs\\pixal3d\\Scripts\\python.exe",
+          "-u",
+          "-B",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\dromad\\pixal3d\\native-mv-species-dromad-v8\\code\\pixal_mv.py",
+          "--phase",
+          "all",
+          "--out",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\dromad\\pixal3d\\native-mv-species-dromad-v8\\artifact"
+        ],
+        "ram_limit_bytes": 10000000000,
+        "vram_limit_bytes": 10000000000,
+        "native_job_commit_limit_bytes": 9900000000,
+        "measurement_mode": "gpu_supervised",
+        "ram_enforcement": "hard job-wide private commitment; sampled working-set sum",
+        "gpu_enforcement": "sampled process-tree dedicated usage; not hard driver quota",
+        "sample_interval_seconds": 0.1,
+        "samples": 1970,
+        "seen_pids": [
+          14108,
+          21044,
+          22404,
+          23608,
+          33816,
+          42968,
+          45804,
+          46556,
+          50912,
+          61864,
+          62856,
+          64680,
+          78124,
+          81808,
+          83784
+        ],
+        "peak_working_set_sum": 4727894016,
+        "peak_private_sum": 9511542784,
+        "peak_sampled_dedicated_gpu": 5950472192,
+        "peak_sampled_shared_gpu": 75497472,
+        "termination_reason": null,
+        "root_pid": 46556,
+        "exit_code": 0,
+        "peak_job_committed_bytes": 9514258432,
+        "all_descendants_exited": true,
+        "duration_seconds": 200.83467469998868
+      }
+    }
+  },
+  "resource_limits_unchanged": true
+}

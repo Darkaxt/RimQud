@@ -1,0 +1,42 @@
+{
+  "schema": "rimqud.3d-independent-review.v1",
+  "body": "human-male-standard",
+  "candidate": "triposg",
+  "variant": "native-scheduler-baseline-v6",
+  "scope": "Single-image baseline; side/back drawings used for evaluation only; earlier wrong-scheduler fragment outputs excluded",
+  "mesh_sha256": "1a771843eec675ba6390930df3945e343cd4c659c49c334b54a73ad73db8f8d3",
+  "proof_record_sha_matches_requested_mesh": true,
+  "inspected": {
+    "proof": "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/human/triposg/native-scheduler-baseline-v6/artifact/proof/proof.json",
+    "original_size_geometry_only_renders": ["azimuth-000.png", "azimuth-045.png", "azimuth-090.png", "azimuth-135.png", "azimuth-180.png", "azimuth-225.png", "azimuth-270.png", "azimuth-315.png"],
+    "source_drawings": ["D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/inputs/human/body-south.png", "D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/inputs/human/body-east.png", "D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/inputs/human/body-north.png"]
+  },
+  "orientation": {"front": "270", "back": "090", "sides": ["000", "180"], "basis": "Pectorals/abdominal pairs versus posterior spinal groove and gluteal forms visibly identify orientation"},
+  "scores": {
+    "silhouette_proportions": {"score": 26, "maximum": 30, "reason": "Front shoulder width, chest dominance, waist taper and pelvic proportions closely communicate source; side has believable chest, belly and buttock depth. Posterior shoulders/lats are swollen and pelvis/blocky gluteal contours deviate from source."},
+    "anatomical_volumes": {"score": 23, "maximum": 30, "reason": "Real rounded pectorals, abdomen, flanks and back persist around rotation. Front abdominal arrangement broadly matches the source. Back scapular/lumbar forms are less resolved, spinal cleft too deep, shoulders have abrupt cap boundaries and under-pectoral nipples become shelf-like clusters."},
+    "continuity_novel_angles": {"score": 22, "maximum": 25, "reason": "Coherent torso mass at all eight angles with smooth flank transitions and no plate collapse. Posterior groove and shoulder seams interrupt anatomical flow; surface pits remain conspicuous at rear obliques. Visible coherence does not establish topology quality."},
+    "unwanted_geometry": {"score": 8, "maximum": 15, "reason": "Numerous pits/bumps and incised scribble-like marks on back/pelvis, under-pectoral shelves, exaggerated central back groove and groin line-relief require cleanup. No detached piece is visually obvious; topology/component count unverified."},
+    "total": 79,
+    "maximum": 100
+  },
+  "concrete_defects": [
+    "090/045/135: numerous small dimples, bumps and incised circular/scribble-like marks across back and pelvis are absent from north source",
+    "090 and rear obliques: spinal groove is an exaggerated deep cleft; upper back lacks the source's clean scapular and lumbar hierarchy",
+    "000/180/225/315: under-pectoral nipple area becomes a protruding ledge/cluster, rather than smooth chest transition",
+    "Shoulder caps and chest boundaries are too abrupt; posterior lat/shoulder mass is swollen",
+    "Pelvis/gluteal base is blocky, with incidental pits and groin relief that need simplification before fitting"
+  ],
+  "required_refinement": [
+    "Remove posterior/pelvic pits, bumps and incised artifact markings without flattening valid major forms",
+    "Reshape scapular/lumbar volumes and reduce exaggerated spinal cleft against north source",
+    "Blend shoulder/chest transitions and replace under-pectoral ledges with source-matching smooth forms",
+    "Refine pelvis/gluteal and groin surface; inspect topology/connectivity and test garment offsets on the corrected base"
+  ],
+  "refinement_hours": {"minimum": 2, "maximum": 5, "basis": "Skilled sculptor estimate for localized surface cleanup plus back/shoulder/chest correction of an already coherent torso. Excludes production retopology, rigging, garment construction and game acceptance; mesh editing may expose additional work."},
+  "accepted": false,
+  "decision": "Rejected as a ready clothing-fitting base; promising refinable candidate with coherent source-like torso volume, but posterior artifacts and chest/shoulder corrections remain necessary.",
+  "confidence": "high for visible anatomy and defects in all eight views; medium for refinement-hours estimate",
+  "anatomy_scope": "Headless/armless source template evaluated as supplied; no extra head or limbs required",
+  "limits": "Stylized side is partly oblique and unseen surfaces are not measured truth. No topology, watertightness, component-count, actual garment fitting or runtime verification. Requested SHA checked against proof record; mesh bytes not independently hashed in this bounded review. No resource or scheduler correctness claim inferred from pictures."
+}

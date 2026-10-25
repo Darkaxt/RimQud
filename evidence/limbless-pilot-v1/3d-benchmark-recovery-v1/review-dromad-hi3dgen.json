@@ -1,0 +1,43 @@
+{
+  "schema": "rimqud.3d-independent-review.v1",
+  "body": "dromad-male-standard",
+  "candidate": "hi3dgen",
+  "variant": "dromad-phases-mv-v12",
+  "mesh_sha256": "003b310440f4b6201f22eb7eda2d7f28e007cc06d2a4b197dc86ea858af51112",
+  "proof_record_sha_matches_requested_mesh": true,
+  "inspected": {
+    "proof": "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/dromad/hi3dgen/dromad-phases-mv-v12/artifact/proof/proof.json",
+    "geometry_only_renders": ["azimuth-000.png", "azimuth-045.png", "azimuth-090.png", "azimuth-135.png", "azimuth-180.png", "azimuth-225.png", "azimuth-270.png", "azimuth-315.png"],
+    "orientation": {"front": "270", "back": "090", "sides": ["000", "180"]},
+    "source_drawings": ["D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/inputs/dromad/body-south.png", "D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/inputs/dromad/body-east.png", "D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/inputs/dromad/body-north.png"]
+  },
+  "scores": {
+    "silhouette_proportions": {"score": 21, "maximum": 30, "reason": "Front preserves long neck, broad chest, waist taper and lower trunk. Side neck is almost upright rather than the forward-inclined source; hump becomes a thin projecting collar/cup and torso depth is reduced relative to the rounded source side."},
+    "anatomical_volumes": {"score": 13, "maximum": 30, "reason": "Torso has actual depth and distinct chest/abdomen/back masses, but source hump is not a solid rounded volume. Neck has angular fin-like relief, chest has pinched cavities/creases and flank/lumbar forms are disconnected-looking pads. Back and gluteal volumes are flattened shields."},
+    "continuity_novel_angles": {"score": 12, "maximum": 25, "reason": "Long-neck torso remains recognizable in all views, yet side/rear obliques reveal the hump's hollow scoop-like shape and abrupt neck/back transition. Chest and flank divisions create mechanical seams. No topology continuity claim can be made from images."},
+    "unwanted_geometry": {"score": 6, "maximum": 15, "reason": "Large rear-facing cup at neck base, neck fins, paired upper-pectoral pits, extra flank pads and several small pinholes/edge protrusions are unsupported by source anatomy. Some source linework has become raised rails or incised boundaries."},
+    "total": 52,
+    "maximum": 100
+  },
+  "concrete_defects": [
+    "000/180: long neck lacks the forward inclination visible in source east; base has thin blade-like projections instead of rounded neck bulge/transitions",
+    "090/045/135: hump is a rear-facing hollow scoop/collar with a rim, whereas source north/east show a solid rounded hump",
+    "270/225/315: upper pectorals have pinched recessed pockets above nipple-like knobs; source chest is smooth and full",
+    "000/180 and obliques: belly/flanks/lumbar region form separated pads with sharp horizontal boundaries rather than continuous rounded torso mass",
+    "090: back and gluteal forms are broad flattened panels; neck-to-back continuity and hump attachment are anatomically incorrect",
+    "Small visible pits and lower edge protrusions need inspection; images alone do not prove through-holes or detached components"
+  ],
+  "required_refinement": [
+    "Reorient and round the neck, replace fin-like base geometry and establish correct neck bulge",
+    "Replace hollow scoop with solid source-matching hump and continuous upper-back attachment",
+    "Resculpt chest/sternum and remove pectoral pockets; merge flank/lumbar pads into coherent belly/back volume",
+    "Correct gluteal/pelvic transitions and remove incidental pits, relief rails and edge debris",
+    "Inspect topology/connectivity and verify garment offsets on corrected neck, hump, chest and flanks"
+  ],
+  "refinement_hours": {"minimum": 6, "maximum": 10, "basis": "Skilled sculptor estimate for substantial neck/hump reconstruction and torso correction using current volume as a starting point. Excludes production retopology, rigging, garment creation and game acceptance; unseen topology can change effort."},
+  "accepted": false,
+  "decision": "Rejected as a ready clothing-fitting sculpt. Long-neck identity is recognizable, but the hollow hump and incorrect neck/back/chest transitions invalidate source-specific fitting geometry.",
+  "confidence": "high for visible major defects across eight views; medium for labor estimate and exact unseen surface interpretation",
+  "anatomy_scope": "Headless/armless Dromad torso evaluated as supplied; no additional head or arms required",
+  "limits": "Stylized source side is partly oblique, so no exact inclination or thickness measurement is claimed. No topology, watertightness, component-count, runtime or actual garment-fit verification. Requested SHA verified against proof record only, not independent mesh-byte hashing. Resource telemetry and decoder equivalence supplied by main agent were not independently audited in this visual review."
+}

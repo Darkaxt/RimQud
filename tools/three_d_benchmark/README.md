@@ -38,7 +38,8 @@ as `inputs/meshy-front.png`, SHA256
 Do not compare its neck against the different local variant. The resumed trial
 uses the approved human male standard fixture first, then Sheeptaur and Dromad
 male standard to resolve transfer doubts. `trials.py` copies and hashes the exact
-drawings; only south enters inference, east/north remain evaluation references.
+drawings. The current recovery comparison passes south/east/north jointly to
+models with multi-image conditioning; front-only models are labeled baselines.
 
 ## Historical preparation boundary
 
@@ -49,7 +50,7 @@ original pinned official revision and records the complete downloaded files.
 
 ## Trial contract after explicit resume
 
-Use one sequential attempt per candidate/body pair, seed 42 where supported. Loading,
+Use sequential recorded attempts, seed 42 where supported. Loading,
 preprocessing, generation and mesh export must all be inside `resources.supervise`
 with a real `GpuCounters` provider. Never omit GPU accounting for a candidate;
 the optional provider exists only for the synthetic CPU tests. Future headless
@@ -84,8 +85,10 @@ not raised to obtain a successful generation.
 refuses duplicate attempts. `render_trial.py` must run through blender-gate and
 produces untextured cardinal/intermediate views plus an inspectable `.blend`.
 
-An OOM or failed generation consumes that candidate's attempt. No unrecorded
-retry, reduced seed search, fallback model or different input. Retain raw output,
+The user's corrective instruction superseded the first-pass one-attempt restriction:
+diagnose failures and record each corrective recipe separately through
+`recover_trials.py`; configuration/dependency errors must be repaired. No unrecorded
+retry, random seed search, fallback model or different input. Retain raw output,
 exact settings, logs, memory samples and the OS commitment high-water mark.
 Inspect untextured front/side/back/45-degree and rotatable geometry before
 selecting a winner. No generation, resource-compliance or quality pass is implied
@@ -94,4 +97,73 @@ by successful preparation.
 Some third-party components have additional terms: SPAR3D's community licence,
 gated Meta/BRIA weights, and diso's noncommercial package licence. Core-repository
 MIT labels do not establish unrestricted licensing for their complete dependency
-stacks. This local preparation does not accept any gated terms on the user's behalf.
+stacks. The user subsequently authorized required access requests; SPAR3D and
+DINOv3 official pinned checkpoints are now downloaded and size/SHA256 verified.
+Downloads use the CLI by default; browser interaction is reserved for access
+steps that require it. A task-owned blank tab can use the existing authenticated
+context request API without opening model pages. Record whether Helium was open
+before each access step. If the benchmark starts a previously closed instance,
+close that exact instance after releasing its workflow and verify exit before
+inference. Preserve a pre-existing browser and other active workflow owners.
+
+SPAR3D's public CLI batches independent images, while its core accepts joint
+image/camera view tensors. `spar3d_adapter.py` tests that core with the three
+drawings and explicitly estimated camera poses. It streams exact checkpoint
+components in native low-VRAM order and exports full-resolution neutral geometry.
+Material/illumination estimation and UV baking are outside this geometry trial.
+`inspect_spar3d.py` checks checkpoint shapes/aliases, camera orientation and the
+actual joint input batch on CPU/meta without claiming an inference success.
+
+Recovery results are in `evidence/limbless-pilot-v1/3d-benchmark-recovery-v1/REPORT.md`.
+The SPAR3D native single-image and experimental joint-core human results are both
+rejected by the user and independent review for near-flat geometry. Its native
+Sheeptaur baseline shows the same failure; no additional SPAR3D comparison is
+planned. These are measured quality failures, not missing-output/setup failures.
+The accepted TripoSG Sheeptaur design retains upper-back wool. Four distinct feet
+were verified in additional low/underside views; the original six-mass reviewer
+finding is superseded for that exact mesh, not for the six-legged Hi3DGen result.
+
+`audit_candidate_api.py` imports the actual Pixal3D, ReconViaGen and TRELLIS.2
+pipeline paths under the same resource supervisor. It does not run inference.
+TRELLIS.2 requires the prepared ComfyUI source on its import path (no server),
+plus meshlib/meshlib-core3.1.4.297. ReconViaGen requires xatlas0.0.11 and lpips0.1.4.
+Preserve failed diagnostic labels and use a new label only after a concrete fix.
+
+`recon_coarse.py` runs the native ReconViaGen VGGT/DINOv2 coarse stage with all
+three bound drawings. Features, learned view fusion,25-step SS,25-step SLat and
+the full256 FlexiCubes decoder execute as sequential child processes in one
+audited job. It records INTERMEDIATE_EXPORTED, never a completed v0.5 result;
+the DINOv3/TRELLIS.2 hybrid continuation remains required.
+
+The VGGT aggregator stays FP32, with its native BF16 autocast, but parameters are
+frozen for inference to avoid cached duplicate weights. `test_vggt_autocast.py`
+verifies bit-exact native-block output with unchanged FP32 values. Recon's used
+dense cube table is retained. `bounded_flexicubes.py` gathers surface rows before
+pointwise weight normalization, avoiding full-grid temporaries. The full-mesher
+audit checks exact face indices and FP32-scale coordinate differences alongside
+native self-variation. Unused dense color interpolation is omitted for neutral
+geometry; its geometry invariance is checked too. Failed attempts remain intact;
+`--resume-latent` binds a recorded same-input latent and only reruns decoding.
+
+`recon_hybrid.py` completes the native v0.5 mesh-conditioned `1024_cascade`
+continuation: coarse-mesh surface coordinates, original DINOv3 conditions,
+512/1024 shape flows, native upsampling, decoding and small-hole filling. It
+binds the exact measured coarse mesh and preserves the native sampling RNG
+boundary. A coarse export alone is never a completed ReconViaGen candidate.
+
+`pixal_mv.py` runs the dedicated native three-view checkpoints through sparse
+structure, 512 shape, native upsampling, 1024 shape and decoding. `pixal_views.py`
+preserves common framing and records estimated cameras; the drawings are not
+calibrated photographs. `bounded_pixal_projection.py` selects the same sparse
+points before pointwise projection rather than materializing an unused dense
+grid. Its actual native projection/three-view averaging is audited for identical
+results. Retire finished DINO/flow/decoder weights after their last learned
+forward; release unused subdivision caches before native small-hole filling.
+These lifetime changes do not justify altered sampling, quantization or geometry.
+Recorded decode-only continuations bind the exact previous latent and input.
+
+`report_recovery.py` verifies source/copy hashes, exported geometry, recorded
+continuation chains, measured limits, descendant exit and all eight reviewed
+views before generating the comparison. Additional Sheeptaur underside views
+must support an explicit four-leg decision; a successful export is not a quality
+pass. No report or score establishes garment fitting or game acceptance.

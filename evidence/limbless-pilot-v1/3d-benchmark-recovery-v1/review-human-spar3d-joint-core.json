@@ -1,0 +1,49 @@
+{
+  "schema": "rimqud.3d-independent-review.v1",
+  "body": "human-male-standard",
+  "candidate": "spar3d",
+  "variant": "joint-core-mv-v1",
+  "scope": "Experimental joint core use of three images with estimated camera poses; not an official trained multi-view product claim",
+  "mesh_sha256": "80141c9d0fb9064fdf400925d41df343082a217354e0cc82ad6d2d46907edc00",
+  "proof_record_sha_matches_requested_mesh": true,
+  "inspected": {
+    "proof": "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/human/spar3d/joint-core-mv-v1/artifact/proof/proof.json",
+    "geometry_only_renders": ["azimuth-000.png", "azimuth-045.png", "azimuth-090.png", "azimuth-135.png", "azimuth-180.png", "azimuth-225.png", "azimuth-270.png", "azimuth-315.png"],
+    "render_detail": "All eight original-size neutral renders inspected",
+    "source_drawings": ["D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/inputs/human/body-south.png", "D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/inputs/human/body-east.png", "D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/inputs/human/body-north.png"]
+  },
+  "orientation": {
+    "likely_front": "270",
+    "opposite_surface": "090",
+    "sides": ["000", "180"],
+    "confidence": "medium for anterior-like270, low for identifying090 as a true anatomical back",
+    "basis": "270 has the clearest central abdominal/groin-like relief;090 also contains anterior-like horizontal relief and does not establish source north anatomy. Side-on000/180 are unambiguous from edge silhouette."
+  },
+  "scores": {
+    "silhouette_proportions": {"score": 18, "maximum": 30, "reason": "Broad shoulder/chest-to-waist outline is roughly recognizable in face-on views, but shoulder/neck stump structure is lost and side thickness collapses to a narrow irregular plate."},
+    "anatomical_volumes": {"score": 3, "maximum": 30, "reason": "Faint chest/abdominal contours are shallow relief on a plate. No credible rounded thorax, abdomen, pelvis or scapular volume appears; source side-depth anatomy is absent."},
+    "continuity_novel_angles": {"score": 5, "maximum": 25, "reason": "Object remains a torso-like plate through rotation, but000/180 expose severe flattening and obliques reveal little anatomical depth. Opposite face does not communicate a coherent source back."},
+    "unwanted_geometry": {"score": 5, "maximum": 15, "reason": "Faceted rough relief, jagged shoulder-side notches, distorted top edge and dark pits/creases dominate. Detail may be geometry-only but does not form correct anatomy. No component or hole count inferred."},
+    "total": 31,
+    "maximum": 100
+  },
+  "concrete_defects": [
+    "000/180: almost edge-on sheet with irregular thin thickness rather than source rounded torso",
+    "090/270: chest/abdomen suggested as shallow distorted relief, not anatomical masses",
+    "045/135/225/315: front/back fail to join into a believable thorax/flank/pelvis volume",
+    "Top edge lacks clear neck stump/shoulder transitions; lateral chest outline has jagged teeth/notches",
+    "Opposite face090 does not recover north drawing scapular/gluteal anatomy",
+    "Coarse faceting and pits/creases would require complete resculpting rather than surface polish"
+  ],
+  "refinement_hours": {
+    "minimum": 8,
+    "maximum": 16,
+    "basis": "Skilled estimate for fundamental volumetric reconstruction from the drawings using at most the face-on silhouette as reference. This is effectively replacement/resculpting, not localized refinement; a clean base may be faster. Excludes production retopology, rigging and garment creation."
+  },
+  "accepted": false,
+  "decision": "Rejected as a usable experimental authoring candidate: shallow torso plate fails the required coherent anatomical volume and novel-angle behavior.",
+  "ready_garment_fitting_verified": false,
+  "production_approved": false,
+  "confidence": "high for flattening and rejection; medium/low for front/back assignment and labor estimate",
+  "limits": "No pipeline root cause, model-wide capability or official multi-view capability conclusion inferred from images. Stylized sources do not define exact unseen surfaces, but gross missing depth is directly visible. No topology, watertightness, actual fitting or runtime verification. Requested SHA matched proof record only; mesh bytes not independently hashed."
+}

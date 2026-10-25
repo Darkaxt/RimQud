@@ -162,7 +162,7 @@ def dependencies(key):
                        "easydict==1.13", "timm==1.0.22", "kornia==0.8.2", "plyfile==1.1.3",
                        "zstandard==0.25.0", "ninja", "setuptools", "wheel"]
         elif key == "spar3d":
-            common += ["transformers==4.42.3", "jaxtyping==0.2.31", "loralib==0.1.2"]
+            common += ["transformers==4.42.3", "jaxtyping==0.2.31", "loralib==0.1.2", "accelerate==1.13.0"]
         elif key == "triposr":
             common += ["transformers==4.49.0", "xatlas==0.0.11", "einops==0.8.1"]
         run(["uv", "pip", "install", "--python", python] + common, f"base-{key}")
@@ -196,7 +196,7 @@ def download(key):
                       cache_dir=ROOT / "cache/huggingface/hub", max_workers=2,
                       allow_patterns=["*.json", "*.safetensors", "*.txt", "*.yaml", "*.yml",
                                       "*.bin", "*.ckpt", "*.pt", "*.pth", "LICENSE*", "README*"],
-                      ignore_patterns=["*_mv*", "*scribble*", "*.mp4", "*.png"])
+                      ignore_patterns=["*scribble*", "*.mp4", "*.png"])
     files = [{"path": str(p.relative_to(target)), "bytes": p.stat().st_size, "sha256": digest(p)}
              for p in target.rglob("*") if p.is_file() and ".cache" not in p.parts]
     data["candidates"][key]["weights"] = {"model": model, "revision": revision,

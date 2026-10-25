@@ -7,9 +7,11 @@ PACKAGES = {
     'triposr': ['rembg[cpu]', 'moderngl==5.10.0'],
     'spar3d': ['transparent-background==1.3.3', 'flet==0.23.2', 'wheel==0.45.1'],
     'pixal3d': ['rembg[cpu]', 'open3d'],
-    'trellis2-fp8': ['rembg[cpu]', 'open3d', 'comfy-aimdo==0.6.0', 'comfy-kitchen==0.2.40'],
+    'trellis2-fp8': ['rembg[cpu]', 'open3d', 'comfy-aimdo==0.6.0', 'comfy-kitchen==0.2.40',
+                     'meshlib==3.1.4.297', 'meshlib-core==3.1.4.297'],
     'hi3dgen': ['rembg[cpu]', 'open3d', 'jaxtyping==0.2.38'],
-    'reconviagen-v05': ['rembg[cpu]', 'open3d', 'pyvista', 'pymeshfix', 'rtree', 'fast-simplification'],
+    'reconviagen-v05': ['rembg[cpu]', 'open3d', 'pyvista', 'pymeshfix', 'rtree', 'fast-simplification',
+                       'xatlas==0.0.11', 'igraph==1.0.0', 'lpips==0.1.4'],
 }
 
 

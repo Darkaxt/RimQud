@@ -1,0 +1,36 @@
+{
+  "schema": "rimqud.3d-independent-review.v1",
+  "body": "human-male-standard",
+  "candidate": "triposg",
+  "variant": "buffer-decode-baseline-v4",
+  "scope": "Single-image diagnostic baseline, independent visual review only",
+  "mesh_sha256": "f2b498ee38c3842a0e1369ef813bdf9798727cf38251d974bf0e7597d66da0bd",
+  "proof_record_sha_matches_requested_mesh": true,
+  "inspected": {
+    "proof": "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/human/triposg/buffer-decode-baseline-v4/artifact/proof/proof.json",
+    "geometry_only_renders": ["azimuth-000.png", "azimuth-045.png", "azimuth-090.png", "azimuth-135.png", "azimuth-180.png", "azimuth-225.png", "azimuth-270.png", "azimuth-315.png"],
+    "source_drawings": ["D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/inputs/human/body-south.png", "D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/inputs/human/body-east.png", "D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/inputs/human/body-north.png"]
+  },
+  "orientation": null,
+  "orientation_reason": "No recognizable torso/front/back can be assigned from any supplied render",
+  "scores": {
+    "silhouette_proportions": {"score": 0, "maximum": 30, "reason": "Sparse specks/fragments do not form any source-comparable body outline"},
+    "anatomical_volumes": {"score": 0, "maximum": 30, "reason": "No recognizable chest, abdomen, shoulder, neck stump, back or pelvis volume"},
+    "continuity_novel_angles": {"score": 0, "maximum": 25, "reason": "All eight views show isolated-looking fragments without a visually continuous torso"},
+    "unwanted_geometry": {"score": 0, "maximum": 15, "reason": "Entire visible result is unsupported fragments rather than usable source anatomy"},
+    "total": 0,
+    "maximum": 100
+  },
+  "scoring_note": "A mesh file and visible geometry exist, so this is a scored unusable conversion, not a missing-mesh unscorable case. Zero scores describe this artifact only, not the model's general capability.",
+  "concrete_defects": [
+    "No complete torso surface or silhouette appears at any of eight azimuths",
+    "Only scattered tiny surface fragments are visible; no anatomical correspondence is identifiable",
+    "No usable clothing-fitting surface or reliable orientation exists"
+  ],
+  "refinement_hours": null,
+  "replacement_hours": {"minimum": 8, "maximum": 16, "basis": "Indicative skilled manual reconstruction of the requested torso from drawings, excluding production retopology, rigging and clothing; the fragments offer no useful fitting-sculpt foundation. This is replacement effort, not refinement of this output."},
+  "accepted": false,
+  "decision": "Rejected. Successful file export did not produce a successful body-shape conversion; replacement is required rather than local sculpt refinement.",
+  "confidence": "high that supplied artifact lacks a recognizable body; medium/low for replacement-hour estimate",
+  "limits": "No root cause is assigned from pictures. Exact topology, connected-component count, latent validity, decoder correctness and general model capability remain unverified. Proof-record SHA matches requested SHA; mesh bytes were not independently hashed. No resource-compliance claim is made by this visual review."
+}

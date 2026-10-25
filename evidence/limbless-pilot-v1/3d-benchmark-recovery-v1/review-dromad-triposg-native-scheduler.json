@@ -1,0 +1,45 @@
+{
+  "schema": "rimqud.3d-independent-review.v1",
+  "body": "dromad-male-standard",
+  "candidate": "triposg",
+  "variant": "native-scheduler-dromad-v8",
+  "scope": "Front-only baseline; side/back drawings are evaluation references",
+  "mesh_sha256": "56c16b9125aea65a969b84bf7648fde712e38090be587f54c3c72479698f352d",
+  "proof_record_sha_matches_requested_mesh": true,
+  "inspected": {
+    "proof": "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/dromad/triposg/native-scheduler-dromad-v8/artifact/proof/proof.json",
+    "geometry_only_renders": ["azimuth-000.png", "azimuth-045.png", "azimuth-090.png", "azimuth-135.png", "azimuth-180.png", "azimuth-225.png", "azimuth-270.png", "azimuth-315.png"],
+    "render_detail": "All eight original-size neutral renders inspected",
+    "source_drawings": ["D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/inputs/dromad/body-south.png", "D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/inputs/dromad/body-east.png", "D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/inputs/dromad/body-north.png"]
+  },
+  "orientation": {"front": "270", "back": "090", "sides": ["000", "180"]},
+  "scores": {
+    "silhouette_proportions": {"score": 25, "maximum": 30, "reason": "Long forward-leaning neck, solid rear hump, broad chest and waist taper communicate source identity. Neck remains more pipe-like, hump/back transitions are elongated, and pelvis/chest hierarchy differs modestly from source."},
+    "anatomical_volumes": {"score": 21, "maximum": 30, "reason": "Solid rounded hump and coherent thorax, abdomen, flanks and pelvis are present. Neck bulge is stylized as stretched ridges/recesses, back has an exaggerated long spinal ridge, and side musculature is oversegmented into pads. Chest/nipples and abdominal blocks are inflated relative to source."},
+    "continuity_novel_angles": {"score": 19, "maximum": 25, "reason": "All eight views retain a continuous recognizable long-neck torso without flat-shell collapse. Neck-to-hump connection is plausible at gross scale but the long rear ridge and side muscle seams disrupt natural back-to-front flow; neck recess needs close inspection."},
+    "unwanted_geometry": {"score": 7, "maximum": 15, "reason": "Deep dark oval neck recess, oversized vertebral ridge, bead-like nipple rims, minor pits and a lower anterior protrusion require cleanup. Source ink/shading is partly converted into geometry. Exact holes versus recesses cannot be established from these renders."},
+    "total": 72,
+    "maximum": 100
+  },
+  "concrete_defects": [
+    "270/225/315: dark oval feature on front neck reads as a deep recess rather than the source's softly indicated neck bulge/shading; inspect whether closed",
+    "090/045/135: exaggerated spine-like ridge extends from hump down nearly to pelvis, unlike source's shallow center back definition",
+    "000/180: neck has credible forward lean and solid hump, but tubular shaft and pinched/ridged base require rounding against source east",
+    "000/180 and obliques: side/flank muscle pads are sharply segmented; source has smoother belly-to-back transitions",
+    "270/225/315: nipple rims are bead-like clusters; chest and abdominal separations are overpronounced",
+    "Pelvis has minor pits and a protruding lower anterior form; simplify before clothing offsets"
+  ],
+  "required_refinement": [
+    "Round neck bulge/base, remove or close unsupported oval recess and refine forward inclination against side reference",
+    "Reduce long rear spinal ridge and reshape scapular/hump-to-back transition",
+    "Blend side/flank pads and moderate chest/abdominal separations",
+    "Clean nipple clusters, pelvis pits and incidental protrusions",
+    "Inspect topology/connectivity and test actual garment offsets around neck, hump and torso"
+  ],
+  "refinement_hours": {"minimum": 3, "maximum": 6, "basis": "Skilled sculptor estimate for neck/back reshaping and localized surface cleanup of a coherent volumetric candidate. Excludes production retopology, rigging, garment creation and game acceptance; neck topology may change effort."},
+  "accepted": false,
+  "decision": "Rejected as a ready clothing-fitting base; promising refinable Dromad volume with actual solid hump and forward neck lean, but neck recess, exaggerated back ridge and surface artifacts remain.",
+  "confidence": "high for visible silhouette and major surface defects; medium for labor estimate and neck recess interpretation",
+  "anatomy_scope": "Headless/armless Dromad torso evaluated as supplied; no additional head or limbs required",
+  "limits": "Stylized side reference is partly oblique; no exact lean/depth measurements or unseen-surface truth claimed. Dark neck feature may be a cavity or deep recess, not proven a through-hole. No topology, watertightness, component-count, runtime or actual fitting verification. SHA checked against proof record only, not mesh-byte hash. No pipeline/resource claims inferred from pictures."
+}

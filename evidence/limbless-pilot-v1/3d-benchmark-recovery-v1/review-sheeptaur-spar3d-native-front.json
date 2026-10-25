@@ -1,0 +1,35 @@
+{
+  "schema": "rimqud.3d-independent-review.v1",
+  "candidate": "spar3d",
+  "body": "sheeptaur-male-standard",
+  "variant": "native-front-sheep-v3",
+  "scope": "Native single-image SOUTH baseline; all three drawings evaluated; visual review only",
+  "mesh_sha256": "7fe8b2d643a8533b54e3c60ef52186bb88b89911d67fa9ca3d84995e0f4a885e",
+  "mesh_hash_verification": "Actual mesh.glb Get-FileHash SHA256 matches requested hash and proof.json",
+  "inspected": {
+    "mesh": "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/sheeptaur/spar3d/native-front-sheep-v3/artifact/mesh.glb",
+    "proof": "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/sheeptaur/spar3d/native-front-sheep-v3/artifact/proof/proof.json",
+    "geometry_only_renders": ["D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/sheeptaur/spar3d/native-front-sheep-v3/artifact/proof/azimuth-000.png", "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/sheeptaur/spar3d/native-front-sheep-v3/artifact/proof/azimuth-045.png", "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/sheeptaur/spar3d/native-front-sheep-v3/artifact/proof/azimuth-090.png", "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/sheeptaur/spar3d/native-front-sheep-v3/artifact/proof/azimuth-135.png", "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/sheeptaur/spar3d/native-front-sheep-v3/artifact/proof/azimuth-180.png", "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/sheeptaur/spar3d/native-front-sheep-v3/artifact/proof/azimuth-225.png", "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/sheeptaur/spar3d/native-front-sheep-v3/artifact/proof/azimuth-270.png", "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/sheeptaur/spar3d/native-front-sheep-v3/artifact/proof/azimuth-315.png"],
+    "source_drawings": ["D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/inputs/sheeptaur/body-south.png", "D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/inputs/sheeptaur/body-east.png", "D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/inputs/sheeptaur/body-north.png"],
+    "render_detail": "All eight original-size neutral views inspected"
+  },
+  "orientation": {"likely_front": "090", "opposite_surface": "270", "sides": ["000", "180"], "confidence": "low for anatomical front/back; high for edge-on side orientation", "basis": "090 has faint chest-like horizontal relief but neither broad face has reliable detailed anatomy"},
+  "scores": {
+    "silhouette_proportions": {"score": 20, "maximum": 30, "reason": "Face-on shoulder/waist and broad woolly lower outline resemble front drawing, but animal body length/depth and side silhouette entirely absent"},
+    "anatomical_volumes": {"score": 1, "maximum": 30, "reason": "Near-flat sheet has neither rounded human torso nor quadruped barrel, four volumetric limbs or tail"},
+    "continuity_novel_angles": {"score": 3, "maximum": 25, "reason": "000/180 collapse almost to a line; obliques show an extruded silhouette without coherent hybrid anatomy"},
+    "unwanted_invented_geometry": {"score": 7, "maximum": 15, "reason": "Repeated grid/faceted relief and fused lower silhouette lobes are unsupported surface structure; no usable wool/limb anatomy emerges. Missing volume is principally scored under anatomy/coherence."},
+    "total": 31,
+    "maximum": 100
+  },
+  "animal_leg_check": {"required": 4, "verified_anatomical_leg_count": null, "visible_lower_outline": "Two lower terminal silhouette lobes plus lateral bulges in a single thin sheet", "passes": false, "reason": "No four distinct volumetric legs can be established around rotation. This is missing quadruped reconstruction, not a confident claim of two actual skeletal legs."},
+  "concrete_defects": ["Almost zero body depth in000/180", "No horizontal animal barrel, rearward body extension or coherent tail", "Four distinct animal legs not established; lower form remains fused silhouette", "Human chest/abdomen are faint relief rather than anatomical volumes", "Faceted/grid-like surface and no source-north back/rump organization"],
+  "refinement_hours": {"minimum": 12, "maximum": 24, "basis": "Skilled manual reconstruction/replacement of hybrid torso, animal barrel, four legs and tail from drawings; output offers at most a front outline. Excludes production retopology, rigging, garments and runtime acceptance."},
+  "accepted": false,
+  "acceptance_scope": "Rejected as usable experimental authoring candidate",
+  "ready_garment_fitting_verified": false,
+  "production_approved": false,
+  "decision": "Reject this artifact: thin front silhouette is not a coherent quadruped hybrid conversion or usable fitting foundation.",
+  "confidence": "high for missing depth and rejection; low for anatomical face assignment; medium for labor estimate",
+  "limits": "No model-wide capability or pipeline-cause conclusion. Exact hidden surfaces uncertain; four-leg failure is based on absent volumetric reconstruction rather than a topology count. No topology/watertightness, fitting or runtime verification. Actual GLB SHA verified; resource claims are outside visual scope."
+}

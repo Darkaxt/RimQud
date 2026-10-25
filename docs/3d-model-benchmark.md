@@ -1,12 +1,15 @@
-# Single-image body reconstruction benchmark
+# Body reconstruction benchmark
 
 Authoritative scope: user instructions of 2026-10-24 and resume of 2026-10-25. This is a Stage 1
 authoring experiment under `limbless-pilot-spec.md`, not a game release.
 
 ## Objective and stopping boundary
 
-Run one sequential generation per candidate and selected body, starting with the
-base human template. Rank the human results, then test Sheeptaur and Dromad to
+Use all three source views in the main comparison, starting with the base human
+template. The user clarified this on2026-10-25; the earlier front-only protocol
+was an assistant-imposed restriction and is superseded. Preserve those results
+as single-image baselines, not equivalent three-view reconstructions.
+Rank the human results, then test Sheeptaur and Dromad to
 resolve quality and transfer uncertainty. Select by actual
 anatomical geometry and resource use, not texture or polygon count. The quality
 target is the coherent, rotatable body seen in the Meshy website: intermediate
@@ -19,19 +22,26 @@ production sprite replacement or game rollout.
 The candidates are TripoSG, Pixal3D, SPAR3D, Hi3DGen, TripoSR,
 ReconViaGen v0.5 and optimized TRELLIS.2 FP8. Hunyuan is excluded under its
 published EU licence restriction. Do not silently substitute hosted inference
-or a different checkpoint. A gated dependency needs the user's existing access;
-do not accept terms on their behalf or use an unofficial mirror to bypass access.
+or a different checkpoint. A gated dependency needs authorized access. The user
+completed the DINOv3 request and explicitly authorized completing subsequent
+access forms with non-personal placeholder data. Record each actual outcome;
+submission is not approval. Do not use an unofficial mirror to bypass access.
 
 ## Acceptance criteria
 
-- B01: Preserve and hash one exact RGBA front image per selected body, with matching
-  side/back drawings, when available, reserved for evaluation only. Human male
+- B01: Preserve and hash the exact RGBA front, side and back drawings per selected
+  body for inference and evaluation. Human male
   standard is the first fixture; use the existing approved body assets unchanged.
-  Do not feed side/back to inference. Every candidate gets the same front for
-  that body. The historical Meshy input remains `inputs/meshy-front.png` (640x640), SHA256
+  Every native multi-image candidate gets the same south/east/north images for
+  that body, in a documented order. Record actual camera/conditioning support;
+  never pretend that a contact sheet or three independent meshes is joint input.
+  Single-image-only models remain labeled baselines, not the main comparison.
+  The historical Meshy input remains `inputs/meshy-front.png` (640x640), SHA256
   `07759ce53e80908009ac43ab7832925466f6034e855c22f38b4746cb498fad5d`.
-  It already has a short neck; the longer-neck local Dromad variant is not an
-  exact reconstruction target for this benchmark. See the input-binding record.
+  It already has a short neck. The selected local Dromad drawings have a longer
+  neck and are the reconstruction target for Dromad trials; the historical Meshy
+  result is a qualitative volume reference, not a same-input fidelity control.
+  See the input-binding record.
 - B02: Pin source revisions, runtime/package versions, model identifiers and
   downloaded weight revisions. Use project-owned persistent storage on D: and
   scoped installation scratch; preserve unrelated work and global runtimes.
@@ -40,6 +50,10 @@ do not accept terms on their behalf or use an unofficial mirror to bypass access
   (decimal 10 GB, stricter than 10 GiB). Record private committed memory,
   resident working sets, dedicated/shared GPU use, duration, exit and outputs.
   Account for model loading and export, not just the forward pass.
+  Record whether Helium was already open before each required website/access
+  operation. If the benchmark starts a previously closed instance, close that
+  exact instance after releasing its access workflow and verify exit before
+  heavy inference. Preserve a pre-existing instance and other active owners.
 - B04: Use a Windows Job Object for native descendant ownership and hard
   job-wide committed-memory enforcement. Report working-set sums separately;
   shared resident pages can be counted more than once. Supervise dedicated GPU
@@ -55,12 +69,26 @@ do not accept terms on their behalf or use an unofficial mirror to bypass access
 - B05: Audit PID scoping, child lifetime, pre-start job assignment, synthetic
   memory-denial behavior, recording and fail-closed missing-counter behavior.
   Synthetic audit uses small allocations and no GPU/model workload.
-- B06: Preserve one attempt per candidate/body pair, seed 42 where supported, selected
-  quality/offload settings and the exact preprocessing recipe. A failed/OOM run
-  counts as that candidate's attempt; no silent retries or seed searching.
+- B06: Preserve every attempt, seed 42 where supported, selected quality/offload
+  settings and the exact preprocessing recipe. The user's corrective instruction
+  of 2026-10-25 explicitly requires diagnosis and corrective runs after the failed
+  first pass. A failure is evidence, not an exhaustion/stopping rule. Keep failed
+  runs unchanged and identify each corrective recipe and its reason separately.
+  Do not silently retry unchanged failures or search random seeds for nicer results.
 - B07: Compare untextured front, side, back, 45-degree and rotatable geometry
   with the selected source and the Meshy quality target. Judge neck length/lean, neck bulge, hump, chest/sternum, abdomen,
   flanks, whole-body proportions, invented anatomy, detached parts and continuity.
+  Sheeptaur requires exactly four animal legs. The user's six-leg finding on the
+  Hi3DGen side view is a primary anatomical failure, not merely wool detail or a
+  cosmetic defect. An incorrect limb count rejects the fitting base regardless
+  of its aggregate visual score.
+  The user subsequently accepted the upper-human-back wool on TripoSG's
+  `native-scheduler-sheep-v7` as a possible improvement and said the rest looks
+  fine. Keep that exact result as a visually accepted design candidate; do not
+  require removal of its upper-back wool. Record source-drawing differences
+  separately from the user's desired design. This does not establish topology,
+  actual garment fitting or runtime acceptance. Any remaining limb-count claim
+  must distinguish a haunch and its lower foot from separate legs.
   No candidate is eligible solely from a pleasing textured front view.
 - B08: The preparation pause was lifted by the user's 2026-10-25 resume.
   Setup/import checks do not establish successful generation, topology,
@@ -83,8 +111,13 @@ do not accept terms on their behalf or use an unofficial mirror to bypass access
   actual model OOM/quality failures; repair deterministic adapter defects without
   misrepresenting them as extra sampled generations.
 
-Execution remains inside the existing ACTIVE Stage 1. The benchmark is ACTIVE;
-the original setup evidence is immutable historical preparation proof. Current
+Execution remains inside the existing ACTIVE Stage 1. The benchmark experiment
+is COMPLETE as reconciled in the recovery report and selection record; this does
+not close the parent authoring stage. The original setup evidence is immutable
+historical preparation proof. Current
 trial authorization, input hashes, settings, results, access blockers, independent
 review and rankings belong to the new trial manifest/report. No later game stage
-is opened by this experiment.
+is opened by this experiment. The final choice retains full joint-three-view
+ReconViaGen for human/Dromad and the explicitly front-only, user-accepted TripoSG
+Sheeptaur. Required sculpt cleanup and actual garment fitting remain authoring
+work, not completed benchmark acceptance claims.

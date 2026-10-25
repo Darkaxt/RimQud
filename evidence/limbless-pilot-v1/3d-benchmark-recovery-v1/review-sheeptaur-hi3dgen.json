@@ -1,0 +1,43 @@
+{
+  "schema": "rimqud.3d-independent-review.v1",
+  "body": "sheeptaur-male-standard",
+  "candidate": "hi3dgen",
+  "variant": "sheep-no-cube-decode-v11",
+  "mesh_sha256": "b7fa3ca6a67b9b8cfd524bb5322bd33affa3295fcaa6ad0a96b31e2e922be0c5",
+  "proof_record_sha_matches_requested_mesh": true,
+  "inspected": {
+    "proof": "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/sheeptaur/hi3dgen/sheep-no-cube-decode-v11/artifact/proof/proof.json",
+    "geometry_only_renders": ["azimuth-000.png", "azimuth-045.png", "azimuth-090.png", "azimuth-135.png", "azimuth-180.png", "azimuth-225.png", "azimuth-270.png", "azimuth-315.png"],
+    "orientation": {"front": "270", "back": "090", "sides": ["000", "180"]},
+    "source_drawings": ["D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/inputs/sheeptaur/body-south.png", "D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/inputs/sheeptaur/body-east.png", "D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/inputs/sheeptaur/body-north.png"]
+  },
+  "scores": {
+    "silhouette_proportions": {"score": 21, "maximum": 30, "reason": "Recognizable upright human torso over a horizontal woolly quadruped, with rear tail. Compared with source east the animal body is short and round/high-backed, the upright trunk is narrow/elongated and the feet are clustered swollen lobes. Front chest is undersized relative to source."},
+    "anatomical_volumes": {"score": 18, "maximum": 30, "reason": "True volumetric thorax and animal barrel persist through rotation. Human abdomen becomes a narrow vertical bead chain; shoulder/chest forms and upper-back forms are not faithful. Animal legs are difficult to resolve as four distinct load-bearing limbs rather than multiple wool masses."},
+    "continuity_novel_angles": {"score": 16, "maximum": 25, "reason": "Overall hybrid structure stays recognizable in every view, but torso-to-animal junction is a pinched/segmented transition. Side and rear obliques show crowded lower lobes and sculpted wool obscuring the leg arrangement. Back has anterior-like pits and shoulder segmentation."},
+    "unwanted_geometry": {"score": 6, "maximum": 15, "reason": "Deep wool scallops form plate-like relief, additional foot-sized side lobes confuse limb count, and upper-back paired pits plus sharp chest/neck linework are invented features. Tail exists but is enlarged/upward and ringed at its attachment compared with the small source tuft."},
+    "total": 61,
+    "maximum": 100
+  },
+  "concrete_defects": [
+    "000/180: animal barrel is a compact rounded mound rather than the longer low body shown in east source",
+    "270/225/315: human chest volume is relatively small; central abdomen is a long chain of separated blocks instead of source's broad paired muscles",
+    "000/180/045/135: crowded wool/foot-sized lower lobes obscure a clean four-leg arrangement; apparent additional leg-like protrusions require mesh inspection before exact limb count can be asserted",
+    "090/045/135: human back includes paired pits and broad segmented caps absent from source north anatomy",
+    "Hybrid waist junction has an abrupt narrow collar before the animal back instead of a smoothly integrated trunk",
+    "Tail is recognizable but attachment and raised silhouette are too pronounced; wool detail becomes overlapping sculpted scales/plates"
+  ],
+  "required_refinement": [
+    "Lengthen/lower animal barrel and establish four distinct leg masses with clear separations against east/north drawings",
+    "Broaden and reshape upright chest/abdomen, remove bead-chain segmentation and correct shoulder/back forms",
+    "Resculpt the hybrid junction and smooth major fitting surfaces beneath controlled wool relief",
+    "Reduce/reposition tail and remove invented pits or extra limb-like lobes",
+    "Inspect connectivity/topology and test actual garment offsets around chest, waist and hybrid junction"
+  ],
+  "refinement_hours": {"minimum": 6, "maximum": 12, "basis": "Skilled sculptor estimate for anatomical and proportion correction of this volumetric starting point. Excludes production retopology, rigging, garment creation and game acceptance; hidden leg topology may increase effort."},
+  "accepted": false,
+  "decision": "Rejected as a ready clothing-fitting sculpt. Hybrid category is recognizable, but torso proportions, animal body/leg clarity and source-specific continuity need substantial reconstruction.",
+  "confidence": "high for visible silhouette and surface defects across eight views; medium for anatomical leg interpretation and labor estimate",
+  "anatomy_scope": "Headless/armless upright torso with source quadruped animal body evaluated as supplied; no additional head or arms required",
+  "limits": "Stylized drawings do not determine exact unseen surfaces. No topology, watertightness, exact connected-component/limb count, runtime or actual garment fit claim. Verified requested SHA against proof record only, not mesh-byte hash. Resource telemetry and decoder equivalence were supplied by main agent and not independently audited in this visual review."
+}

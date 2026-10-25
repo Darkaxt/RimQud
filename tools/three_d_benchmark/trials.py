@@ -23,15 +23,15 @@ def sha(path):
     return hashlib.file_digest(Path(path).open('rb'),'sha256').hexdigest()
 
 
-def environment():
+def environment(scratch=SCRATCH):
     env = os.environ.copy()
-    SCRATCH.mkdir(parents=True,exist_ok=True)
-    env.update({key:str(SCRATCH) for key in ['TEMP','TMP','TMPDIR']})
+    scratch.mkdir(parents=True,exist_ok=True)
+    env.update({key:str(scratch) for key in ['TEMP','TMP','TMPDIR']})
     env.update(HF_HOME=str(ROOT/'cache/huggingface'),TORCH_HOME=str(ROOT/'cache/torch'),
                HF_HUB_OFFLINE='1',TRANSFORMERS_OFFLINE='1', PYTHONDONTWRITEBYTECODE='1',
                U2NET_HOME=str(ROOT/'cache/u2net'),OMP_NUM_THREADS='2',MKL_NUM_THREADS='2',
                ATTN_BACKEND='xformers',SPCONV_ALGO='native',
-               PYTORCH_CUDA_ALLOC_CONF='')
+               PYTORCH_CUDA_ALLOC_CONF='',NO_ALBUMENTATIONS_UPDATE='1')
     return env
 
 

@@ -1,0 +1,33 @@
+{
+  "schema": "rimqud.3d-independent-review.v1",
+  "assessment_revision": 2,
+  "supersedes_review": "C:/Users/darka/Documents/Projects/RimQud/evidence/limbless-pilot-v1/3d-benchmark-recovery-v1/review-human-spar3d-joint-core.json",
+  "candidate": "spar3d",
+  "body": "human-male-standard",
+  "variant": "joint-core-mv-v1",
+  "mesh_sha256": "80141c9d0fb9064fdf400925d41df343082a217354e0cc82ad6d2d46907edc00",
+  "rubric_authority": "docs/3d-model-benchmark.md B09",
+  "reconciliation": "Original joint-core review already used B09 unwanted/invented geometry category. Scores unchanged. Labor remains separate; no new visual inspection or inference required.",
+  "inspected": {
+    "artifact_root": "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/human/spar3d/joint-core-mv-v1/artifact",
+    "geometry_only_renders": ["proof/azimuth-000.png", "proof/azimuth-045.png", "proof/azimuth-090.png", "proof/azimuth-135.png", "proof/azimuth-180.png", "proof/azimuth-225.png", "proof/azimuth-270.png", "proof/azimuth-315.png"],
+    "source_drawings": ["D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/inputs/human/body-south.png", "D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/inputs/human/body-east.png", "D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/inputs/human/body-north.png"],
+    "evidence_basis": "All eight original-size geometry views, proof record and three drawings inspected in original review; unchanged mesh"
+  },
+  "orientation": {"likely_front": "270", "opposite_surface": "090", "sides": ["000", "180"], "confidence": "medium for anterior-like270; low for true anatomical back090"},
+  "scores": {
+    "silhouette_proportions": {"score": 18, "maximum": 30, "reason": "Rough torso face-on outline; missing side thickness and distorted shoulder/neck forms"},
+    "anatomical_volumes": {"score": 3, "maximum": 30, "reason": "Chest/abdominal marks are relief on a thin plate, lacking rounded torso volumes"},
+    "continuity_novel_angles": {"score": 5, "maximum": 25, "reason": "Side views expose plate collapse and no coherent anatomical back-to-front transition"},
+    "unwanted_invented_geometry": {"score": 5, "maximum": 15, "reason": "Jagged shoulder-side teeth, rough faceted relief, distorted top edge and pits/creases are unsupported anatomy"},
+    "total": 31,
+    "maximum": 100
+  },
+  "refinement_hours": {"minimum": 8, "maximum": 16, "basis": "Fundamental volumetric resculpt/replacement rather than polish; excludes retopology, rigging and garments"},
+  "accepted": false,
+  "ready_garment_fitting_verified": false,
+  "production_approved": false,
+  "decision": "Reject this experimental joint-core artifact: thin-sheet geometry is not a usable anatomical authoring foundation.",
+  "confidence": "high for flattening/rejection; medium for labor; uncertain anatomical face assignment",
+  "limits": "Original review preserves detailed findings. Proof-record SHA was checked, mesh bytes not independently hashed in that review. No model-wide capability, pipeline root-cause, topology, watertightness or actual fitting claim. This is experimental joint-core multi-view use, distinct from native single-image baseline."
+}

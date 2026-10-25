@@ -1,0 +1,58 @@
+{
+  "schema": "rimqud.3d-independent-review.v1",
+  "assessment_revision": 2,
+  "supersedes_review": "review-sheeptaur-triposg-native-scheduler.json",
+  "body": "sheeptaur-male-standard",
+  "candidate": "triposg",
+  "variant": "native-scheduler-sheep-v7",
+  "mesh_sha256": "f38c949a26d2d163628f8b3a9bfe2a890b0809ff7f242c5231ae8f981cbdf222",
+  "proof_record_sha_matches_requested_mesh": true,
+  "inspected": {
+    "geometry_only_renders": ["proof/azimuth-000.png", "proof/azimuth-045.png", "proof/azimuth-090.png", "proof/azimuth-135.png", "proof/azimuth-180.png", "proof/azimuth-225.png", "proof/azimuth-270.png", "proof/azimuth-315.png"],
+    "additional_geometry_renders": ["leg-audit/front-low.png", "leg-audit/side-low.png", "leg-audit/rear-low.png", "leg-audit/underside.png"],
+    "artifact_root": "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/sheeptaur/triposg/native-scheduler-sheep-v7/artifact",
+    "additional_proof": "leg-audit/proof.json",
+    "correction_record": "evidence/limbless-pilot-v1/3d-benchmark-recovery-v1/sheeptaur-triposg-leg-clarification.json",
+    "source_drawings": ["D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/inputs/sheeptaur/body-south.png", "D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/inputs/sheeptaur/body-east.png", "D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/inputs/sheeptaur/body-north.png"]
+  },
+  "orientation": {"front": "270", "back": "090", "sides": ["000", "180"]},
+  "user_design_authority": {
+    "accepted_feature": "Upper-human-back wool is a possible design improvement and must be retained",
+    "appearance_acceptance": "User said 'The rest loos fine'; appearance acceptance is authoritative",
+    "assessment_basis": "Current user-adjusted design, not strict bare-back source replication"
+  },
+  "animal_leg_check": {
+    "required_count": 4,
+    "observed_foot_ends": 4,
+    "layout": "Two forefeet and two hindfeet",
+    "passes_visual_four_leg_requirement": true,
+    "correction": "Withdraw earlier six-limb hard rejection. Underside shows four distinct terminal feet. Side-low and rear-low show large rear haunches joining those same hind-foot regions; earlier level-view review double-counted haunches and their feet.",
+    "confidence": "high for visual four-foot layout; not a skeleton/topology audit"
+  },
+  "scores": {
+    "silhouette_proportions": {"score": 25, "maximum": 30, "reason": "Recognizable muscular upright torso, substantial elongated quadruped barrel and four legs. Gross profile and front outline are credible. Animal belly/haunches remain bulkier and shoulder caps more inflated than drawings; these are observations, not overrides of user appearance acceptance."},
+    "anatomical_volumes": {"score": 23, "maximum": 30, "reason": "Real rounded torso, animal barrel and four leg/haunch volumes are visible across level and low views. Upright abdomen is more finely segmented than source, and wool obscures underlying joint organization; accepted back wool is not penalized."},
+    "continuity_novel_angles": {"score": 21, "maximum": 25, "reason": "Hybrid mass remains coherent in all twelve views. New underside/low evidence resolves prior limb ambiguity and shows substantial trunk/leg attachment. Dense wool and deep underside folds still complicate direct fitting-surface interpretation."},
+    "unwanted_geometry": {"score": 10, "maximum": 15, "reason": "Nipple clusters, repeated block-like abdomen relief and strongly lobulated underside wool remain possible cleanup targets. No extra legs are established. Accepted upper-back wool is not an unwanted feature; absent clearly separated tail is recorded as a source difference, not a current appearance veto."},
+    "total": 79,
+    "maximum": 100
+  },
+  "remaining_observations": [
+    "Abdominal blocks are smaller/more numerous than source, with pronounced nipple clusters",
+    "Underside and animal flanks carry deep dense wool relief that could affect close garment offsets",
+    "Small source tail is not clearly separated in level rear/low rear views; user-approved current appearance is preserved",
+    "Actual garment offsets, topology and joint behavior have not been tested"
+  ],
+  "refinement_hours": {
+    "minimum": 2,
+    "maximum": 5,
+    "basis": "Skilled estimate for optional localized relief cleanup and fitting-surface preparation of the accepted design, followed by inspection; no limb reconstruction or removal of accepted back wool. Excludes production retopology, rigging, garment creation and game acceptance. Zero appearance changes may be desired under user acceptance; practical fitting effort depends on garment coverage."
+  },
+  "accepted": true,
+  "acceptance_scope": "User-approved experimental authoring/design candidate with visually confirmed four-foot layout",
+  "ready_garment_fitting_verified": false,
+  "production_approved": false,
+  "decision": "Accept current user-adjusted appearance as an experimental authoring candidate. Withdraw prior six-leg rejection and back-wool removal requirement. Ready garment-fitting and production suitability remain unverified, rather than visually rejected.",
+  "confidence": "high for corrected four-foot finding and current design assessment; medium for fitting preparation hours",
+  "limits": "Additional views resolve the earlier limb ambiguity; no further leg evidence is required for visual four-foot counting. These renders do not prove skeleton, topology, watertightness, offsets, deformation or runtime fit. SHA verified against additional proof record; mesh bytes not independently hashed. Original review preserved as historical evidence."
+}

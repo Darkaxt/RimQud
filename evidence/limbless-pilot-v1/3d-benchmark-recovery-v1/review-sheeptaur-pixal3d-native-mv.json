@@ -1,0 +1,43 @@
+{
+  "schema": "rimqud.3d-independent-review.v1",
+  "candidate": "pixal3d",
+  "body": "sheeptaur-male-standard",
+  "variant": "native-mv-species-sheep-v7",
+  "complete_candidate": true,
+  "mesh_sha256": "6e48951c5b6e50e7abea47f6ae9873fd57b7bb434fd76a33b9e4ccda46118c43",
+  "mesh_hash_verification": "Actual mesh.glb Get-FileHash SHA256 matches requested hash and both proof records",
+  "inspected": {
+    "artifact_root": "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/sheeptaur/pixal3d/native-mv-species-sheep-v7/artifact",
+    "geometry_only_renders": ["D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/sheeptaur/pixal3d/native-mv-species-sheep-v7/artifact/proof/azimuth-000.png", "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/sheeptaur/pixal3d/native-mv-species-sheep-v7/artifact/proof/azimuth-045.png", "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/sheeptaur/pixal3d/native-mv-species-sheep-v7/artifact/proof/azimuth-090.png", "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/sheeptaur/pixal3d/native-mv-species-sheep-v7/artifact/proof/azimuth-135.png", "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/sheeptaur/pixal3d/native-mv-species-sheep-v7/artifact/proof/azimuth-180.png", "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/sheeptaur/pixal3d/native-mv-species-sheep-v7/artifact/proof/azimuth-225.png", "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/sheeptaur/pixal3d/native-mv-species-sheep-v7/artifact/proof/azimuth-270.png", "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/sheeptaur/pixal3d/native-mv-species-sheep-v7/artifact/proof/azimuth-315.png"],
+    "additional_geometry_renders": ["leg-audit/front-low.png", "leg-audit/side-low.png", "leg-audit/rear-low.png", "leg-audit/underside.png"],
+    "additional_proof": "leg-audit/proof.json",
+    "source_drawings": ["C:/Users/darka/Documents/Projects/RimQud/local/limbless-pilot-v1/bodies/sheeptaur/male/standard/body-south.png", "C:/Users/darka/Documents/Projects/RimQud/local/limbless-pilot-v1/bodies/sheeptaur/male/standard/body-east.png", "C:/Users/darka/Documents/Projects/RimQud/local/limbless-pilot-v1/bodies/sheeptaur/male/standard/body-north.png"],
+    "render_detail": "All eight original-size azimuths and all four low/underside views inspected"
+  },
+  "orientation": {"main_mass_front": "090", "main_mass_back": "270", "sides": ["000", "180"], "confidence": "high for anterior/posterior markings; no coherent single-body orientation due to duplicate detached torso"},
+  "scores": {
+    "silhouette_proportions": {"score": 10, "maximum": 30, "reason": "Main mass has recognizable torso symbols but compact hanging lower body lacks elongated quadruped silhouette. Separate duplicate torso and isolated ball destroy whole-body source proportions."},
+    "anatomical_volumes": {"score": 8, "maximum": 30, "reason": "Rounded chest and lower lobes have real depth, but animal barrel, four limbs and tail are not anatomically reconstructed. Lower body is a collection of bead/pad masses; duplicated upright torso is unsupported."},
+    "continuity_novel_angles": {"score": 5, "maximum": 25, "reason": "Multiple visibly detached-looking forms persist around rotation. No single coherent hybrid body with source side/back layout emerges, including underside."},
+    "unwanted_invented_geometry": {"score": 1, "maximum": 15, "reason": "Extra floating torso, isolated ball, blade/fin-like sheets, feather/spike stack, globular lower forms and incidental slivers dominate. This is not accepted optional back wool; those are unrelated anatomical inventions."},
+    "total": 24,
+    "maximum": 100
+  },
+  "animal_leg_check": {
+    "required": 4,
+    "status": "fail",
+    "verified_leg_count": null,
+    "visible_foot_like_ends_on_main_mass": 2,
+    "reason": "Two clear anterior foot-like ends are visible, including underside; posterior lobes do not establish a second coherent hind-leg pair. Exact skeletal count is unverified, but four anatomically coherent legs are not demonstrated in twelve views. Detached secondary torso terminates in unrelated bead-like ends and is not counted as animal legs."
+  },
+  "detached_parts": {"visually_apparent": true, "findings": ["Duplicate smaller torso visibly separated from main mass", "Isolated faceted ball", "Thin detached-looking slivers"], "topological_component_count": null},
+  "concrete_defects": ["090/front-low: separate duplicate torso beside primary body", "000/180/225/315: isolated ball and blade/fin-like extensions", "090/135/225/270: spike/feather stack replaces woolly animal back/tail silhouette", "Underside: no coherent four-leg quadruped arrangement", "All angles: main lower body is compact hanging pad/bead mass instead of long horizontal animal barrel"],
+  "refinement_hours": {"minimum": 12, "maximum": 24, "basis": "Replacement-level skilled reconstruction estimate for coherent hybrid animal body/legs and removal of duplicate/invented structures; not localized cleanup. Excludes production retopology, rigging, garments and runtime acceptance."},
+  "accepted": false,
+  "acceptance_scope": "Rejected as usable experimental authoring candidate",
+  "ready_garment_fitting_verified": false,
+  "production_approved": false,
+  "decision": "Reject: duplicate detached-looking torso/ball and incoherent quadruped lower anatomy fail source fidelity and four-leg requirement.",
+  "confidence": "high for visible duplication, gross anatomical failure and rejection; medium for labor estimate; exact topology/limb count uncertain",
+  "limits": "Actual GLB hash verified and leg-audit proof records unchanged geometry. No topology, watertightness, exact component-count or fitting/runtime verification. Source hidden surfaces remain uncertain, but duplicate anatomy and absent coherent animal barrel are directly visible. No model-wide failure or pipeline-cause claim."
+}

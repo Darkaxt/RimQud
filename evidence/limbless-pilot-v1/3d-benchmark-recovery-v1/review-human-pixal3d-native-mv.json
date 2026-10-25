@@ -1,0 +1,41 @@
+{
+  "schema": "rimqud.3d-independent-review.v1",
+  "candidate": "pixal3d",
+  "body": "human-male-standard",
+  "variant": "retire-cpu-offload-three-view-v6",
+  "complete_candidate": true,
+  "scope": "Native learned-MV1024_cascade geometry with three drawings, estimated cameras/common framing; no generated views or learned texture. Visual review only.",
+  "mesh_sha256": "2d07137972a1b57a9edbbc6e127ba0d754995c1279396e4d4711298ec7a2953c",
+  "mesh_hash_verification": "Actual mesh.glb Get-FileHash SHA256 equals requested and proof-record hash",
+  "inspected": {
+    "mesh": "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/human/pixal3d/retire-cpu-offload-three-view-v6/artifact/mesh.glb",
+    "proof": "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/human/pixal3d/retire-cpu-offload-three-view-v6/artifact/proof/proof.json",
+    "geometry_only_renders": ["D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/human/pixal3d/retire-cpu-offload-three-view-v6/artifact/proof/azimuth-000.png", "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/human/pixal3d/retire-cpu-offload-three-view-v6/artifact/proof/azimuth-045.png", "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/human/pixal3d/retire-cpu-offload-three-view-v6/artifact/proof/azimuth-090.png", "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/human/pixal3d/retire-cpu-offload-three-view-v6/artifact/proof/azimuth-135.png", "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/human/pixal3d/retire-cpu-offload-three-view-v6/artifact/proof/azimuth-180.png", "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/human/pixal3d/retire-cpu-offload-three-view-v6/artifact/proof/azimuth-225.png", "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/human/pixal3d/retire-cpu-offload-three-view-v6/artifact/proof/azimuth-270.png", "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/human/pixal3d/retire-cpu-offload-three-view-v6/artifact/proof/azimuth-315.png"],
+    "source_drawings": ["D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/inputs/human/body-south.png", "D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/inputs/human/body-east.png", "D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/inputs/human/body-north.png"],
+    "render_detail": "All eight original-size neutral views inspected"
+  },
+  "orientation": {"front": "090", "back": "270", "sides": ["000", "180"], "confidence": "high", "basis": "090 shows anterior pectorals/abdomen/groin;270 has scapular/spinal/gluteal organization"},
+  "scores": {
+    "silhouette_proportions": {"score": 26, "maximum": 30, "reason": "Source shoulder/chest dominance, waist taper and pelvis are recognizable; full side depth. Pectorals and shoulder caps are inflated and boxier than drawings, with blocky lower pelvis/base."},
+    "anatomical_volumes": {"score": 24, "maximum": 30, "reason": "Real rounded torso mass with clear chest, paired abdomen, back and gluteal volumes. Abdomen becomes deep rectangular protruding blocks, back/shoulders and pelvic forms have exaggerated panel-like boundaries; flanks need softer transitions."},
+    "continuity_novel_angles": {"score": 22, "maximum": 25, "reason": "Coherent volumetric torso through all views; no plate collapse. Sharp collar/pectoral/flank/hip divisions and visible faceting interrupt otherwise connected anatomical flow. Render coherence is not topology proof."},
+    "unwanted_invented_geometry": {"score": 7, "maximum": 15, "reason": "Numerous fine groin strands, bead-like nipple clusters, collar/pectoral relief borders and deep pelvic seams are unsupported geometry. Surface has coarse faceted/ridged areas despite smooth major masses; no quality inference from polygon count."},
+    "total": 79,
+    "maximum": 100
+  },
+  "concrete_defects": [
+    "090/045/135 and sides: abdominal pairs protrude as sharply separated rectangular blocks rather than source's softer muscle forms",
+    "090/045/135: groin linework becomes dense thin projecting strands; nipples become clusters of nodules",
+    "270/225/315: back scapular/gluteal divisions and lumbar band are excessively panel-like; pelvic seams deeply incised",
+    "000/180: chest/shoulder caps are inflated and side surfaces visibly faceted; belly/flank transitions are abrupt",
+    "Collar/neck stump and pectoral borders retain raised ink-like geometry, requiring cleanup for fitting"
+  ],
+  "refinement_hours": {"minimum": 3, "maximum": 6, "basis": "Skilled estimate for removing groin strands/nipple clusters, softening abdominal/back/pelvis panels and cleaning faceting/relief on coherent volume. Excludes garments, rigging, production retopology and runtime acceptance; hidden topology can alter effort."},
+  "accepted": true,
+  "acceptance_scope": "Usable refinable experimental authoring candidate",
+  "ready_garment_fitting_verified": false,
+  "production_approved": false,
+  "decision": "Accept as a volumetric experimental candidate; not ready for garment fitting without surface/anatomical cleanup, particularly abdomen, groin and pelvic seams.",
+  "confidence": "high for orientation and visible volume/defects; medium for labor and precise unseen surface fidelity",
+  "limits": "Actual GLB SHA verified. No topology, watertightness, self-intersection, component-count, garment-fitting or production/runtime verification. Source side is stylized/partly oblique and unseen anatomy remains uncertain. No independent resource/checkpoint/camera audit or model-wide quality claim."
+}

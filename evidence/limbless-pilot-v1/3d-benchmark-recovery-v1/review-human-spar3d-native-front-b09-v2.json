@@ -1,0 +1,33 @@
+{
+  "schema": "rimqud.3d-independent-review.v1",
+  "assessment_revision": 2,
+  "supersedes_review": "C:/Users/darka/Documents/Projects/RimQud/evidence/limbless-pilot-v1/3d-benchmark-recovery-v1/review-human-spar3d-native-front.json",
+  "candidate": "spar3d",
+  "body": "human-male-standard",
+  "variant": "native-front-baseline-v2",
+  "mesh_sha256": "93d60538c5255e18a00a781162bf1c017dfd47dcbcf0e7f6164316cced6666ad",
+  "rubric_authority": "docs/3d-model-benchmark.md B09",
+  "reconciliation": "Replace incorrectly requested refinement-cost fourth score with B09 unwanted/invented geometry. Original29/100 preserved as historical; corrected35/100. First three scores unchanged; labor separate. Uses already inspected unchanged evidence.",
+  "inspected": {
+    "artifact_root": "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/human/spar3d/native-front-baseline-v2/artifact",
+    "geometry_only_renders": ["proof/azimuth-000.png", "proof/azimuth-045.png", "proof/azimuth-090.png", "proof/azimuth-135.png", "proof/azimuth-180.png", "proof/azimuth-225.png", "proof/azimuth-270.png", "proof/azimuth-315.png"],
+    "source_drawings": ["C:/Users/darka/Documents/Projects/RimQud/local/limbless-pilot-v1/bodies/human-fixtures/human-male-standard/body-south.png", "C:/Users/darka/Documents/Projects/RimQud/local/limbless-pilot-v1/bodies/human-fixtures/human-male-standard/body-east.png", "C:/Users/darka/Documents/Projects/RimQud/local/limbless-pilot-v1/bodies/human-fixtures/human-male-standard/body-north.png"],
+    "evidence_basis": "All eight original-size neutral views, proof record, actual GLB SHA256 and three drawings inspected in original review"
+  },
+  "orientation": {"likely_front": "090", "opposite_surface": "270", "sides": ["000", "180"], "confidence": "low for anatomical front/back; high for side-on plate orientation"},
+  "scores": {
+    "silhouette_proportions": {"score": 22, "maximum": 30, "reason": "Face-on outline resembles source shoulders/chest/waist/pelvis; side depth missing"},
+    "anatomical_volumes": {"score": 2, "maximum": 30, "reason": "Near-line-thin plate with shallow relief instead of thorax/abdomen/back/pelvis volumes"},
+    "continuity_novel_angles": {"score": 4, "maximum": 25, "reason": "000/180 almost collapse to a line, and no coherent anatomical depth emerges at obliques"},
+    "unwanted_invented_geometry": {"score": 7, "maximum": 15, "reason": "Repeated faceted/grid-like relief, unnatural shallow duplicated anterior-like markings and irregular contours. Less jagged debris than joint-core artifact, but surface is still unsupported anatomy. Missing volume is principally penalized under anatomy/coherence, not relabeled as labor."},
+    "total": 35,
+    "maximum": 100
+  },
+  "refinement_hours": {"minimum": 8, "maximum": 16, "basis": "Fundamental manual volumetric resculpt/replacement rather than polish; excludes retopology, rigging and garments"},
+  "accepted": false,
+  "ready_garment_fitting_verified": false,
+  "production_approved": false,
+  "decision": "Reject this native single-image artifact: successful mesh export remains a near-flat torso silhouette, not a usable anatomical authoring/fitting base.",
+  "confidence": "high for thin-sheet failure/rejection; low for anatomical face assignment; medium for labor estimate",
+  "limits": "Actual GLB SHA matched requested/proof hash in original review. No model-wide capability or pipeline root-cause conclusion. No topology, watertightness, runtime or garment-fit verification; unseen anatomy uncertain. This native single-image baseline remains separate from experimental joint-core use."
+}

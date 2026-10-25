@@ -1,0 +1,23 @@
+{
+  "schema": "rimqud.3d-user-assessment.v1",
+  "candidate": "reconviagen-v05",
+  "body": "human-male-standard",
+  "variant": "surface-weights-decode-v4",
+  "mesh_sha256": "d68e075e1334f5ff31878b89b1a7b883b245d40009c9c045e708d0c69de0c47a",
+  "inspected_view": "azimuth-315.png",
+  "user_statement": "Not the best, dual nipples and inverted penis. But otherwise the shape is good enough for equipment (at least from this view)",
+  "user_followup": "Well, in the case of pants, an inverted genital may generate the wrong shadows when exporting the textures...",
+  "decision": "User considers the overall shape good enough for equipment from the supplied oblique view, with duplicated nipples and inverted genital geometry identified as defects.",
+  "required_cleanup": [
+    "Remove duplicated nipple geometry and restore a clean chest fitting surface.",
+    "Correct the inverted genital geometry and associated lower-front artifacts before pants fitting or texture export; this is required fitting cleanup, not optional cosmetic work."
+  ],
+  "pants_fitting_blocker": "The inverted lower-front surface can affect garment conformance and exported shading. Correct the body surface, then inspect fitted trousers and their exported shading before accepting that use case. Preserve the raw benchmark mesh; any cleaned fitting derivative needs its own provenance and verification.",
+  "user_priority_clarification": "either way, it is not the best modeling of our tests, no need to think too much about it",
+  "priority_decision": "Retain as a lower-ranked fallback; do not spend time refining this coarse mesh. Finish observation and required review of the already-started Sheeptaur trial, then prioritize remaining stronger complete-model comparisons. Pants cleanup is conditional on choosing this mesh for that use case, not a new benchmark refinement task.",
+  "acceptance_scope": "Conditional visual suitability for equipment from azimuth 315 only; not all-view or actual garment-fitting verification.",
+  "complete_candidate": false,
+  "production_approved": false,
+  "eligible_for_final_ranking": false,
+  "independent_assessment_preserved": "The independent eight-view review remains separate and unchanged. The required hybrid shape stage is still unfinished."
+}

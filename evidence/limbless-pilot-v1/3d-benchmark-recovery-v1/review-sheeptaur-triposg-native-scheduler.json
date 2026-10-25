@@ -1,0 +1,53 @@
+{
+  "schema": "rimqud.3d-independent-review.v1",
+  "body": "sheeptaur-male-standard",
+  "candidate": "triposg",
+  "variant": "native-scheduler-sheep-v7",
+  "scope": "Front-only baseline; side/back drawings are evaluation references",
+  "mesh_sha256": "f38c949a26d2d163628f8b3a9bfe2a890b0809ff7f242c5231ae8f981cbdf222",
+  "proof_record_sha_matches_requested_mesh": true,
+  "inspected": {
+    "proof": "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/sheeptaur/triposg/native-scheduler-sheep-v7/artifact/proof/proof.json",
+    "geometry_only_renders": ["azimuth-000.png", "azimuth-045.png", "azimuth-090.png", "azimuth-135.png", "azimuth-180.png", "azimuth-225.png", "azimuth-270.png", "azimuth-315.png"],
+    "render_detail": "All eight original-size renders inspected",
+    "source_drawings": ["D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/inputs/sheeptaur/body-south.png", "D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/inputs/sheeptaur/body-east.png", "D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/inputs/sheeptaur/body-north.png"]
+  },
+  "orientation": {"front": "270", "back": "090", "sides": ["000", "180"]},
+  "animal_leg_check": {
+    "required_count": 4,
+    "apparent_limb_mass_count": 6,
+    "count_basis": "Two clear forelegs at270/225/315; rear090 shows two low hind-foot masses plus two additional large higher lateral hanging lobes, clarified by045/135. These additional lobes read as accessory/merged limbs rather than a clean four-leg layout.",
+    "exact_topological_limb_count": null,
+    "confidence": "medium for six apparent limb masses; high that exactly four distinct anatomically coherent legs are not demonstrated",
+    "passes_exactly_four_required": false,
+    "hard_rejection": true
+  },
+  "scores": {
+    "silhouette_proportions": {"score": 22, "maximum": 30, "reason": "Recognizable upright muscular torso and elongated quadruped barrel, with credible depth. Front overall outline is close, but barrel hangs heavily and limb layout/rear silhouette differ from source; shoulder caps are oversized."},
+    "anatomical_volumes": {"score": 16, "maximum": 30, "reason": "Torso and animal barrel are real rounded volumes. Limb masses are ambiguous/duplicated rather than four coherent legs; upper human back acquires a large wool patch, and source tail is not identifiable. Abdominal blocks are overly numerous/small."},
+    "continuity_novel_angles": {"score": 16, "maximum": 25, "reason": "Hybrid mass remains coherent around rotation and torso/barrel connection is substantial. Rear obliques reveal ambiguous extra hanging lobes and underside mass; human back-to-animal continuity is obscured by invented wool growth."},
+    "unwanted_geometry": {"score": 5, "maximum": 15, "reason": "Accessory limb-like lobes, wool on bare human upper back, dense cauliflower-like surface lobulation and nipple clusters are unsupported. Missing identifiable tail and confused rump cannot be accepted as source-faithful anatomy."},
+    "total": 59,
+    "maximum": 100
+  },
+  "concrete_defects": [
+    "090/045/135: two large lateral hanging lobes in addition to lower rear feet and front legs prevent a clean exactly-four-leg reading",
+    "090: source's small central tail tuft is not identifiable; rear surface is a continuous woolly mound",
+    "045/090/135: large invented wool patch occupies the source's bare human upper back",
+    "000/180: heavy hanging belly and bulky rump/lateral lobes deviate from low four-legged animal silhouette",
+    "270/225/315: abdomen becomes a long stack of small blocks, shoulders/chest caps and nipple clusters need simplification",
+    "Wool is densely lobulated cauliflower-like geometry, obscuring body structure and useful fitting surfaces"
+  ],
+  "required_refinement": [
+    "Rebuild/resolve animal limb layout into exactly four clear anatomically placed legs; remove accessory or merged lobes",
+    "Reshape rump/underside and restore small central source tail",
+    "Remove wool from human upper back, resculpt bare back and correct torso abdominal proportions",
+    "Simplify excessive wool/nipple relief and verify torso-to-animal fitting continuity",
+    "Inspect topology and test actual fitting after major limb correction"
+  ],
+  "refinement_hours": {"minimum": 6, "maximum": 12, "basis": "Skilled sculptor estimate including major limb-layout/rump correction and upper-back reconstruction; excludes production retopology, rigging, garment creation and game acceptance. Mesh inspection may change interpretation and effort."},
+  "accepted": false,
+  "decision": "Rejected as a ready fitting base regardless of aggregate score: exactly four coherent animal legs are not demonstrated, with six apparent limb masses around rotation. Source tail/back fidelity also fails.",
+  "confidence": "high for rejection and visible invented upper-back wool; medium for apparent limb count and labor estimate",
+  "limits": "Visual limb-mass count is not a connected-component or skeletal audit; overlapping/merged wool may account for some apparent extra limbs but still fails the required four-leg fitting layout. Unseen surfaces are uncertain. No topology, watertightness, runtime or actual fitting claim. SHA checked against proof record only, not independent mesh-byte hash; no resource/pipeline correctness claim."
+}

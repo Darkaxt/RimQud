@@ -1,0 +1,41 @@
+{
+  "schema": "rimqud.3d-independent-review.v1",
+  "candidate": "pixal3d",
+  "body": "dromad-male-standard",
+  "variant": "native-mv-species-dromad-v8",
+  "complete_candidate": true,
+  "mesh_sha256": "b53ef41dd3a70d76ff7f926f5c7527dc83bfc752dc0f607f868e0ff200961b83",
+  "mesh_hash_verification": "Actual mesh.glb Get-FileHash SHA256 equals requested and proof-record hash",
+  "inspected": {
+    "artifact_root": "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/dromad/pixal3d/native-mv-species-dromad-v8/artifact",
+    "geometry_only_renders": ["D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/dromad/pixal3d/native-mv-species-dromad-v8/artifact/proof/azimuth-000.png", "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/dromad/pixal3d/native-mv-species-dromad-v8/artifact/proof/azimuth-045.png", "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/dromad/pixal3d/native-mv-species-dromad-v8/artifact/proof/azimuth-090.png", "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/dromad/pixal3d/native-mv-species-dromad-v8/artifact/proof/azimuth-135.png", "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/dromad/pixal3d/native-mv-species-dromad-v8/artifact/proof/azimuth-180.png", "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/dromad/pixal3d/native-mv-species-dromad-v8/artifact/proof/azimuth-225.png", "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/dromad/pixal3d/native-mv-species-dromad-v8/artifact/proof/azimuth-270.png", "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/dromad/pixal3d/native-mv-species-dromad-v8/artifact/proof/azimuth-315.png"],
+    "source_drawings": ["C:/Users/darka/Documents/Projects/RimQud/local/limbless-pilot-v1/bodies/dromad/male/standard/body-south.png", "C:/Users/darka/Documents/Projects/RimQud/local/limbless-pilot-v1/bodies/dromad/male/standard/body-east.png", "C:/Users/darka/Documents/Projects/RimQud/local/limbless-pilot-v1/bodies/dromad/male/standard/body-north.png"],
+    "render_detail": "All eight original-size neutral azimuths and proof.json inspected"
+  },
+  "orientation": {"front": "090", "back": "270", "sides": ["000", "180"], "confidence": "high"},
+  "scores": {
+    "silhouette_proportions": {"score": 25, "maximum": 30, "reason": "Long forward-leaning neck, chest/waist/pelvis and rear hump silhouette communicate Dromad. Side hump is a tall narrow blade-like volume, rather than rounded source mound; chest and abdomen are less full and strongly panelled."},
+    "anatomical_volumes": {"score": 21, "maximum": 30, "reason": "Torso, neck and back have actual depth, not a flat relief sheet. Hump/back and flank/pelvis forms are shallow angular panels; abdomen becomes protruding rectangular blocks. Neck bulge is a raised teardrop applique rather than blended tissue."},
+    "continuity_novel_angles": {"score": 19, "maximum": 25, "reason": "Recognizable connected-looking body around rotation, but neck/hump junction has dark slit-like boundaries and blade edges. Deep chest/shoulder/flank/pelvis seams interrupt natural volume transitions; actual mesh connectivity unverified."},
+    "unwanted_invented_geometry": {"score": 6, "maximum": 15, "reason": "Small floating-looking horizontal slivers above neck, neck-base blade/slit details, nipple curls/nodules, groin strands and deep pelvic panel seams are unsupported. Coarse faceting/raised outline relief persists."},
+    "total": 71,
+    "maximum": 100
+  },
+  "concrete_defects": [
+    "000/180: hump is narrow plate/blade-like and neck-base junction contains slit/sharp-edge geometry, unlike source's rounded solid hump transition",
+    "090/045/135: raised teardrop neck patch and sharply rectangular abdominal blocks are overdefined",
+    "270/225/315: scapular, lumbar and pelvic regions read as angular panels with deep seams rather than continuous anatomy",
+    "Front/obliques: nipple curls/nodules and projecting groin strands require cleanup",
+    "Several views show small floating-looking horizontal slivers above neck; exact component/proof-scene provenance unverified",
+    "Visible faceting and source-outline-like ridges remain on chest/back/hip surfaces"
+  ],
+  "detached_parts": {"visually_suspected": true, "finding": "Small horizontal slivers above neck in front/rear obliques", "exact_component_count": null},
+  "refinement_hours": {"minimum": 4, "maximum": 7, "basis": "Skilled estimate for hump/neck-junction reshaping, anatomical panel blending and incidental relief/sliver cleanup. Excludes production topology, garments, rigging and runtime acceptance; mesh inspection may reveal additional junction work."},
+  "accepted": true,
+  "acceptance_scope": "Limited experimental volumetric authoring candidate requiring substantial local correction",
+  "ready_garment_fitting_verified": false,
+  "production_approved": false,
+  "decision": "Accept only as a refinable experimental candidate: recognizable long-neck torso with real depth, but narrow hump, neck-junction seams and panelled anatomy prevent ready-fitting status.",
+  "confidence": "high for orientation/visible geometry and defects; medium for labor and cavity/detached-part interpretation",
+  "limits": "Actual hash verified. No topology, watertightness, component-count, self-intersection, garment fitting or runtime/production verification. Dark junctions may be grooves/gaps and sliver provenance is not established by images alone. Source side is stylized/partly oblique, hidden anatomy uncertain. No resource/model-wide capability claim or polygon-count-based quality judgment."
+}

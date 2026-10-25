@@ -1,0 +1,40 @@
+{
+  "schema": "rimqud.3d-independent-review.v1",
+  "body": "human-male-standard",
+  "candidate": "triposr",
+  "variant": "cpu-surface-v2",
+  "mesh_sha256": "6ed9a9afca2ae45fcd1579ad75f814eab66f0d240fb976b02bad2d112ceeb6a0",
+  "inspected": {
+    "proof": "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/human/triposr/cpu-surface-v2/artifact/proof/proof.json",
+    "geometry_only_renders": ["azimuth-000.png", "azimuth-045.png", "azimuth-090.png", "azimuth-135.png", "azimuth-180.png", "azimuth-225.png", "azimuth-270.png", "azimuth-315.png"],
+    "source_drawings": ["D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/inputs/human/body-south.png", "D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/inputs/human/body-east.png", "D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/inputs/human/body-north.png"]
+  },
+  "scores": {
+    "silhouette_proportions": {"score": 22, "maximum": 30, "reason": "Front preserves broad shoulders, chest-to-waist taper, pelvis width and headless/armless template outline fairly well. Severe side-depth collapse prevents whole-body proportion fidelity."},
+    "anatomical_volumes": {"score": 5, "maximum": 30, "reason": "Front pectoral/abdominal marks are chiefly raised or incised drawing contours on a thin torso plate. Side views lack the source's rounded thorax, abdomen and pelvis. Opposite side has a localized pointed chest-level bulge rather than a coherent back."},
+    "continuity_novel_angles": {"score": 6, "maximum": 25, "reason": "Views form a visible connected object, but 090/270 reveal near-flat lower trunk and sharp depth concentration. Rear obliques expose stretched ridges and the opposite view repeats front-derived chest/abdominal patterning instead of held-out back anatomy."},
+    "unwanted_geometry": {"score": 5, "maximum": 15, "reason": "Outlined muscle borders, groin linework and shoulder outlines become raised rails/grooves. The rear chest-height protrusion and duplicated front-like rear anatomy are substantial invented geometry. No detached island is visibly apparent in the supplied renders; topology was not audited."},
+    "total": 38,
+    "maximum": 100
+  },
+  "concrete_defects": [
+    "090/270: torso below the chest is an extremely thin slab, unlike the held-out rounded side drawing",
+    "180/135/225: concentrated pointed chest-height projection and front-like markings on the back; held-out north has broad scapular, flank and gluteal forms",
+    "000/045/315: source ink borders are embossed into ridges; readable muscle symbols do not provide correct underlying muscle volume",
+    "Neck stump and shoulders read as thin relief/caps rather than transitioning into a volumetric thorax",
+    "Lower abdomen and pelvis lack front-to-back mass and anatomical continuity at novel angles"
+  ],
+  "required_refinement": [
+    "Rebuild thorax, back, abdomen and pelvis depth using held-out side/back proportions",
+    "Replace chest-height rear spike and duplicate anterior markings with scapular, spinal, flank and gluteal forms",
+    "Remove embossed drawing-line geometry and resculpt pectorals, abdominal transitions and groin at appropriate depth",
+    "Reform neck/shoulder transitions and smooth extraction ridges; inspect topology after substantial reshaping"
+  ],
+  "refinement_hours": {"minimum": 8, "maximum": 16, "basis": "Skilled artist estimate for a fitting sculpt using this as front silhouette reference; substantial volumetric reconstruction, not polish. Excludes production topology, rigging and game acceptance. Starting from a clean base may be faster than repairing this surface."},
+  "confidence": "high for visible flattening and incorrect rear forms across all eight geometry-only views; medium for labor estimate; no topology or runtime fitting verification",
+  "accepted": false,
+  "decision": "Rejected as a fitting sculpt: recognisable front relief, not coherent rotatable source anatomy",
+  "resource_note": "Generation resource figures are outside this visual review's independent verification scope. A successful exported mesh permits scoring but does not establish quality acceptance.",
+  "anatomy_scope": "Headless/armless source template evaluated as supplied; no extra head, arms or limbs required",
+  "remaining_uncertainty": "Held-out east drawing is stylized and partly oblique, so exact surface truth is uncertain; gross missing torso depth and wrong rear anatomy are nevertheless directly visible. Mesh watertightness and connected-component count are not inferred from renders."
+}

@@ -1,0 +1,41 @@
+{
+  "state": "passed",
+  "scope": "Native small dense and sparse FP8 loading/forward equivalence; not full-checkpoint inference or resource acceptance",
+  "complex_rope_buffer_supported": true,
+  "cases": [
+    {
+      "native_class": "SparseStructureFlowModel",
+      "state_bytes_and_dtypes_identical": true,
+      "forward_bit_exact": true,
+      "max_abs_error": 0.0,
+      "finished_flow_weights_retired_to_meta": true,
+      "nonzero_output": true,
+      "loading": {
+        "checkpoint": "D:\\Temp\\rimqud-3d-recovery-20261025\\fp8-loader-audit\\retire-flow-v3\\SparseStructureFlowModel.safetensors",
+        "prefix": "",
+        "parameters_loaded": 52,
+        "tied_parameter_groups": 0,
+        "retained_derived_buffers": [
+          "rope_phases"
+        ],
+        "largest_tensor_bytes": 98304
+      }
+    },
+    {
+      "native_class": "SLatFlowModel",
+      "state_bytes_and_dtypes_identical": true,
+      "forward_bit_exact": true,
+      "max_abs_error": 0.0,
+      "finished_flow_weights_retired_to_meta": true,
+      "nonzero_output": true,
+      "loading": {
+        "checkpoint": "D:\\Temp\\rimqud-3d-recovery-20261025\\fp8-loader-audit\\retire-flow-v3\\SLatFlowModel.safetensors",
+        "prefix": "",
+        "parameters_loaded": 52,
+        "tied_parameter_groups": 0,
+        "retained_derived_buffers": [],
+        "largest_tensor_bytes": 98304
+      }
+    }
+  ]
+}

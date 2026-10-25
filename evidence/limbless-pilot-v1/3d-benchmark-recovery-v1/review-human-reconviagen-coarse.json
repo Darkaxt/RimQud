@@ -1,0 +1,42 @@
+{
+  "schema": "rimqud.3d-independent-review.v1",
+  "candidate": "reconviagen-v05",
+  "body": "human-male-standard",
+  "variant": "surface-weights-decode-v4",
+  "complete_candidate": false,
+  "scope": "Native three-view coarse intermediate only. Required DINOv3/TRELLIS.2 hybrid shape stage remains unfinished. Not eligible for final candidate ranking or winner claims.",
+  "mesh_sha256": "d68e075e1334f5ff31878b89b1a7b883b245d40009c9c045e708d0c69de0c47a",
+  "mesh_hash_verification": "Actual artifact/mesh.glb SHA256 via Get-FileHash matches requested and proof-record hash",
+  "inspected": {
+    "proof": "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/human/reconviagen-v05/surface-weights-decode-v4/artifact/proof/proof.json",
+    "mesh": "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/human/reconviagen-v05/surface-weights-decode-v4/artifact/mesh.glb",
+    "geometry_only_renders": ["D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/human/reconviagen-v05/surface-weights-decode-v4/artifact/proof/azimuth-000.png", "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/human/reconviagen-v05/surface-weights-decode-v4/artifact/proof/azimuth-045.png", "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/human/reconviagen-v05/surface-weights-decode-v4/artifact/proof/azimuth-090.png", "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/human/reconviagen-v05/surface-weights-decode-v4/artifact/proof/azimuth-135.png", "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/human/reconviagen-v05/surface-weights-decode-v4/artifact/proof/azimuth-180.png", "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/human/reconviagen-v05/surface-weights-decode-v4/artifact/proof/azimuth-225.png", "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/human/reconviagen-v05/surface-weights-decode-v4/artifact/proof/azimuth-270.png", "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/human/reconviagen-v05/surface-weights-decode-v4/artifact/proof/azimuth-315.png"],
+    "source_drawings": ["D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/inputs/human/body-south.png", "D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/inputs/human/body-east.png", "D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/inputs/human/body-north.png"],
+    "render_detail": "All eight original-size neutral views inspected"
+  },
+  "orientation": {"front": "270", "back": "090", "sides": ["000", "180"], "confidence": "high", "basis": "Anterior pectorals/abdominal pairs and posterior scapular/gluteal organization identify views"},
+  "scores": {
+    "silhouette_proportions": {"score": 25, "maximum": 30, "reason": "Broad chest/shoulders, waist taper and pelvis broadly match drawings; side has substantial rounded depth. Shoulders/back/side mass is inflated and lower abdomen is too smooth/long beneath compact abdominal blocks."},
+    "anatomical_volumes": {"score": 23, "maximum": 30, "reason": "Real pectoral, abdominal, flank, scapular and gluteal volumes survive rotation. Sternum and paired abdominal forms are readable. Side thorax/lats are large balloon-like masses, shoulder transitions abrupt and pelvic/lower-belly hierarchy less faithful."},
+    "continuity_novel_angles": {"score": 21, "maximum": 25, "reason": "Full rounded torso remains coherent in all views with recognizable anterior/posterior anatomy. Deep upper-back/chest boundary seams, swollen flank masses and hard base interrupt smooth anatomy, but there is no thin-sheet collapse."},
+    "unwanted_invented_geometry": {"score": 7, "maximum": 15, "reason": "Source linework becomes collar/pectoral rails and outward curling shoulder wires. Groin has pronounced spiky/leaf-like protrusions and ring relief; nipple clusters, small shoulder pits and coarse base edges require removal or resculpting."},
+    "total": 76,
+    "maximum": 100
+  },
+  "concrete_defects": [
+    "000/180/045/135: lateral thorax/back masses are inflated and upper/lower divisions abrupt",
+    "270/225/315: collar and pectoral outline become raised rails; shoulder edges curl outward into thin wire-like extensions",
+    "270 and obliques: groin linework becomes pronounced spiky protrusions and a ring-shaped rim instead of a clean fitting surface",
+    "Compact upper abdominal block arrangement leaves a broad smooth lower-belly region unlike source muscle hierarchy",
+    "Back scapular/lumbar transitions and gluteal base need smoothing/refinement; base is visibly flattened and coarse"
+  ],
+  "refinement_hours": {"minimum": 3, "maximum": 6, "basis": "Skilled estimate for correcting THIS coarse intermediate as a standalone sculpt: remove outline rails/groin spikes, reshape lateral volumes and refine abdomen/back/pelvis. Excludes remaining model pipeline, production topology, rigging, garment creation and runtime acceptance; final hybrid-stage result could change labor substantially."},
+  "accepted": true,
+  "acceptance_scope": "Usable experimental coarse authoring intermediate; promising volumetric starting point only",
+  "ready_garment_fitting_verified": false,
+  "production_approved": false,
+  "eligible_for_final_ranking": false,
+  "decision": "Accept as a useful coarse experimental intermediate with full rotatable torso volume. Not a completed ReconViaGen candidate or ready fitting sculpt; significant incidental geometry cleanup remains.",
+  "confidence": "high for visible volumes/defects and orientation; medium for standalone labor estimate",
+  "limits": "No independent audit of runtime, resources, normalization, conditioning or saved-latent provenance in this visual scope. Mesh hash verified. No topology, watertightness, actual fitting or runtime verification. Stylized drawings leave unseen surfaces uncertain. Score applies exclusively to this coarse artifact, not eventual hybrid output or model-wide quality."
+}

@@ -1,0 +1,42 @@
+{
+  "schema": "rimqud.3d-independent-review.v1",
+  "candidate": "trellis2-fp8",
+  "body": "human-male-standard",
+  "variant": "retire-flows-three-view-v4",
+  "complete_candidate": true,
+  "scope": "Completed native1024 geometry branch using three named views, texture omitted; Stage1 experimental visual assessment only",
+  "mesh_sha256": "8bec3e69d3ebc8fb04f564e138e16d3c60ff3f2adc2252f9b1789fa821d40ade",
+  "mesh_hash_verification": "Actual mesh.glb SHA256 from Get-FileHash matches requested hash and proof.json",
+  "inspected": {
+    "mesh": "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/human/trellis2-fp8/retire-flows-three-view-v4/artifact/mesh.glb",
+    "proof": "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/human/trellis2-fp8/retire-flows-three-view-v4/artifact/proof/proof.json",
+    "geometry_only_renders": ["D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/human/trellis2-fp8/retire-flows-three-view-v4/artifact/proof/azimuth-000.png", "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/human/trellis2-fp8/retire-flows-three-view-v4/artifact/proof/azimuth-045.png", "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/human/trellis2-fp8/retire-flows-three-view-v4/artifact/proof/azimuth-090.png", "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/human/trellis2-fp8/retire-flows-three-view-v4/artifact/proof/azimuth-135.png", "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/human/trellis2-fp8/retire-flows-three-view-v4/artifact/proof/azimuth-180.png", "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/human/trellis2-fp8/retire-flows-three-view-v4/artifact/proof/azimuth-225.png", "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/human/trellis2-fp8/retire-flows-three-view-v4/artifact/proof/azimuth-270.png", "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/human/trellis2-fp8/retire-flows-three-view-v4/artifact/proof/azimuth-315.png"],
+    "source_drawings": ["D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/inputs/human/body-south.png", "D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/inputs/human/body-east.png", "D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/inputs/human/body-north.png"],
+    "render_detail": "All eight original-size neutral renders inspected"
+  },
+  "orientation": {"front": "270", "back": "090", "sides": ["000", "180"], "confidence": "high", "basis": "Anterior pectorals/abdomen and posterior scapular/gluteal forms clearly identify views"},
+  "scores": {
+    "silhouette_proportions": {"score": 25, "maximum": 30, "reason": "Broad chest/shoulders, neck stump, waist taper and pelvis communicate source proportions. Side depth is substantial; shoulder/back masses are exaggerated and base/pelvis somewhat blocky. Extraneous rectangular forms extend beyond anatomy."},
+    "anatomical_volumes": {"score": 22, "maximum": 30, "reason": "Rounded chest, abdominal, scapular, flank and pelvic volumes are recognizable around rotation. Abdominal divisions are often broad fused horizontal blocks rather than source paired muscles; side/flank and back forms are oversegmented into plates."},
+    "continuity_novel_angles": {"score": 17, "maximum": 25, "reason": "Full torso depth survives rotation, but dark sharp seams cross collar, shoulders, chest and waist, with apparent sheet-like edges and interrupted junctions. They may be grooves or gaps; topology requires separate inspection."},
+    "unwanted_invented_geometry": {"score": 5, "maximum": 15, "reason": "Neutral proofs visibly include rectangular sheets behind shoulders, a neck loop/thin edge, multiple nipple-like nodules, groin spikes and incidental slivers. These unsupported visible forms and sharp plate boundaries require clarification/cleanup; rectangle provenance is not independently resolved from renders."},
+    "total": 69,
+    "maximum": 100
+  },
+  "concrete_defects": [
+    "090/045/135/225/270/315: broad rectangular sheets behind neck/shoulders are visible; confirm whether exported geometry or proof-scene content before exact cleanup scope",
+    "000/180: thin loop/arched edge above/around neck stump and sharp shoulder transitions",
+    "270/225/315: paired breasts/chest carry multiple nipple-like nodules, especially one side; source has one nipple per pectoral",
+    "270 and obliques: groin source lines become projecting spikes/leaf-like strands",
+    "Collar/pectoral/shoulder and flank-waist boundaries show dark crack-like seams; cannot establish from images whether actual holes or deep grooves",
+    "Abdominal pairs fuse into broad horizontal blocks; back/side musculature has oversized plate-like divisions"
+  ],
+  "refinement_hours": {"minimum": 3, "maximum": 7, "basis": "Skilled cleanup/resculpt estimate for this artifact: remove or resolve sheets/loops/slivers, simplify nipple/groin forms, blend seams and reshape abdominal/flank transitions. Includes uncertainty if visible seams are actual mesh separation; excludes production retopology, rigging, garments and runtime acceptance."},
+  "accepted": true,
+  "acceptance_scope": "Usable experimental volumetric authoring candidate requiring substantial cleanup; acceptance is not approval of current incidental geometry",
+  "ready_garment_fitting_verified": false,
+  "production_approved": false,
+  "decision": "Accept as a refinable experimental torso candidate, not a ready fitting sculpt. Full anatomical volume is present, but unsupported sheets/loops, nodules, groin spikes and sharp seams require resolution.",
+  "confidence": "high for torso volume, orientation and visible artifacts; medium for labor and seam/sheet interpretation",
+  "limits": "Mesh hash verified; rendering proof does not establish connected components, watertightness, self-intersections or actual garment fitting. Rectangular proof content cannot be assigned conclusively to exported mesh versus scene from these images alone. No resource/loader/runtime audits or polygon-count-based quality inference. Hidden surfaces remain uncertain despite source drawings."
+}

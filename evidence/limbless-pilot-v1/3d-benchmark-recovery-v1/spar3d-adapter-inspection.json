@@ -1,0 +1,191 @@
+{
+  "state": "passed",
+  "inference_run": false,
+  "checkpoint_header_only": true,
+  "components": [
+    {
+      "name": "pdiff_image_tokenizer",
+      "checkpoint_tensors": 535,
+      "tied_groups": 96,
+      "exact_shapes": true
+    },
+    {
+      "name": "pdiff_camera_embedder",
+      "checkpoint_tensors": 2,
+      "tied_groups": 0,
+      "exact_shapes": true
+    },
+    {
+      "name": "pdiff_backbone",
+      "checkpoint_tensors": 304,
+      "tied_groups": 0,
+      "exact_shapes": true
+    },
+    {
+      "name": "image_tokenizer",
+      "checkpoint_tensors": 535,
+      "tied_groups": 96,
+      "exact_shapes": true
+    },
+    {
+      "name": "point_embedder",
+      "checkpoint_tensors": 166,
+      "tied_groups": 0,
+      "exact_shapes": true
+    },
+    {
+      "name": "tokenizer",
+      "checkpoint_tensors": 1,
+      "tied_groups": 0,
+      "exact_shapes": true
+    },
+    {
+      "name": "camera_embedder",
+      "checkpoint_tensors": 2,
+      "tied_groups": 0,
+      "exact_shapes": true
+    },
+    {
+      "name": "backbone",
+      "checkpoint_tensors": 359,
+      "tied_groups": 0,
+      "exact_shapes": true
+    },
+    {
+      "name": "post_processor",
+      "checkpoint_tensors": 8,
+      "tied_groups": 0,
+      "exact_shapes": true
+    },
+    {
+      "name": "decoder",
+      "checkpoint_tensors": 28,
+      "tied_groups": 0,
+      "exact_shapes": true
+    }
+  ],
+  "conditioning": {
+    "protocol": "experimental_native_core_posed_multi_image",
+    "input_views": [
+      "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-south.png",
+      "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-east.png",
+      "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\human\\body-north.png"
+    ],
+    "view_order": [
+      "south",
+      "east",
+      "north"
+    ],
+    "shared_crop_xyxy": [
+      38,
+      277,
+      474,
+      713
+    ],
+    "crop_ratio": 1.3,
+    "conditioning_resolution": 512,
+    "camera_c2w": [
+      [
+        [
+          [
+            0.0,
+            0.0,
+            1.0,
+            2.200000047683716
+          ],
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            1.0,
+            0.0,
+            6.123234262925839e-17,
+            1.3471115378436846e-16
+          ],
+          [
+            6.123234262925839e-17,
+            0.0,
+            -1.0,
+            -2.200000047683716
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        [
+          [
+            -1.2246468525851679e-16,
+            0.0,
+            -1.0,
+            -2.200000047683716
+          ],
+          [
+            -1.0,
+            0.0,
+            1.2246468525851679e-16,
+            2.6942230756873693e-16
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ]
+      ]
+    ],
+    "intrinsic": [
+      [
+        840.0188598632812,
+        0.0,
+        256.0
+      ],
+      [
+        0.0,
+        840.0188598632812,
+        256.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "pose_estimation": "0,-90,180 degrees about native +Z; default distance/FOV; drawings are not calibrated photographs",
+    "joint_conditioning": "B=1,Nv=3; native image/camera tokens concatenated for both point diffusion and scene reconstruction"
+  },
+  "camera_orientation_verified": true,
+  "joint_batch_shapes_verified": true
+}

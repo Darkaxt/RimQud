@@ -1,0 +1,42 @@
+{
+  "schema": "rimqud.3d-independent-review.v1",
+  "candidate": "reconviagen-v05",
+  "body": "dromad-male-standard",
+  "variant": "native-three-view-coarse-dromad-v6",
+  "complete_candidate": false,
+  "eligible_for_completed_candidate_ranking": false,
+  "scope": "Native VGGT/DINOv2 coarse intermediate only; full TRELLIS.2 hybrid pending. Target is actual longer-neck Dromad drawings, not historical Meshy image.",
+  "mesh_sha256": "29ca51051d7da2db591cacc882304a609789e44eb85f0bae738eff7c17486834",
+  "mesh_hash_verification": "Actual mesh.glb Get-FileHash SHA256 matches requested hash and proof.json",
+  "inspected": {
+    "mesh": "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/dromad/reconviagen-v05/native-three-view-coarse-dromad-v6/artifact/mesh.glb",
+    "proof": "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/dromad/reconviagen-v05/native-three-view-coarse-dromad-v6/artifact/proof/proof.json",
+    "geometry_only_renders": ["D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/dromad/reconviagen-v05/native-three-view-coarse-dromad-v6/artifact/proof/azimuth-000.png", "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/dromad/reconviagen-v05/native-three-view-coarse-dromad-v6/artifact/proof/azimuth-045.png", "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/dromad/reconviagen-v05/native-three-view-coarse-dromad-v6/artifact/proof/azimuth-090.png", "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/dromad/reconviagen-v05/native-three-view-coarse-dromad-v6/artifact/proof/azimuth-135.png", "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/dromad/reconviagen-v05/native-three-view-coarse-dromad-v6/artifact/proof/azimuth-180.png", "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/dromad/reconviagen-v05/native-three-view-coarse-dromad-v6/artifact/proof/azimuth-225.png", "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/dromad/reconviagen-v05/native-three-view-coarse-dromad-v6/artifact/proof/azimuth-270.png", "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/dromad/reconviagen-v05/native-three-view-coarse-dromad-v6/artifact/proof/azimuth-315.png"],
+    "source_drawings": ["D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/inputs/dromad/body-south.png", "D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/inputs/dromad/body-east.png", "D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/inputs/dromad/body-north.png"],
+    "render_detail": "All eight original-size neutral renders inspected"
+  },
+  "orientation": {"front": "270", "back": "090", "sides": ["000", "180"], "confidence": "high"},
+  "scores": {
+    "silhouette_proportions": {"score": 25, "maximum": 30, "reason": "Long forward-leaning neck, solid hump, broad chest, tapered waist and pelvis communicate target. Neck lean is pronounced and hump well separated, but lateral trunk/pelvis forms are inflated and shoulder/chest relationships deviate."},
+    "anatomical_volumes": {"score": 23, "maximum": 30, "reason": "Real volumetric neck, solid rounded hump, thorax, back, abdomen and pelvis, not a relief shell. Neck bulge becomes a raised oval patch; flank/lumbar pads are oversegmented and lateral pelvis has deep unsupported dimples."},
+    "continuity_novel_angles": {"score": 20, "maximum": 25, "reason": "Coherent rotatable neck-to-hump-to-torso mass across all angles. Sharp shoulder/chest edges, lumbar bands and pelvis dimples interrupt anatomy; no topology continuity verified."},
+    "unwanted_invented_geometry": {"score": 7, "maximum": 15, "reason": "Large groin leaf/spike cluster, oval neck applique-like relief, shoulder edge pinching, deep lateral pelvis recesses and line-like hump/back seams are unsupported forms."},
+    "total": 75,
+    "maximum": 100
+  },
+  "concrete_defects": [
+    "270/225/315 and sides000/180: large groin spike/leaf cluster projects beyond lower torso",
+    "270/225/315: neck shading/bulge becomes a raised oval patch with sharp surrounding rim rather than a continuous rounded bulge",
+    "000/180/045/135: lateral pelvis contains deep dimples/notches absent from source; exact through-hole status unknown",
+    "Side/rear views: lumbar/flank region becomes pronounced stacked pads; hump/back has incised cross/center lines",
+    "Chest/shoulder borders are pinched and comparatively sharp; source has smoother transitions"
+  ],
+  "refinement_hours": {"minimum": 3, "maximum": 6, "basis": "Hypothetical skilled labor estimate for THIS intermediate if used independently; not a prescription to edit it. Covers visible anatomy/artifact correction, excludes upcoming hybrid generation, garments, rigging and production. Final hybrid may materially change effort."},
+  "accepted": true,
+  "acceptance_scope": "Useful experimental coarse intermediate with full rotatable volume only",
+  "ready_garment_fitting_verified": false,
+  "production_approved": false,
+  "decision": "Useful coarse long-neck Dromad volume, but not the completed candidate or a ready fitting sculpt. Exclude from completed-candidate ranking pending full hybrid output.",
+  "confidence": "high for full volume, orientation and visible defects; medium for labor and exact source-side angle interpretation",
+  "limits": "Actual hash verified. No topology, watertightness, actual garment fitting, runtime or production verification. Source side is stylized/partly oblique; exact hidden surfaces and cavity topology remain uncertain. No runtime/resource/normalization audit or polygon-count-based inference."
+}
