@@ -1,8 +1,16 @@
-# Single-image reconstruction benchmark
+# Body reconstruction benchmark
 
 The authoritative scope is [the benchmark specification](../../docs/3d-model-benchmark.md).
 The target is the coherent, rotatable Meshy body, including anatomical volumes
 at intermediate angles. A textured silhouette match is insufficient.
+
+The [current screenshot gallery](../../README.md#current-3d-reconstruction-study--2026-10-25)
+shows the same45-degree neutral renders for the human, Sheeptaur and Dromad
+outputs from TripoSG (default) and ReconViaGen (execution-failure fallback).
+The uncapped ReconViaGen Sheeptaur underside remains linked as evidence of its
+six-leg defect. `publish_readme_screenshots.py` copies the exact original PNGs,
+verifies model/image hashes and records their provenance; it does not regenerate
+or modify the images. Current mean scores are76.7 and73.0, respectively.
 
 Persistent environment: `D:/Tools/RimQud/3d-benchmark-v1`.
 Historical preparation evidence: `evidence/limbless-pilot-v1/3d-benchmark-setup-v1`.

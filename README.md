@@ -4,6 +4,40 @@ Research toward a **high-contrast, Qud-faithful visual overhaul** using selected
 RimWorld rendering techniques and locally sourced rendering resources. Qud keeps
 its own simulation and controls.
 
+## Current 3D reconstruction study — 2026-10-25
+
+**TripoSG is the default generator for new body shapes; ReconViaGen is the sole
+fallback if generation crashes or fails to export.** Their equal-weight means
+across the human, Sheeptaur and Dromad fixtures are **76.7/100** and **73.0/100**.
+Successful outputs receive correction and independent review; new shapes do not
+restart the model benchmark.
+
+These are actual neutral Blender renders of the generated meshes at the same
+45-degree camera angle. They show geometry without learned textures and are
+authoring studies, not gameplay screenshots or approved clothing-fitting meshes.
+
+**Default: TripoSG** — front-image reconstruction.
+
+| Human — 79/100 | Sheeptaur — 79/100 | Dromad — 72/100 |
+|---|---|---|
+| [<img src="docs/images/3d-benchmark/triposg-human.png" width="240" alt="TripoSG human mesh at 45 degrees">](docs/images/3d-benchmark/triposg-human.png) | [<img src="docs/images/3d-benchmark/triposg-sheeptaur.png" width="240" alt="TripoSG four-legged Sheeptaur mesh at 45 degrees">](docs/images/3d-benchmark/triposg-sheeptaur.png) | [<img src="docs/images/3d-benchmark/triposg-dromad.png" width="240" alt="TripoSG Dromad mesh at 45 degrees">](docs/images/3d-benchmark/triposg-dromad.png) |
+
+**Fallback: ReconViaGen** — complete three-view hybrid reconstruction.
+
+| Human — 82/100 | Sheeptaur — 60/100 | Dromad — 77/100 |
+|---|---|---|
+| [<img src="docs/images/3d-benchmark/reconviagen-human.png" width="240" alt="ReconViaGen human full hybrid mesh at 45 degrees">](docs/images/3d-benchmark/reconviagen-human.png) | [<img src="docs/images/3d-benchmark/reconviagen-sheeptaur.png" width="240" alt="ReconViaGen Sheeptaur full hybrid mesh with extra legs">](docs/images/3d-benchmark/reconviagen-sheeptaur.png) | [<img src="docs/images/3d-benchmark/reconviagen-dromad.png" width="240" alt="ReconViaGen Dromad full hybrid mesh at 45 degrees">](docs/images/3d-benchmark/reconviagen-dromad.png) |
+
+The ReconViaGen Sheeptaur completed after removing the test caps, peaking at
+13.88 GB private RAM and 11.15 GB sampled dedicated VRAM. Its
+[underside render](docs/images/3d-benchmark/reconviagen-sheeptaur-underside.png)
+confirms six legs, so the raw mesh requires anatomical correction. Selecting a
+generator does not approve every output; the TripoSG Dromad also needs repair.
+
+[Full benchmark, reviews and resource measurements](evidence/limbless-pilot-v1/3d-benchmark-recovery-v1/REPORT.md)
+· [Default/fallback policy](evidence/limbless-pilot-v1/3d-benchmark-recovery-v1/selection.json)
+· [Screenshot provenance](docs/images/3d-benchmark/manifest.json).
+
 **Art completion reset, 2026-10-20: every entry is unfinished.** Earlier claims
 of a completed village conversion were incorrect: loading layers and passing
 native tests did not prove the agreed art workflow, fit or visual quality.
