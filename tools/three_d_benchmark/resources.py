@@ -1,7 +1,8 @@
 """Windows process-tree memory accounting. No model code is imported here.
 
-Job memory is hard-capped private commitment. GPU counters are sampled, NOT a
-hard driver quota. A missing counter provider is an error, never a zero sample.
+Default job memory is hard-capped private commitment. Explicit None limits retain
+ownership and measurement without caps. GPU counters are sampled, NOT a hard
+driver quota. A missing counter provider is an error, never a zero sample.
 """
 from __future__ import annotations
 
@@ -138,12 +139,14 @@ class Job:
         self.handle = K.CreateJobObjectW(None, None)
         checked(self.handle)
         info = Extended()
-        info.basic.flags = 0x2000 | 0x200  # kill on close; job-wide private commitment
+        info.basic.flags = 0x2000  # retain descendant ownership and kill on close
         # Leave explicit accounting headroom: the synthetic audit observed a
         # small native peak above the exact requested commit threshold before
         # Python received MemoryError. The user's ceiling remains unchanged.
-        self.commit_limit = limit - min(100_000_000, limit // 10)
-        info.job_limit = self.commit_limit
+        self.commit_limit = None if limit is None else limit - min(100_000_000, limit // 10)
+        if self.commit_limit is not None:
+            info.basic.flags |= 0x200  # job-wide private commitment
+            info.job_limit = self.commit_limit
         checked(K.SetInformationJobObject(self.handle, 9, C.byref(info), C.sizeof(info)))
         self.process = None
 
@@ -236,8 +239,10 @@ def supervise(argv, cwd, env, out, ram_limit=10_000_000_000,
     result = {"argv": argv, "ram_limit_bytes": ram_limit, "vram_limit_bytes": vram_limit,
               "native_job_commit_limit_bytes": job.commit_limit,
               "measurement_mode": 'synthetic_cpu_only' if audit_cpu_only else 'gpu_supervised',
-              "ram_enforcement": "hard job-wide private commitment; sampled working-set sum",
-              "gpu_enforcement": "sampled process-tree dedicated usage; not hard driver quota",
+              "ram_enforcement": ("measurement only; no job commitment or resident cap" if ram_limit is None else
+                                  "hard job-wide private commitment; sampled working-set sum"),
+              "gpu_enforcement": ("measurement only; no dedicated usage cap" if vram_limit is None else
+                                  "sampled process-tree dedicated usage; not hard driver quota"),
               "sample_interval_seconds": interval, "samples": 0, "seen_pids": [],
               "peak_working_set_sum": 0, "peak_private_sum": 0,
               "peak_sampled_dedicated_gpu": 0, "peak_sampled_shared_gpu": 0,
@@ -267,10 +272,10 @@ def supervise(argv, cwd, env, out, ram_limit=10_000_000_000,
                     row["gpu"] = values
                     result["peak_sampled_dedicated_gpu"] = max(result["peak_sampled_dedicated_gpu"], values["Dedicated Usage"])
                     result["peak_sampled_shared_gpu"] = max(result["peak_sampled_shared_gpu"], values["Shared Usage"])
-                    if values["Dedicated Usage"] > vram_limit and not result["termination_reason"]:
+                    if vram_limit is not None and values["Dedicated Usage"] > vram_limit and not result["termination_reason"]:
                         result["termination_reason"] = "dedicated_vram_limit_exceeded"
                         job.stop()
-                if row["working_set_sum"] > ram_limit and not result["termination_reason"]:
+                if ram_limit is not None and row["working_set_sum"] > ram_limit and not result["termination_reason"]:
                     result["termination_reason"] = "resident_ram_limit_exceeded"
                     job.stop()
                 stream.write(json.dumps(row)+"\n")

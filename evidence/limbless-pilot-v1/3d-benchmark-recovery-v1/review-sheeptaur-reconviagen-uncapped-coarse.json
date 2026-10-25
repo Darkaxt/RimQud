@@ -1,0 +1,51 @@
+{
+  "schema": "rimqud.3d-independent-review.v1",
+  "candidate": "reconviagen-v05",
+  "body": "sheeptaur-male-standard",
+  "variant": "uncapped-coarse-sheep-v6",
+  "complete_candidate": false,
+  "eligible_for_completed_candidate_ranking": false,
+  "scope": "Uncapped native coarse intermediate only; forthcoming full hybrid is a separate assessment",
+  "mesh_sha256": "6cb3c954219a156d36df2826481f9c154eecc9b9ed198a84a5fb93a20e1814f1",
+  "mesh_hash_verification": "Actual mesh.glb Get-FileHash SHA256 matches requested hash and both proof records",
+  "inspected": {
+    "artifact_root": "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/sheeptaur/reconviagen-v05/uncapped-coarse-sheep-v6/artifact",
+    "geometry_only_renders": ["proof/azimuth-000.png", "proof/azimuth-045.png", "proof/azimuth-090.png", "proof/azimuth-135.png", "proof/azimuth-180.png", "proof/azimuth-225.png", "proof/azimuth-270.png", "proof/azimuth-315.png"],
+    "additional_geometry_renders": ["leg-audit/front-low.png", "leg-audit/side-low.png", "leg-audit/rear-low.png", "leg-audit/underside.png"],
+    "additional_proof": "leg-audit/proof.json",
+    "source_drawings": ["C:/Users/darka/Documents/Projects/RimQud/local/limbless-pilot-v1/bodies/sheeptaur/male/standard/body-south.png", "C:/Users/darka/Documents/Projects/RimQud/local/limbless-pilot-v1/bodies/sheeptaur/male/standard/body-east.png", "C:/Users/darka/Documents/Projects/RimQud/local/limbless-pilot-v1/bodies/sheeptaur/male/standard/body-north.png"],
+    "render_detail": "All eight original-size azimuths and all four additional low/underside views inspected"
+  },
+  "orientation": {"front": "270", "back": "090", "sides": ["000", "180"], "confidence": "high"},
+  "animal_leg_check": {
+    "required": 4,
+    "status": "fail",
+    "visually_distinct_terminal_limb_ends": 6,
+    "layout": "Three bilateral pairs along animal barrel",
+    "basis": "Underside shows six separate terminal end surfaces around belly. Side-low distinguishes anterior, middle and posterior appendage pairs; front-low also exposes six ends. Rear haunches connect to the rear pair, while middle appendages have their own end surfaces, so this is not merely counting a haunch and its lower foot twice.",
+    "confidence": "high for six visual terminal appendages; skeletal/topological leg count unverified"
+  },
+  "scores": {
+    "silhouette_proportions": {"score": 20, "maximum": 30, "reason": "Recognizable upright torso over elongated animal barrel and small rear tail; body depth exists. Extra limb pair and bulky low-hanging belly alter quadruped silhouette; human torso is narrow/elongated with reduced chest hierarchy."},
+    "anatomical_volumes": {"score": 16, "maximum": 30, "reason": "Full torso/barrel/haunch volume, not a flat shell, but six terminal limbs replace required four. Human abdomen is a narrow relief strip, body wool forms coarse irregular plates and front junction is overbuilt."},
+    "continuity_novel_angles": {"score": 15, "maximum": 25, "reason": "Continuous-looking hybrid barrel and upright torso survive rotation, yet accessory appendages and deep uneven limb/junction divisions break source anatomical coherence. Actual connectivity not audited."},
+    "unwanted_invented_geometry": {"score": 5, "maximum": 15, "reason": "Accessory limb pair, coarse plate-like wool, recessed foreleg details, chest-border rail and nipple clusters are unsupported. Tail is present but rough; source linework has become sharp geometry."},
+    "total": 56,
+    "maximum": 100
+  },
+  "concrete_defects": [
+    "Underside/front-low/side-low: six distinct terminal appendages, not exactly four",
+    "000/180: coarse bulky wool/limb masses hang around deep barrel, obscuring intended four-limb body organization",
+    "270/225/315: narrow central abdominal strip and inflated animal front-junction mass differ from source human-to-animal hierarchy",
+    "Front-low: deep circular/pocket-like details on anterior appendages and sharp chest/nipple borders",
+    "Wool is coarse angular plate geometry; tail recognizable but rough"
+  ],
+  "refinement_hours": {"minimum": 8, "maximum": 14, "basis": "Hypothetical skilled work to correct limb organization, hybrid proportions and coarse surface on THIS intermediate; not instruction to edit before full hybrid. Excludes upcoming model stage, production topology, garments, rigging and runtime acceptance."},
+  "accepted": false,
+  "acceptance_scope": "Diagnostic coarse intermediate only; rejected as usable current authoring/fitting base due to accessory limb pair",
+  "ready_garment_fitting_verified": false,
+  "production_approved": false,
+  "decision": "Reject current intermediate as a usable four-legged fitting foundation. Six terminal appendages are supported by underside/low views; full hybrid must be assessed independently and remains outside completed-candidate ranking here.",
+  "confidence": "high for visual limb failure, orientation and full barrel depth; medium for labor estimate",
+  "limits": "Actual hash verified; additional proof records unchanged geometry. Visual terminal-end count is not a skeleton or connected-component audit. No topology, watertightness, actual garment fit or production/runtime verification. Source hidden surfaces uncertain; no resource or pipeline-cause/model-wide claim. TripoSG optional back-wool design acceptance is not generalized to this artifact."
+}

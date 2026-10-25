@@ -167,3 +167,12 @@ continuation chains, measured limits, descendant exit and all eight reviewed
 views before generating the comparison. Additional Sheeptaur underside views
 must support an explicit four-leg decision; a successful export is not a quality
 pass. No report or score establishes garment fitting or game acceptance.
+
+The user's2026-10-25 Sheeptaur extension explicitly permits `--uncapped` on
+`recon_coarse.py` and `recon_hybrid.py`. It propagates to every phase, omits the
+PyTorch allocator-fraction cap and passes None RAM/VRAM limits to the same
+measured process-tree supervisor. Default invocations retain the10GB profile.
+Use an explicit task-owned `--scratch` path. `audit_uncapped.py` verifies the
+native job flags and measurement-only behavior with bounded synthetic work;
+the existing capped audit verifies regression behavior. Uncapped exports are
+reported separately and cannot alter the original10GB ranking.

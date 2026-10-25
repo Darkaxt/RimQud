@@ -121,3 +121,25 @@ is opened by this experiment. The final choice retains full joint-three-view
 ReconViaGen for human/Dromad and the explicitly front-only, user-accepted TripoSG
 Sheeptaur. Required sculpt cleanup and actual garment fitting remain authoring
 work, not completed benchmark acceptance claims.
+
+## Authorized uncapped Sheeptaur extension — 2026-10-25
+
+The user explicitly requested another ReconViaGen Sheeptaur attempt with the RAM
+and VRAM limits removed. For this extension only, omit native job commitment and
+resident limits, sampled GPU breach termination and PyTorch allocator-fraction
+caps. Keep process-tree ownership, live measurement, sequential execution and
+preserved logs. Physical host/GPU capacity still applies. The original capped
+benchmark and rankings remain historical evidence; label the new attempts
+`resource_profile: uncapped` and report them separately.
+
+Within the existing ACTIVE authoring Stage1, the extension is COMPLETE. Required
+outcome: resume the exact failed coarse latent under the uncapped profile; if it
+exports, continue the full native1024 hybrid with the same three views, settings,
+weights and RNG lineage; render/review every new conversion, then record quality,
+measured resources, outcome and the resulting Sheeptaur recommendation. Preserve
+actual failures and diagnose setup defects. No garment/game rollout is authorized.
+
+Outcome: the same retained latent decoded at13.88GB private RAM/11.15GB sampled
+dedicated GPU, and the full native hybrid exported. Final independent review60/100
+rejects six legs instead of four. The uncapped experiment is complete, but that
+mesh is not accepted for fitting; TripoSG remains the Sheeptaur selection.

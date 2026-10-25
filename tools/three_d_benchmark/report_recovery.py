@@ -31,9 +31,10 @@ def main():
         if attempt['state'] in ('EXPORTED','INTERMEDIATE_EXPORTED') and not attempt.get('invalid_configuration'):
             body,candidate=key.split('/')[:2]
             protocol=attempt.get('protocol','single_image_baseline' if candidate=='triposr' else 'unknown')
-            selected[(body,candidate,protocol)]=(key,attempt)
+            profile=attempt.get('resource_profile','benchmark_10GB')
+            selected[(body,candidate,protocol,profile)]=(key,attempt)
     rows=[];sections={}
-    for (body,candidate,protocol),(key,attempt) in sorted(selected.items()):
+    for (body,candidate,protocol,profile),(key,attempt) in sorted(selected.items()):
         artifact=Path(attempt['path'])/'artifact';mesh=artifact/'mesh.glb'
         assert mesh.is_file(),'Successful model process has no mesh'
         mesh_sha=sha(mesh)
@@ -51,7 +52,11 @@ def main():
         assert all(r['all_descendants_exited'] for r in results),'Owned model process remains'
         metrics={name:max(r[name] for r in results) for name in [
             'peak_private_sum','peak_working_set_sum','peak_sampled_dedicated_gpu','peak_job_committed_bytes']}
-        assert all(metrics[k]<=10_000_000_000 for k in metrics if k!='peak_job_committed_bytes')
+        if profile=='uncapped':
+            own_result=attempt['result']
+            assert all(own_result[k] is None for k in ('ram_limit_bytes','vram_limit_bytes','native_job_commit_limit_bytes'))
+        else:
+            assert all(metrics[k]<=10_000_000_000 for k in metrics if k!='peak_job_committed_bytes')
         seconds=sum(r['duration_seconds'] for r in results)
         proof_path=artifact/'proof/proof.json';verified=False
         if proof_path.exists():
@@ -92,6 +97,7 @@ def main():
         hours=review.get('refinement_hours') if review else None
         protocol=attempt.get('protocol','single_image_baseline' if candidate=='triposr' else 'unknown')
         row={'body':body,'candidate':candidate,'attempt':key,'protocol':protocol,
+             'resource_profile':profile,
              'complete_candidate':attempt.get('complete_candidate',True),
              'mesh_sha256':mesh_sha,'metrics':metrics,'duration_seconds_including_parent':seconds,
              'proof_verified':verified,'independent_review':str(pair[0]) if pair else None,
@@ -112,8 +118,13 @@ def main():
         section=[f'## {body.title()} — {candidate}',
                  f"Protocol: {protocol}. Score: {score if score is not None else 'awaiting review'}/100.",
                  link('Mesh GLB',mesh)+' · '+link('Rotatable Blender inspection',artifact/'inspection.blend')]
+        if profile=='uncapped':
+            section += ['**Uncapped extension; excluded from the10GB ranking.** No configured RAM/VRAM limits. '
+                        f"Own run{attempt['result']['duration_seconds']:.1f}s; chain{seconds:.1f}s; "
+                        f"sampled peak private{metrics['peak_private_sum']/1e9:.2f}GB/dedicatedGPU{metrics['peak_sampled_dedicated_gpu']/1e9:.2f}GB. "
+                        'Physical hardware limits and measurement qualifications still apply.']
         if not row['complete_candidate']:
-            section += ['**Intermediate only.** This is ReconViaGen\'s native VGGT/DINOv2 coarse geometry. The required TRELLIS.2/DINOv3 hybrid shape stage has not run. This result is excluded from completed-candidate ranking.']
+            section += ['**Intermediate only.** This is ReconViaGen\'s native VGGT/DINOv2 coarse geometry, not a completed full hybrid result. It is excluded from completed-candidate ranking.']
         user_coarse_path=EVIDENCE/'user-human-reconviagen-coarse-assessment.json'
         if user_coarse_path.exists():
             user_coarse=json.loads(user_coarse_path.read_text())
@@ -143,11 +154,12 @@ def main():
                         f'![Oblique geometry](<{(artifact/"proof/azimuth-315.png").as_posix()}>)']
         section += ['Source views: '+ ' · '.join(link(view,record['inputs'][body][view]['path'])
                                                for view in ['south','east','north'])]
-        sections[(body,candidate,protocol)]='\n\n'.join(section)
+        sections[(body,candidate,protocol,profile)]='\n\n'.join(section)
     rows.sort(key=lambda r:({'human':0,'sheeptaur':1,'dromad':2}[r['body']],
                            -(r['score'] if r['score'] is not None else -1),r['candidate']))
-    intermediate_rows=[r for r in rows if not r['complete_candidate']]
-    rows=[r for r in rows if r['complete_candidate']]
+    uncapped_rows=[r for r in rows if r['resource_profile']=='uncapped']
+    intermediate_rows=[r for r in rows if not r['complete_candidate'] and r['resource_profile']!='uncapped']
+    rows=[r for r in rows if r['complete_candidate'] and r['resource_profile']!='uncapped']
     cumulative={}
     for key,attempt in attempts.items():
         candidate=key.split('/')[1]
@@ -161,7 +173,7 @@ def main():
     if selection:
         assert selection['status']=='COMPLETE' and not selection['remaining_benchmark_requirements']
         assert reviewed_human=={'triposg','pixal3d','spar3d','hi3dgen','triposr','reconviagen-v05','trellis2-fp8'}
-        assert all(r['proof_verified'] and r['independent_review'] for r in rows+intermediate_rows)
+        assert all(r['proof_verified'] and r['independent_review'] for r in rows+intermediate_rows+uncapped_rows)
         assert all(a['state'] in ('EXPORTED','INTERMEDIATE_EXPORTED','FAILED') for a in attempts.values())
         assert all(a['result']['all_descendants_exited'] for a in attempts.values() if a.get('result'))
         assert {choice['body'] for choice in selection['selected_by_body']}=={'human','sheeptaur','dromad'}
@@ -175,6 +187,7 @@ def main():
                        +'Required species challenges and final comparison remain to reconcile.')
                       if dino_ready else 'Pixal3D, ReconViaGen and TRELLIS.2 await verified official DINOv3 checkpoint access and complete generation.')
     summary={'status':status,'parent_stage':1,'parent_stage_status':'ACTIVE','exports':rows,'access':access,
+             'uncapped_extension_exports':uncapped_rows,
              'intermediate_exports':intermediate_rows,
              'invalid_configuration_attempts':{k:a['invalid_configuration'] for k,a in attempts.items() if a.get('invalid_configuration')},
              'cumulative_corrective_seconds_by_candidate':cumulative,
@@ -198,13 +211,18 @@ def main():
           '*Sampled process-tree maxima; dedicated VRAM is not an instantaneous hard quota. Native private-commit enforcement and all-descendant exit were checked. Raw OS job peak can include denied allocations. Times include the parent run when decoding continued a saved latent; earlier exploratory repairs are recorded separately.',
           ('DINOv3: authenticated official checkpoint access confirmed and CLI download independently size/SHA256 verified. The shared access blocker is resolved; native complete-model exports are included below.' if dino_ready else 'DINOv3: repository-author approval was pending at the last successful authenticated check; later access failures did not establish new approval or denial.')+' SPAR3D: official checkpoint independently hash-verified and human geometry exported under both recorded protocols. Failed runs remain in manifest.json and their persistent directories.',
           'Earlier TripoSG fragment outputs used a generic scheduler instead of the checkpoint-declared custom scheduler, whose flow update has the opposite sign. Those artifacts and reviews are preserved, but excluded from model-quality ranking. The corrected scheduler is verified by triposg-scheduler-audit.json; the table includes fresh corrected runs.',
-          *[sections[(r['body'],r['candidate'],r['protocol'])] for r in rows],
+          *[sections[(r['body'],r['candidate'],r['protocol'],r['resource_profile'])] for r in rows],
           *(['# Native pipeline intermediates — excluded from final ranking',
-             *[sections[(r['body'],r['candidate'],r['protocol'])] for r in intermediate_rows]] if intermediate_rows else [])]
+             *[sections[(r['body'],r['candidate'],r['protocol'],r['resource_profile'])] for r in intermediate_rows]] if intermediate_rows else []),
+          *(['# Uncapped Sheeptaur extension — separate from10GB benchmark',
+             link('Extension outcome and recommendation',EVIDENCE/'uncapped-sheeptaur.md'),
+             *[sections[(r['body'],r['candidate'],r['protocol'],r['resource_profile'])] for r in uncapped_rows]] if uncapped_rows else [])]
     (EVIDENCE/'REPORT.md').write_text('\n\n'.join(text)+'\n',encoding='utf-8')
     print(json.dumps({'exports_verified':len(rows),'all_exports_reviewed':all(r['independent_review'] for r in rows),
                       'intermediate_exports_verified':len(intermediate_rows),
                       'all_intermediates_reviewed':all(r['independent_review'] for r in intermediate_rows),
+                      'uncapped_exports_verified':len(uncapped_rows),
+                      'all_uncapped_exports_reviewed':all(r['independent_review'] for r in uncapped_rows),
                       'status':status,'report':str(EVIDENCE/'REPORT.md')}))
 
 

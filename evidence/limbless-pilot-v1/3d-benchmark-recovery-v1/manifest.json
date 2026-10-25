@@ -3427,6 +3427,218 @@
         "all_descendants_exited": true,
         "duration_seconds": 200.83467469998868
       }
+    },
+    "sheeptaur/reconviagen-v05/uncapped-coarse-sheep-v6": {
+      "state": "INTERMEDIATE_EXPORTED",
+      "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\sheeptaur\\reconviagen-v05\\uncapped-coarse-sheep-v6",
+      "reason": "User authorized removal of RAM/VRAM caps; resume exact original three-view latent without resampling",
+      "started_utc": "2026-10-25T10:26:39.834356+00:00",
+      "protocol": "native_multi_image_coarse_intermediate",
+      "complete_candidate": false,
+      "input_views": [
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\sheeptaur\\male\\standard\\body-south.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\sheeptaur\\body-south.png",
+          "sha256": "a8b7b8423fcd36caa15153f47f680529fcb611fc941f09c44558a6596069b2a5",
+          "role": "inference_and_evaluation",
+          "view": "south"
+        },
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\sheeptaur\\male\\standard\\body-east.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\sheeptaur\\body-east.png",
+          "sha256": "8c369f0f9e3e9efb5b8a842559449fadfb848cb588885421394b17a129b09edf",
+          "role": "inference_and_evaluation",
+          "view": "east"
+        },
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\sheeptaur\\male\\standard\\body-north.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\sheeptaur\\body-north.png",
+          "sha256": "a9fc5cccf1714131f560eefad2b2c3e46a2cd2d7a2a5226b1f1429844fed05b8",
+          "role": "inference_and_evaluation",
+          "view": "north"
+        }
+      ],
+      "resource_profile": "uncapped",
+      "source_revision": "19a902f54edb52194bc78dbea37d60278a2cddbe",
+      "code": {
+        "bounded_flexicubes.py": "3e2193d97533b58513a73d4208d8f2117b73528c14d89ae2046a6c9d3c24d3aa",
+        "bounded_weights.py": "4d35b020af3b5c2d61c6ba0d4b8a03ff2152c3b24e88014e45aa05993e32c1bf",
+        "recon_coarse.py": "f8e3b86876a1cd4457154e59e12378c7144f702646db9d2267d9fc69d09b340e"
+      },
+      "continuation": {
+        "attempt": "sheeptaur/reconviagen-v05/native-three-view-coarse-sheep-v5",
+        "latent_sha256": "d41b1775d51bee54a1dd62dbfc07e49b4e434bc60bf8ecd46e7a6a67eafd1dc9"
+      },
+      "result": {
+        "argv": [
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\envs\\reconviagen-v05\\Scripts\\python.exe",
+          "-u",
+          "-B",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\sheeptaur\\reconviagen-v05\\uncapped-coarse-sheep-v6\\code\\recon_coarse.py",
+          "--phase",
+          "all",
+          "--out",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\sheeptaur\\reconviagen-v05\\uncapped-coarse-sheep-v6\\artifact",
+          "--resume-latent",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\sheeptaur\\reconviagen-v05\\native-three-view-coarse-sheep-v5\\artifact\\structured-latent.pt",
+          "--uncapped"
+        ],
+        "ram_limit_bytes": null,
+        "vram_limit_bytes": null,
+        "native_job_commit_limit_bytes": null,
+        "measurement_mode": "gpu_supervised",
+        "ram_enforcement": "measurement only; no job commitment or resident cap",
+        "gpu_enforcement": "measurement only; no dedicated usage cap",
+        "sample_interval_seconds": 0.1,
+        "samples": 1765,
+        "seen_pids": [
+          47376,
+          47528,
+          50980,
+          54596,
+          70880,
+          90116
+        ],
+        "peak_working_set_sum": 2257588224,
+        "peak_private_sum": 13878181888,
+        "peak_sampled_dedicated_gpu": 11151577088,
+        "peak_sampled_shared_gpu": 209715200,
+        "termination_reason": null,
+        "root_pid": 90116,
+        "exit_code": 0,
+        "peak_job_committed_bytes": 13882322944,
+        "all_descendants_exited": true,
+        "duration_seconds": 178.7942259000265
+      }
+    },
+    "sheeptaur/reconviagen-v05/uncapped-full-hybrid-sheep-v7": {
+      "state": "EXPORTED",
+      "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\sheeptaur\\reconviagen-v05\\uncapped-full-hybrid-sheep-v7",
+      "reason": "User authorized uncapped full ReconViaGen Sheeptaur continuation from exact original three-view coarse latent",
+      "complete_candidate": true,
+      "started_utc": "2026-10-25T10:31:08.320765+00:00",
+      "protocol": "native_three_view_full_mesh_hybrid1024_cascade",
+      "input_views": [
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\sheeptaur\\male\\standard\\body-south.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\sheeptaur\\body-south.png",
+          "sha256": "a8b7b8423fcd36caa15153f47f680529fcb611fc941f09c44558a6596069b2a5",
+          "role": "inference_and_evaluation",
+          "view": "south"
+        },
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\sheeptaur\\male\\standard\\body-east.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\sheeptaur\\body-east.png",
+          "sha256": "8c369f0f9e3e9efb5b8a842559449fadfb848cb588885421394b17a129b09edf",
+          "role": "inference_and_evaluation",
+          "view": "east"
+        },
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\sheeptaur\\male\\standard\\body-north.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\sheeptaur\\body-north.png",
+          "sha256": "a9fc5cccf1714131f560eefad2b2c3e46a2cd2d7a2a5226b1f1429844fed05b8",
+          "role": "inference_and_evaluation",
+          "view": "north"
+        }
+      ],
+      "source_revision": "19a902f54edb52194bc78dbea37d60278a2cddbe",
+      "resource_profile": "uncapped",
+      "code": {
+        "bounded_weights.py": "4d35b020af3b5c2d61c6ba0d4b8a03ff2152c3b24e88014e45aa05993e32c1bf",
+        "recon_hybrid.py": "a38e8e31bdf693127c286a9bd81c7ed5c30e7903cac81ddcb7c94243ed49d5b5"
+      },
+      "geometry_asset_revision": "af44b45f2e35a493886929c6d786e563ec68364d",
+      "geometry_assets": {
+        "ckpts/shape_dec_next_dc_f16c32_fp16.json": {
+          "path": "ckpts\\shape_dec_next_dc_f16c32_fp16.json",
+          "bytes": 678,
+          "sha256": "5f1b856dffce79466fb18f5f0eefc08f08c673b24b3c05b20359c0b6d318a209"
+        },
+        "ckpts/shape_dec_next_dc_f16c32_fp16.safetensors": {
+          "path": "ckpts\\shape_dec_next_dc_f16c32_fp16.safetensors",
+          "bytes": 948490494,
+          "sha256": "e3b718d3e43e4f8780e9a24ac6fff231811a67e3b058e336e10fe654c911d581"
+        },
+        "ckpts/slat_flow_img2shape_dit_1_3B_1024_bf16.json": {
+          "path": "ckpts\\slat_flow_img2shape_dit_1_3B_1024_bf16.json",
+          "bytes": 458,
+          "sha256": "7ebd6d367393f52fee9e92c2b3d727a9026a338549c6a6fa84c7ea122140ffdd"
+        },
+        "ckpts/slat_flow_img2shape_dit_1_3B_1024_bf16.safetensors": {
+          "path": "ckpts\\slat_flow_img2shape_dit_1_3B_1024_bf16.safetensors",
+          "bytes": 2584574424,
+          "sha256": "07cd0596f634c5adc1890023d16023afc5eed02fb84b22bb23aff5bf0030fbbd"
+        },
+        "ckpts/slat_flow_img2shape_dit_1_3B_512_bf16.json": {
+          "path": "ckpts\\slat_flow_img2shape_dit_1_3B_512_bf16.json",
+          "bytes": 458,
+          "sha256": "ddbd7a1d34ce9a8e7af2f6ef9ae686d9ab49f69e62dacb98d8409b511cdbd5e2"
+        },
+        "ckpts/slat_flow_img2shape_dit_1_3B_512_bf16.safetensors": {
+          "path": "ckpts\\slat_flow_img2shape_dit_1_3B_512_bf16.safetensors",
+          "bytes": 2584574424,
+          "sha256": "ec5e0917ef9b7e25ad51dffc7d19687a42019871f94239f2fa7f86264c55b70f"
+        },
+        "pipeline.json": {
+          "path": "pipeline.json",
+          "bytes": 4186,
+          "sha256": "222c359ab1ed9bc6735a640a34f95d47f8681b9bc4aaa101bfb80274676253c6"
+        }
+      },
+      "continuation": {
+        "attempt": "sheeptaur/reconviagen-v05/uncapped-coarse-sheep-v6",
+        "mesh_sha256": "6cb3c954219a156d36df2826481f9c154eecc9b9ed198a84a5fb93a20e1814f1",
+        "mesh_path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\sheeptaur\\reconviagen-v05\\uncapped-coarse-sheep-v6\\artifact\\mesh.glb"
+      },
+      "result": {
+        "argv": [
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\envs\\reconviagen-v05\\Scripts\\python.exe",
+          "-u",
+          "-B",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\sheeptaur\\reconviagen-v05\\uncapped-full-hybrid-sheep-v7\\code\\recon_hybrid.py",
+          "--phase",
+          "all",
+          "--out",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\sheeptaur\\reconviagen-v05\\uncapped-full-hybrid-sheep-v7\\artifact",
+          "--uncapped"
+        ],
+        "ram_limit_bytes": null,
+        "vram_limit_bytes": null,
+        "native_job_commit_limit_bytes": null,
+        "measurement_mode": "gpu_supervised",
+        "ram_enforcement": "measurement only; no job commitment or resident cap",
+        "gpu_enforcement": "measurement only; no dedicated usage cap",
+        "sample_interval_seconds": 0.1,
+        "samples": 2384,
+        "seen_pids": [
+          10244,
+          15456,
+          24900,
+          27396,
+          28144,
+          28316,
+          38744,
+          65544,
+          68976,
+          70672,
+          70744,
+          75932,
+          85964,
+          93444,
+          102648,
+          103836
+        ],
+        "peak_working_set_sum": 3283890176,
+        "peak_private_sum": 12710944768,
+        "peak_sampled_dedicated_gpu": 8542568448,
+        "peak_sampled_shared_gpu": 75497472,
+        "termination_reason": null,
+        "root_pid": 28316,
+        "exit_code": 0,
+        "peak_job_committed_bytes": 12744564736,
+        "all_descendants_exited": true,
+        "duration_seconds": 241.43476000003284
+      }
     }
   },
   "resource_limits_unchanged": true

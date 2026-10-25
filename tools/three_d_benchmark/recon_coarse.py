@@ -34,7 +34,8 @@ def worker(args):
     import torch
     from accelerate import init_empty_weights
     from bounded_weights import load_into_empty
-    torch.cuda.set_per_process_memory_fraction(9_500_000_000/torch.cuda.get_device_properties(0).total_memory)
+    if not args.uncapped:
+        torch.cuda.set_per_process_memory_fraction(9_500_000_000/torch.cuda.get_device_properties(0).total_memory)
     sys.path[:0]=[str(SOURCE),str(SOURCE/'wheels/vggt')]
     from trellis.pipelines.trellis_image_to_3d import TrellisVGGTTo3DPipeline
     from trellis.pipelines import samplers
@@ -183,8 +184,9 @@ def orchestrate(args):
         entry={'phase':phase,'state':'running'};stages.append(entry)
         save_json(args.out/'stages.json',stages)
         start=time.perf_counter()
-        result=subprocess.run([sys.executable,'-u','-B',str(Path(__file__).resolve()),
-                              '--phase',phase,'--out',str(args.out)],check=False)
+        argv=[sys.executable,'-u','-B',str(Path(__file__).resolve()),'--phase',phase,'--out',str(args.out)]
+        if args.uncapped:argv.append('--uncapped')
+        result=subprocess.run(argv,check=False)
         entry.update(state='exited',exit_code=result.returncode,seconds=time.perf_counter()-start)
         save_json(args.out/'stages.json',stages)
         if result.returncode:raise SystemExit(result.returncode)
@@ -211,6 +213,7 @@ def launch(args):
     attempt={'state':'RUNNING','path':str(folder),'reason':args.reason,
         'started_utc':datetime.now(timezone.utc).isoformat(),'protocol':'native_multi_image_coarse_intermediate',
         'complete_candidate':False,'input_views':bindings,
+        'resource_profile':'uncapped' if args.uncapped else 'benchmark_10GB',
         'source_revision':subprocess.check_output(['git','rev-parse','HEAD'],cwd=SOURCE,text=True).strip(),
         'code':{p.name:sha(p) for p in code.iterdir()}}
     if args.resume_latent:
@@ -231,8 +234,10 @@ def launch(args):
         argv=[str(ROOT/'envs/reconviagen-v05/Scripts/python.exe'),'-u','-B',
             str(code/'recon_coarse.py'),'--phase','all','--out',str(out)]
         if args.resume_latent:argv+=['--resume-latent',str(latent)]
+        if args.uncapped:argv.append('--uncapped')
+        limits={'ram_limit':None,'vram_limit':None} if args.uncapped else {}
         result=supervise(argv,SOURCE,
-            environment(Path('D:/Temp/rimqud-3d-recovery-20261025')),folder/'measurement',gpu=gpu)
+            environment(args.scratch),folder/'measurement',gpu=gpu,**limits)
     finally:gpu.close()
     attempt.update(state='INTERMEDIATE_EXPORTED' if result['exit_code']==0 else 'FAILED',result=result)
     save_json(manifest_path,manifest);print(json.dumps(attempt,indent=2))
@@ -246,6 +251,8 @@ def main():
     parser.add_argument('--resume-latent',type=Path)
     parser.add_argument('--body',choices=['human','sheeptaur','dromad'])
     parser.add_argument('--label');parser.add_argument('--reason')
+    parser.add_argument('--uncapped',action='store_true',help='Explicitly authorized measurement-only RAM/VRAM profile')
+    parser.add_argument('--scratch',type=Path,default=Path('D:/Temp/rimqud-3d-recovery-20261025'))
     args=parser.parse_args()
     if args.phase:
         if args.out is None:parser.error('--out required for phase worker')

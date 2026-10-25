@@ -311,7 +311,7 @@ Protocol: native_multi_image_coarse_intermediate. Score: 76/100.
 
 [Mesh GLB](<D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/human/reconviagen-v05/surface-weights-decode-v4/artifact/mesh.glb>) · [Rotatable Blender inspection](<D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/human/reconviagen-v05/surface-weights-decode-v4/artifact/inspection.blend>)
 
-**Intermediate only.** This is ReconViaGen's native VGGT/DINOv2 coarse geometry. The required TRELLIS.2/DINOv3 hybrid shape stage has not run. This result is excluded from completed-candidate ranking.
+**Intermediate only.** This is ReconViaGen's native VGGT/DINOv2 coarse geometry, not a completed full hybrid result. It is excluded from completed-candidate ranking.
 
 **User visual assessment: promising overall volume from the supplied oblique view; pants fitting requires correction.** User considers the overall shape good enough for equipment from the supplied oblique view, with duplicated nipples and inverted genital geometry identified as defects. Conditional visual suitability for equipment from azimuth 315 only; not all-view or actual garment-fitting verification.
 
@@ -337,7 +337,7 @@ Protocol: native_multi_image_coarse_intermediate. Score: 75/100.
 
 [Mesh GLB](<D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/dromad/reconviagen-v05/native-three-view-coarse-dromad-v6/artifact/mesh.glb>) · [Rotatable Blender inspection](<D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/dromad/reconviagen-v05/native-three-view-coarse-dromad-v6/artifact/inspection.blend>)
 
-**Intermediate only.** This is ReconViaGen's native VGGT/DINOv2 coarse geometry. The required TRELLIS.2/DINOv3 hybrid shape stage has not run. This result is excluded from completed-candidate ranking.
+**Intermediate only.** This is ReconViaGen's native VGGT/DINOv2 coarse geometry, not a completed full hybrid result. It is excluded from completed-candidate ranking.
 
 Useful coarse long-neck Dromad volume, but not the completed candidate or a ready fitting sculpt. Exclude from completed-candidate ranking pending full hybrid output.
 
@@ -348,3 +348,45 @@ Useful coarse long-neck Dromad volume, but not the completed candidate or a read
 ![Oblique geometry](<D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/dromad/reconviagen-v05/native-three-view-coarse-dromad-v6/artifact/proof/azimuth-315.png>)
 
 Source views: [south](<D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/inputs/dromad/body-south.png>) · [east](<D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/inputs/dromad/body-east.png>) · [north](<D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/inputs/dromad/body-north.png>)
+
+# Uncapped Sheeptaur extension — separate from10GB benchmark
+
+[Extension outcome and recommendation](<C:/Users/darka/Documents/Projects/RimQud/evidence/limbless-pilot-v1/3d-benchmark-recovery-v1/uncapped-sheeptaur.md>)
+
+## Sheeptaur — reconviagen-v05
+
+Protocol: native_three_view_full_mesh_hybrid1024_cascade. Score: 60/100.
+
+[Mesh GLB](<D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/sheeptaur/reconviagen-v05/uncapped-full-hybrid-sheep-v7/artifact/mesh.glb>) · [Rotatable Blender inspection](<D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/sheeptaur/reconviagen-v05/uncapped-full-hybrid-sheep-v7/artifact/inspection.blend>)
+
+**Uncapped extension; excluded from the10GB ranking.** No configured RAM/VRAM limits. Own run241.4s; chain583.3s; sampled peak private13.88GB/dedicatedGPU11.15GB. Physical hardware limits and measurement qualifications still apply.
+
+Reject current full hybrid for four-leg anatomy: six terminal appendages are independently visible in new underside/low views. Full barrel and tail volume do not compensate for the accessory limb pair. Excluded from10GB ranking because uncapped.
+
+[Independent source-fidelity review](<C:/Users/darka/Documents/Projects/RimQud/evidence/limbless-pilot-v1/3d-benchmark-recovery-v1/review-sheeptaur-reconviagen-uncapped-full-hybrid.json>)
+
+![Front geometry](<D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/sheeptaur/reconviagen-v05/uncapped-full-hybrid-sheep-v7/artifact/proof/azimuth-270.png>)
+
+![Oblique geometry](<D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/sheeptaur/reconviagen-v05/uncapped-full-hybrid-sheep-v7/artifact/proof/azimuth-315.png>)
+
+Source views: [south](<D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/inputs/sheeptaur/body-south.png>) · [east](<D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/inputs/sheeptaur/body-east.png>) · [north](<D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/inputs/sheeptaur/body-north.png>)
+
+## Sheeptaur — reconviagen-v05
+
+Protocol: native_multi_image_coarse_intermediate. Score: 56/100.
+
+[Mesh GLB](<D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/sheeptaur/reconviagen-v05/uncapped-coarse-sheep-v6/artifact/mesh.glb>) · [Rotatable Blender inspection](<D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/sheeptaur/reconviagen-v05/uncapped-coarse-sheep-v6/artifact/inspection.blend>)
+
+**Uncapped extension; excluded from the10GB ranking.** No configured RAM/VRAM limits. Own run178.8s; chain341.8s; sampled peak private13.88GB/dedicatedGPU11.15GB. Physical hardware limits and measurement qualifications still apply.
+
+**Intermediate only.** This is ReconViaGen's native VGGT/DINOv2 coarse geometry, not a completed full hybrid result. It is excluded from completed-candidate ranking.
+
+Reject current intermediate as a usable four-legged fitting foundation. Six terminal appendages are supported by underside/low views; full hybrid must be assessed independently and remains outside completed-candidate ranking here.
+
+[Independent source-fidelity review](<C:/Users/darka/Documents/Projects/RimQud/evidence/limbless-pilot-v1/3d-benchmark-recovery-v1/review-sheeptaur-reconviagen-uncapped-coarse.json>)
+
+![Front geometry](<D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/sheeptaur/reconviagen-v05/uncapped-coarse-sheep-v6/artifact/proof/azimuth-270.png>)
+
+![Oblique geometry](<D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/sheeptaur/reconviagen-v05/uncapped-coarse-sheep-v6/artifact/proof/azimuth-315.png>)
+
+Source views: [south](<D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/inputs/sheeptaur/body-south.png>) · [east](<D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/inputs/sheeptaur/body-east.png>) · [north](<D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/inputs/sheeptaur/body-north.png>)

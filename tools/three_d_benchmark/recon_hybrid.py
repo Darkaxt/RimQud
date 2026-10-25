@@ -41,7 +41,8 @@ def worker(args):
     from trellis2.pipelines import samplers
     from trellis2.modules.sparse import SparseTensor
     from trellis2 import models
-    torch.cuda.set_per_process_memory_fraction(9_500_000_000/torch.cuda.get_device_properties(0).total_memory)
+    if not args.uncapped:
+        torch.cuda.set_per_process_memory_fraction(9_500_000_000/torch.cuda.get_device_properties(0).total_memory)
     out=args.out;cfg=json.loads((WEIGHTS/'pipeline.json').read_text())['args']
     pipe=Trellis2ImageTo3DPipeline({});pipe._device=torch.device('cuda');pipe.low_vram=True
     pipe.shape_slat_normalization=cfg['shape_slat_normalization']
@@ -162,7 +163,9 @@ def orchestrate(args):
     for phase in (('decode',) if args.resume_latent else PHASES):
         row={'phase':phase,'state':'running'};stages.append(row);save(args.out/'stages.json',stages)
         start=time.perf_counter()
-        result=subprocess.run([sys.executable,'-u','-B',str(Path(__file__).resolve()),'--phase',phase,'--out',str(args.out)])
+        argv=[sys.executable,'-u','-B',str(Path(__file__).resolve()),'--phase',phase,'--out',str(args.out)]
+        if args.uncapped:argv.append('--uncapped')
+        result=subprocess.run(argv)
         row.update(state='exited',exit_code=result.returncode,seconds=time.perf_counter()-start)
         save(args.out/'stages.json',stages)
         if result.returncode:raise SystemExit(result.returncode)
@@ -211,6 +214,7 @@ def launch(args):
     attempt={'state':'RUNNING','path':str(folder),'reason':args.reason,'complete_candidate':True,
         'started_utc':datetime.now(timezone.utc).isoformat(),'protocol':'native_three_view_full_mesh_hybrid1024_cascade',
         'input_views':parent['input_views'],'source_revision':parent['source_revision'],
+        'resource_profile':'uncapped' if args.uncapped else 'benchmark_10GB',
         'code':{p.name:sha(p) for p in code.iterdir()},
         'geometry_asset_revision':assets['trellis2-base']['revision'],
         'geometry_assets':{name:expected_assets[name] for name in sorted(needed)},
@@ -231,7 +235,9 @@ def launch(args):
     argv=[str(ROOT/'envs/reconviagen-v05/Scripts/python.exe'),'-u','-B',
           str(code/'recon_hybrid.py'),'--phase','all','--out',str(out)]
     if args.resume_latent:argv+=['--resume-latent',str(source_latent)]
-    try:result=supervise(argv,SOURCE,environment(SCRATCH),folder/'measurement',gpu=gpu)
+    if args.uncapped:argv.append('--uncapped')
+    limits={'ram_limit':None,'vram_limit':None} if args.uncapped else {}
+    try:result=supervise(argv,SOURCE,environment(args.scratch),folder/'measurement',gpu=gpu,**limits)
     finally:gpu.close()
     attempt.update(state='EXPORTED' if result['exit_code']==0 else 'FAILED',result=result)
     save(path,manifest);print(json.dumps(attempt,indent=2));raise SystemExit(result['exit_code'])
@@ -242,6 +248,8 @@ def main():
     parser.add_argument('--phase',choices=(*PHASES,'all'));parser.add_argument('--out',type=Path)
     parser.add_argument('--coarse-attempt');parser.add_argument('--label');parser.add_argument('--reason')
     parser.add_argument('--resume-latent',type=Path)
+    parser.add_argument('--uncapped',action='store_true',help='Explicitly authorized measurement-only RAM/VRAM profile')
+    parser.add_argument('--scratch',type=Path,default=SCRATCH)
     args=parser.parse_args()
     if args.phase:
         if args.out is None:parser.error('--out required')

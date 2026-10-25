@@ -52,3 +52,18 @@ ed0191de2c5e246fbab259ed4255c7b2 removed96 scratch members (3,612,279,422bytes);
 scratch and are removed; durable model assets, attempts, latents, meshes, proofs,
 reviews and reports remain. This is logical deleted-byte accounting, not a
 claim of independently measured physical free-space change.
+
+## Subsequent explicitly uncapped Sheeptaur extension
+
+The user subsequently waived both resource caps for ReconViaGen Sheeptaur only.
+The completed extension is recorded in uncapped-sheeptaur.md. Coarse and full
+hybrid meshes exported; independent final review60/100 rejects six legs. The
+original10GB selection remains unchanged. The shared supervisor now supports
+explicit None limits while preserving defaults; new native uncapped and default
+capped regression audit receipts cover that option. Earlier implementation-hash
+statements above describe the original capped closure, not the later source
+version. The only edit after the new audits was an explanatory module docstring;
+audited executable behavior is unchanged. Full report reconciliation freshly
+verifies16 capped full exports,2 capped intermediates and2 uncapped exports,
+including exact sources, meshes, retained lineage, all required proof/review
+paths, explicit missing caps and descendant exit. Parent Stage1 remains ACTIVE.
