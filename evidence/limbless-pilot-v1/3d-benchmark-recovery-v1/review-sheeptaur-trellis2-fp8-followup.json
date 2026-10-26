@@ -1,0 +1,65 @@
+{
+  "schema": "rimqud.3d-independent-review.v1",
+  "candidate": "trellis2-fp8",
+  "body": "sheeptaur-male-standard",
+  "variant": "isolated-decode-v6",
+  "complete_candidate": true,
+  "scope": "Independent visual assessment of this completed geometry candidate only; experimental fitting-base decision",
+  "mesh_sha256": "5b9e3530cb574f0b174679dd0433f7fd520c5fd87ff6b557b33c392cab40bd1c",
+  "mesh_hash_verification": "Actual mesh.glb SHA256 from Get-FileHash matches requested hash, proof/proof.json and leg-audit/proof.json",
+  "inspected": {
+    "mesh": "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/sheeptaur/trellis2-fp8/isolated-decode-v6/artifact/mesh.glb",
+    "proof": "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/sheeptaur/trellis2-fp8/isolated-decode-v6/artifact/proof/proof.json",
+    "geometry_only_renders": [
+      "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/sheeptaur/trellis2-fp8/isolated-decode-v6/artifact/proof/azimuth-000.png",
+      "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/sheeptaur/trellis2-fp8/isolated-decode-v6/artifact/proof/azimuth-045.png",
+      "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/sheeptaur/trellis2-fp8/isolated-decode-v6/artifact/proof/azimuth-090.png",
+      "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/sheeptaur/trellis2-fp8/isolated-decode-v6/artifact/proof/azimuth-135.png",
+      "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/sheeptaur/trellis2-fp8/isolated-decode-v6/artifact/proof/azimuth-180.png",
+      "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/sheeptaur/trellis2-fp8/isolated-decode-v6/artifact/proof/azimuth-225.png",
+      "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/sheeptaur/trellis2-fp8/isolated-decode-v6/artifact/proof/azimuth-270.png",
+      "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/sheeptaur/trellis2-fp8/isolated-decode-v6/artifact/proof/azimuth-315.png"
+    ],
+    "source_drawings": [
+      "D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/inputs/sheeptaur/body-south.png",
+      "D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/inputs/sheeptaur/body-east.png",
+      "D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/inputs/sheeptaur/body-north.png"
+    ],
+    "additional_proof": "leg-audit/proof.json",
+    "additional_geometry_renders": ["leg-audit/front-low.png", "leg-audit/side-low.png", "leg-audit/rear-low.png", "leg-audit/underside.png"],
+    "render_detail": "All eight individual neutral renders, four individual leg-audit renders and three source drawings inspected with view_image"
+  },
+  "orientation": {"front": "270", "back": "090", "sides": ["000", "180"], "confidence": "high", "basis": "Pectorals/abdomen identify front; scapular forms and tail identify rear"},
+  "scores": {
+    "silhouette_proportions": {"score": 23, "maximum": 30, "reason": "Recognizable upright muscular torso over elongated low woolly quadruped with rounded rump and short tail. Side depth and overall length broadly follow east source. Forechest and limb lobes are too bulbous, wool becomes overlapping scales, and invented arms markedly corrupt the intended limbless upper silhouette."},
+    "anatomical_volumes": {"score": 22, "maximum": 30, "reason": "Chest, abdominal blocks, waist, back and substantial lower-body/flank volume persist around rotation. Neck stump is present but collar-like strips obscure it; chest is inflated, abdominal segmentation mechanical, and wool obscures readable animal joints and torso-to-forequarter blending."},
+    "continuity_novel_angles": {"score": 17, "maximum": 25, "reason": "The long body, rump and torso remain coherent through the eight angles and underside. Deep dark separations and sheet-like wool edges around shoulder/flank/haunch areas undermine surface continuity. Underside is broad and angular; joint chains read as stacked balls rather than natural continuous legs. Images cannot prove mesh connectivity."},
+    "unwanted_invented_geometry": {"score": 4, "maximum": 15, "reason": "Two conspicuous invented upper arms/forearms with hands, collar/tie-like strips across neck/chest, thin upright spikes and stray slivers are unsupported by all three source drawings. Wool plates and duplicated-looking limb lobes need substantial resculpting even where they belong to one leg chain."},
+    "total": 66,
+    "maximum": 100
+  },
+  "leg_count": {
+    "required": 4,
+    "observed_principal_animal_legs": 4,
+    "confidence": "medium-high for four principal leg chains; not a topological certification",
+    "basis": "front-low and rear-low distinguish left/right forelimb and hindlimb regions; side-low connects high rounded haunch masses to lower terminal feet; underside shows the four principal limb regions around the belly. Upper rounded haunch/knee lobes and lower feet are consecutive segments of those limbs, not grounds to count each blob as another leg. No fifth independent animal leg attachment is visually established. The multiple ball-like lobes make neutral views alone ambiguous.",
+    "exactly_four_visual_requirement": true,
+    "limitation": "This is a visual four-leg judgment from all twelve views, not a connected-component or skeletal analysis. Invented human arms are separately identified unwanted geometry and are not counted as animal legs."
+  },
+  "concrete_defects": [
+    "proof/azimuth-270.png, 225 and 315; leg-audit/front-low.png: invented paired bent arms, forearms and hands extend from the upper chest/shoulders; all three sources terminate at the shoulders.",
+    "proof/azimuth-270.png and 225: neck/chest carry collar and crossed tie-like strips; thin spikes project beside hands. These are unsupported forms rather than source anatomy.",
+    "proof/azimuth-000.png, 180 and 315: wool is layered into broad thin scale-like plates with dark cuts; forequarter/flank transitions and belly edge need blending into the source's soft wool volume.",
+    "proof/azimuth-090.png and leg-audit/rear-low.png: rump/haunch/foot lobes stack into bead-like masses, making leg continuity less natural and leg counting misleading without low-angle views.",
+    "leg-audit/underside.png: belly and limb undersides are angular, flattened and patchy; four limb regions are recognizable but anatomical transitions need resculpting.",
+    "proof/azimuth-270.png and 180: inflated pectoral volumes and rigid abdominal blocks overstate separation; the waist-to-wool transition has sharp strap-like gaps rather than a smooth source-bound blend."
+  ],
+  "refinement_hours": {"minimum": 6, "maximum": 12, "basis": "Skilled cleanup estimate to remove invented arms/hands/strips/spikes, rebuild shoulder ends and neck/chest, soften wool plates, blend torso/forequarter/flanks, and clarify four leg chains/feet. Includes a topology inspection and local repair allowance; excludes production retopology, UV/textures, rigging, garments, runtime integration and production acceptance."},
+  "accepted": true,
+  "acceptance_scope": "Experimental fitting-base candidate only, after substantial cleanup; current artifact is not ready for direct garment fitting",
+  "ready_garment_fitting_verified": false,
+  "production_approved": false,
+  "decision": "Accept as a coarse experimental fitting-base candidate because rotatable torso/quadruped volume and four principal animal legs are visually recoverable. Invented human arms, chest strips and plated wool require substantial removal/resculpting before fitting use.",
+  "confidence": "High for gross volumes, source mismatch and unwanted upper geometry; medium-high for four principal animal legs; medium for cleanup labor and seam interpretation",
+  "limits": "Hash verified against both proofs. Images do not establish watertightness, connected components, self-intersections, riggability or actual garment fitting. No polygon-count quality inference, runtime/dependency audit, inference or source/mesh edits performed."
+}

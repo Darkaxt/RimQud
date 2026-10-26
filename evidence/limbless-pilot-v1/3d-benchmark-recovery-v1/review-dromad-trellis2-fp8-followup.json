@@ -1,0 +1,57 @@
+{
+  "schema": "rimqud.3d-independent-review.v1",
+  "candidate": "trellis2-fp8",
+  "body": "dromad-male-standard",
+  "variant": "isolated-decode-v6",
+  "complete_candidate": true,
+  "scope": "Independent geometry-only visual follow-up; Dromad assessed separately from Sheeptaur",
+  "mesh_sha256": "487dbe7c27458697c088291420de1fd972031269e84f42a6316f5959affee5d6",
+  "mesh_hash_verification": "Actual mesh.glb SHA256 from Get-FileHash matches requested hash and proof/proof.json",
+  "inspected": {
+    "mesh": "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/dromad/trellis2-fp8/isolated-decode-v6/artifact/mesh.glb",
+    "proof": "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/dromad/trellis2-fp8/isolated-decode-v6/artifact/proof/proof.json",
+    "geometry_only_renders": [
+      "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/dromad/trellis2-fp8/isolated-decode-v6/artifact/proof/azimuth-000.png",
+      "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/dromad/trellis2-fp8/isolated-decode-v6/artifact/proof/azimuth-045.png",
+      "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/dromad/trellis2-fp8/isolated-decode-v6/artifact/proof/azimuth-090.png",
+      "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/dromad/trellis2-fp8/isolated-decode-v6/artifact/proof/azimuth-135.png",
+      "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/dromad/trellis2-fp8/isolated-decode-v6/artifact/proof/azimuth-180.png",
+      "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/dromad/trellis2-fp8/isolated-decode-v6/artifact/proof/azimuth-225.png",
+      "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/dromad/trellis2-fp8/isolated-decode-v6/artifact/proof/azimuth-270.png",
+      "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/dromad/trellis2-fp8/isolated-decode-v6/artifact/proof/azimuth-315.png"
+    ],
+    "source_drawings": [
+      "D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/inputs/dromad/body-south.png",
+      "D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/inputs/dromad/body-east.png",
+      "D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/inputs/dromad/body-north.png"
+    ],
+    "render_detail": "All eight individual neutral renders and three source drawings inspected with view_image"
+  },
+  "orientation": {"front": "270", "back": "090", "sides": ["000", "180"], "confidence": "high", "basis": "Pectorals/abdominals versus scapular masses establish anterior and posterior"},
+  "scores": {
+    "silhouette_proportions": {"score": 22, "maximum": 30, "reason": "Long neck, frontal teardrop neck bulge, posterior hump, broad pectorals and narrow muscular waist communicate Dromad. Side views retain a forward neck lean, though it is modest and the neck is overly straight/tubular. Pelvis/base is severely skewed into one projecting lateral stump rather than the centered bilateral source pelvis."},
+    "anatomical_volumes": {"score": 21, "maximum": 30, "reason": "Real depth exists in chest, sternum region, abdominal pairs, lateral waist and scapular masses. Pectorals are recognizably paired and central chest separation persists. Abs are rigid stacked blocks, flank masses are broad plates, posterior neck/hump junction is abrupt, and lower pelvis lacks coherent source proportions."},
+    "continuity_novel_angles": {"score": 10, "maximum": 25, "reason": "Gross torso volume rotates coherently, but large dark open-looking patches interrupt both pectoral/shoulder areas, posterior neck/hump and lateral back/waist. Novel angles expose sharp torn-looking strips and uneven surfaces. The lower body twists into a strongly asymmetric protrusion. These defects interrupt usable fitting surfaces; image inspection alone cannot certify actual holes versus inverted/deeply recessed surfaces."},
+    "unwanted_invented_geometry": {"score": 5, "maximum": 15, "reason": "Prominent lateral lower stump, thin groin spikes/brush-like strands, triangular sheets and slit-like neck collar edges are unsupported distortions. The neck bulge and hump themselves are source-supported and are not penalized as inventions. Missing-looking surface patches also demand substantial local reconstruction."},
+    "total": 58,
+    "maximum": 100
+  },
+  "concrete_defects": [
+    "proof/azimuth-270.png, 225 and 315: lower pelvis is pulled toward one side into a large truncated stump, with sheets and projecting groin strands; source south/north specify a centered bilateral pelvic base.",
+    "proof/azimuth-000.png, 180, 225 and 315: large dark circular/open-looking areas interrupt lateral pectoral surfaces near shoulder junctions. They are not source muscle boundaries and block raw fitting approval.",
+    "proof/azimuth-090.png and 135: posterior neck/hump contains a conspicuous dark open-looking patch; source north has a smooth filled hump silhouette and continuous surface.",
+    "proof/azimuth-045.png and 090: lateral back/flank has irregular dark missing-looking patches and torn edges across otherwise broad muscle masses.",
+    "proof/azimuth-000.png and 180: neck is stiff and nearly tubular above abrupt bulge/hump transitions; the source east neck lean and flowing junction are only partially captured.",
+    "proof/azimuth-270.png, 225 and 315: abdominal volumes read as rigid blocks with sharp flank boundaries; collar-like thin edges around the sternum/neck junction require blending.",
+    "proof/azimuth-000.png, 135, 270 and 315: fine brush-like groin geometry and thin triangles project beyond the intended base; source linework has been promoted into unsuitable three-dimensional protrusions."
+  ],
+  "refinement_hours": {"minimum": 8, "maximum": 16, "basis": "Skilled estimate for inspecting and repairing surface discontinuities, rebuilding the distorted bilateral pelvis, removing sheets/spikes, and resculpting neck/hump, pectoral junctions and abdominal/flank transitions. This is substantial reconstruction, not simple polish. Excludes production retopology, UV/textures, rigging, garments, runtime integration and production acceptance."},
+  "accepted": false,
+  "acceptance_scope": "Not accepted as a current fitting base. It has experimental volumetric reference utility, but requires reconstruction and fresh review before fitting approval.",
+  "raw_fitting_ready": false,
+  "ready_garment_fitting_verified": false,
+  "production_approved": false,
+  "decision": "Reject raw fitting readiness. Recognizable Dromad neck/chest/torso volumes offer experimental sculpt reference utility, but interrupted surfaces and a severely asymmetric pelvic base prevent approving the current mesh for fitting.",
+  "confidence": "High for silhouette mismatch, visible interruptions and raw fitting rejection; medium for exact surface-failure mechanism and labor estimate",
+  "limits": "Actual mesh hash and proof binding verified. Eight views do not establish watertightness, connectedness, self-intersections or garment fitting. Unseen source surfaces are treated as uncertainty rather than penalized merely for being unseen. Dark patches may be holes, reversed faces or deep recesses; topology was not inspected. No dependency/runtime audit, polygon-count quality inference, inference, source edits or mesh edits performed. Earlier Sheeptaur review and score are unchanged."
+}

@@ -120,17 +120,27 @@ def worker(args):
         return result
     pipe.sample_sparse_structure_multiview=record_sparse
     decode=pipe.decode_latent
+    class LatentSaved(Exception):
+        pass
     def record_decode(shape,texture,resolution,**options):
         assert texture is None,'Geometry benchmark must not generate textures'
         torch.save({'feats':shape.feats.cpu(),'coords':shape.coords.cpu(),'resolution':resolution},
                    out/'structured-latent.pt')
         print('phase: native full-resolution tiled mesh decoding',flush=True)
+        if args.decode_separately:
+            raise LatentSaved()
         return decode(shape,texture,resolution,**options)
     pipe.decode_latent=record_decode
     print('phase: native named three-view 1024 cascade',flush=True)
-    meshes=pipe.run_multiview(front=images['south'],back=images['north'],left=images['east'],
-                              seed=42,pipeline_type='1024_cascade',generate_texture_slat=False,
-                              use_tiled=True,verbose=True)
+    try:
+        meshes=pipe.run_multiview(front=images['south'],back=images['north'],left=images['east'],
+                                  seed=42,pipeline_type='1024_cascade',generate_texture_slat=False,
+                                  use_tiled=True,verbose=True)
+    except LatentSaved:
+        save(out/'worker.json',{'candidate':'trellis2-fp8','state':'latent_ready',
+            'complete_candidate':False,'seed':42,'input_views':paths,
+            'continuation_required':'Unchanged native tiled decoding in fresh measured process'})
+        return
     assert len(meshes)==1,'Expected one joint reconstruction'
     mesh=meshes[0]
     vertices=mesh.vertices.detach().cpu().numpy()
@@ -170,11 +180,12 @@ def launch(args):
     code=folder/'code';code.mkdir();shutil.copyfile(Path(__file__),code/'trellis_fp8.py')
     shutil.copyfile(Path(__file__).with_name('bounded_weights.py'),code/'bounded_weights.py')
     attempt={'state':'RUNNING','path':str(folder),'reason':args.reason,
-             'started_utc':datetime.now(timezone.utc).isoformat(),'complete_candidate':True,
+             'started_utc':datetime.now(timezone.utc).isoformat(),'complete_candidate':not args.decode_separately,
              'protocol':'native_named_three_view','input_views':bindings,
              'source_revision':subprocess.check_output(['git','rev-parse','HEAD'],cwd=SOURCE,text=True).strip(),
              'worker_sha256':sha(code/'trellis_fp8.py'),
              'bounded_loading':args.bounded_loading,'retire_flows':args.retire_flows,
+             'decode_separately':args.decode_separately,
              'loader_sha256':sha(code/'bounded_weights.py')}
     manifest['attempts'][key]=attempt;save(path,manifest)
     gpu=GpuCounters()
@@ -183,10 +194,12 @@ def launch(args):
                  str(code/'trellis_fp8.py'),'--worker','--out',str(out)]
         if args.bounded_loading:command.append('--bounded-loading')
         if args.retire_flows:command.append('--retire-flows')
+        if args.decode_separately:command.append('--decode-separately')
         result=supervise(command,
-                         SOURCE,environment(SCRATCH),folder/'measurement',gpu=gpu)
+                         SOURCE,environment(args.scratch),folder/'measurement',gpu=gpu)
     finally:gpu.close()
-    attempt.update(state='EXPORTED' if result['exit_code']==0 else 'FAILED',result=result)
+    state=('INTERMEDIATE_EXPORTED' if args.decode_separately else 'EXPORTED') if result['exit_code']==0 else 'FAILED'
+    attempt.update(state=state,result=result)
     save(path,manifest);print(json.dumps(attempt,indent=2));raise SystemExit(result['exit_code'])
 
 
@@ -195,8 +208,11 @@ def main():
     parser.add_argument('--worker',action='store_true');parser.add_argument('--out',type=Path)
     parser.add_argument('--bounded-loading',action='store_true')
     parser.add_argument('--retire-flows',action='store_true')
+    parser.add_argument('--decode-separately',action='store_true')
     parser.add_argument('--body',choices=['human','sheeptaur','dromad']);parser.add_argument('--label')
-    parser.add_argument('--reason');args=parser.parse_args()
+    parser.add_argument('--reason')
+    parser.add_argument('--scratch',type=Path,default=SCRATCH)
+    args=parser.parse_args()
     if args.retire_flows and not args.bounded_loading:parser.error('--retire-flows requires --bounded-loading')
     if args.worker:
         if args.out is None:parser.error('--out required')

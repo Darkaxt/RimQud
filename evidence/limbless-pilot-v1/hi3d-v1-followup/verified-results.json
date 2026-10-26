@@ -1,0 +1,396 @@
+{
+  "schema": "rimqud.hi3d-followup-results.v1",
+  "experiment_status": "COMPLETE",
+  "scope": "Measured refinement evaluation on all three bound TripoSG fixtures; native512 exports and human1024 resource extension",
+  "source": {
+    "upstream": "https://github.com/hi3d-official/Hi3Dv1.0",
+    "revision": "13657ad09afaa92e350b461a1cd66399e44a59c4",
+    "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\sources\\hi3d-v1",
+    "license_sha256": "e7914ddbb068110d9f9e1e1283dd4bc23ec2a5223909b7fd2a2ca9a152d853fe",
+    "official_stack": "Linux Python3.10 torch2.5.0+cu124 spconv-cu1202.3.6 flash-attn2.7.4.post1",
+    "test_stack": "Experimental native Windows Python3.10 torch2.8+cu128 spconv-cu1262.3.8 triton-windows3.4.0.post21 and community FlashAttention2.7.4.post1 wheel; no model/attention-math substitution",
+    "kernel_repair": {
+      "wheel": "D:\\Tools\\RimQud\\3d-benchmark-v1\\packages\\hi3d-v1\\flash_attn-2.7.4.post1+cu124torch2.8-cp310-cp310-win_amd64.whl",
+      "sha256": "59ded1df8372b3fdae353ebed4330a191555f762efaa1e6efc68876f8a62bb5c",
+      "producer": "https://github.com/mjun0812/flash-attention-prebuild-wheels/releases/download/v0.4.19/flash_attn-2.7.4.post1+cu124torch2.8-cp310-cp310-win_amd64.whl",
+      "reason": "Original wheel imports missing c10 TypeMeta.toScalarType and c10_cuda.SetDevice symbols; producer build has zero unresolved imports against actual runtime",
+      "runtime_difference": "FlashAttention2.7.4.post1 kernels built with CUDA12.4; Torch remains2.8.0+cu128; actual GPU validation still required"
+    }
+  },
+  "fixtures": [
+    {
+      "body": "human",
+      "artifact": "D:\\Tools\\RimQud\\3d-benchmark-v1\\refinement-20261026\\human\\hi3d-v1\\windows512-v2\\artifact",
+      "mesh_sha256": "5bb6689ebdd4d529231d7e03ef3b1ba8360f22b67558806a6e13b9805ebde84c",
+      "review": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\evidence\\limbless-pilot-v1\\hi3d-v1-followup\\review-human-windows512-v2.json",
+      "before_score": 79,
+      "after_score": 72,
+      "cleanup": {
+        "minimum": 3,
+        "maximum": 6,
+        "before_review_minimum": 2,
+        "before_review_maximum": 5,
+        "basis": "Skilled remaining cleanup estimate: repair new incisions, restore rounded source-faithful abdominal volumes, reshape back/scapular hierarchy and spinal channel, correct shoulder/chest nipple shelves and pelvis/groin. Coarse prior review estimated 2-5 hours; that historical estimate is retained, not revised. Current evidence does not substantiate a labor reduction. Excludes production retopology, UV/textures, rigging, garment construction and runtime acceptance."
+      },
+      "net_benefit": {
+        "established": false,
+        "assessment": "Mixed visual change, with a clear local posterior surface-cleaning benefit but no demonstrated net improvement in source-faithful raw fitting utility. New cuts, flattened abdominal forms and persistent major anatomy errors offset the cleanup. This is not a numerical rescore of the coarse candidate.",
+        "recommendation": "Do not replace the coarse candidate as the approved fitting base on this evidence; neither raw artifact has fitting approval. Preserve this as a comparison result, not proof that learned refinement reduced artist work."
+      },
+      "private_ram_peak": 9129730048,
+      "sampled_dedicated_gpu_peak": 5489721344,
+      "duration_seconds": 166.1429655999964
+    },
+    {
+      "body": "sheeptaur",
+      "artifact": "D:\\Tools\\RimQud\\3d-benchmark-v1\\refinement-20261026\\sheeptaur\\hi3d-v1\\windows512-v2\\artifact",
+      "mesh_sha256": "b3fec56739ef60b827f13c3de81823754ce81871c736f88fcb300ae46564115b",
+      "review": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\evidence\\limbless-pilot-v1\\hi3d-v1-followup\\review-sheeptaur-windows512-v2.json",
+      "before_score": 79,
+      "after_score": 74,
+      "cleanup": {
+        "minimum": 3,
+        "maximum": 6,
+        "before_review_minimum": 2,
+        "before_review_maximum": 5,
+        "basis": "Skilled remaining preparation estimate to repair new torso cuts, correct abdominal grouping/roundness and nipple clusters, blend coverage-relevant wool/torso transitions, inspect topology and test offsets while retaining accepted upper-back wool and four legs. Prior 2-5-hour coarse estimate is retained historically, not revised. No limb reconstruction is indicated. Excludes production retopology, UV/textures, rigging, garment construction and runtime acceptance."
+      },
+      "net_benefit": {
+        "established": false,
+        "assessment": "Mixed: local wool simplification and cleaner grouping are visible benefits, but new torso incisions and flat abdominal treatment do not establish improved source-faithful fitting utility or reduced artist labor. Four-leg correctness is preserved, not newly achieved.",
+        "recommendation": "Do not treat the refinement as an approved replacement fitting base. Preserve prior user-accepted coarse design and compare locally useful wool simplification without assuming an overall upgrade."
+      },
+      "private_ram_peak": 9518882816,
+      "sampled_dedicated_gpu_peak": 5848334336,
+      "duration_seconds": 123.7214617000136
+    },
+    {
+      "body": "dromad",
+      "artifact": "D:\\Tools\\RimQud\\3d-benchmark-v1\\refinement-20261026\\dromad\\hi3d-v1\\windows512-v2\\artifact",
+      "mesh_sha256": "3cf504243539282562b9aca3d6f303f6a248f1af0919a533b41071a9b6f035d6",
+      "review": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\evidence\\limbless-pilot-v1\\hi3d-v1-followup\\review-dromad-windows512-v2.json",
+      "before_score": 72,
+      "after_score": 58,
+      "cleanup": {
+        "minimum": 5,
+        "maximum": 9,
+        "before_review_minimum": 3,
+        "before_review_maximum": 6,
+        "basis": "Skilled remaining estimate for restoring smooth chest/flank/hip volumes, rebuilding abdominal transitions, correcting neck bulge/recess and hump/spinal hierarchy, cleaning nipple/groin artifacts, inspecting surfaces and testing offsets. Historical coarse estimate 3-6 hours is preserved. The new planar transitions add restoration work rather than a demonstrated labor saving. Excludes production retopology, UV/textures, rigging, garments and runtime acceptance."
+      },
+      "net_benefit": {
+        "established": false,
+        "direction": "negative",
+        "assessment": "Visible net regression in source-faithful surface quality and fitting utility. Small pit/nipple simplifications do not offset new faceting, deeper separations and retained neck/back defects.",
+        "recommendation": "Do not replace coarse mesh with this refinement as fitting base. Neither raw version has fitting approval; the before candidate offers smoother starting surfaces for artist correction."
+      },
+      "private_ram_peak": 8827113472,
+      "sampled_dedicated_gpu_peak": 5160464384,
+      "duration_seconds": 101.41452049999498
+    }
+  ],
+  "failed_attempts": [
+    {
+      "attempt": "human/windows512-v1",
+      "reason": "Initial FlashAttention wheel imported missing Torch DLL symbols; repaired before successful v2 tests.",
+      "phases": {
+        "condition": {
+          "argv": [
+            "D:\\Tools\\RimQud\\3d-benchmark-v1\\envs\\hi3d-v1\\Scripts\\python.exe",
+            "-u",
+            "-B",
+            "D:\\Tools\\RimQud\\3d-benchmark-v1\\refinement-20261026\\human\\hi3d-v1\\windows512-v1\\code\\hi3d_trial.py",
+            "--worker",
+            "--phase",
+            "condition",
+            "--out",
+            "D:\\Tools\\RimQud\\3d-benchmark-v1\\refinement-20261026\\human\\hi3d-v1\\windows512-v1\\artifact"
+          ],
+          "ram_limit_bytes": 10000000000,
+          "vram_limit_bytes": 10000000000,
+          "native_job_commit_limit_bytes": 9900000000,
+          "measurement_mode": "gpu_supervised",
+          "ram_enforcement": "hard job-wide private commitment; sampled working-set sum",
+          "gpu_enforcement": "sampled process-tree dedicated usage; not hard driver quota",
+          "sample_interval_seconds": 0.1,
+          "samples": 406,
+          "seen_pids": [
+            32620,
+            57312,
+            60428
+          ],
+          "peak_working_set_sum": 548519936,
+          "peak_private_sum": 1175773184,
+          "peak_sampled_dedicated_gpu": 221618176,
+          "peak_sampled_shared_gpu": 67108864,
+          "termination_reason": null,
+          "root_pid": 60428,
+          "exit_code": 1,
+          "peak_job_committed_bytes": 1178370048,
+          "all_descendants_exited": true,
+          "duration_seconds": 41.086810100008734
+        }
+      }
+    },
+    {
+      "attempt": "human/windows1024-v3",
+      "reason": "Second-pass FP32 LayerNorm allocation failed near native RAM commitment cap; first-pass mesh/latent preserved.",
+      "phases": {
+        "refine": {
+          "argv": [
+            "D:\\Tools\\RimQud\\3d-benchmark-v1\\envs\\hi3d-v1\\Scripts\\python.exe",
+            "-u",
+            "-B",
+            "D:\\Tools\\RimQud\\3d-benchmark-v1\\refinement-20261026\\human\\hi3d-v1\\windows1024-v3\\code\\hi3d_trial.py",
+            "--worker",
+            "--phase",
+            "refine",
+            "--out",
+            "D:\\Tools\\RimQud\\3d-benchmark-v1\\refinement-20261026\\human\\hi3d-v1\\windows1024-v3\\artifact",
+            "--resolution",
+            "1024"
+          ],
+          "ram_limit_bytes": 10000000000,
+          "vram_limit_bytes": 10000000000,
+          "native_job_commit_limit_bytes": 9900000000,
+          "measurement_mode": "gpu_supervised",
+          "ram_enforcement": "hard job-wide private commitment; sampled working-set sum",
+          "gpu_enforcement": "sampled process-tree dedicated usage; not hard driver quota",
+          "sample_interval_seconds": 0.1,
+          "samples": 1000,
+          "seen_pids": [
+            12828,
+            31220,
+            53164,
+            53852,
+            55768,
+            58176
+          ],
+          "peak_working_set_sum": 2823073792,
+          "peak_private_sum": 9849221120,
+          "peak_sampled_dedicated_gpu": 5907058688,
+          "peak_sampled_shared_gpu": 75497472,
+          "termination_reason": null,
+          "root_pid": 53164,
+          "exit_code": 1,
+          "peak_job_committed_bytes": 9916329984,
+          "all_descendants_exited": true,
+          "duration_seconds": 101.22827120000147
+        }
+      }
+    },
+    {
+      "attempt": "human/windows1024-pass2-v4",
+      "reason": "Fresh second-pass process reproduced LayerNorm allocation failure under RAM cap.",
+      "phases": {
+        "refine": {
+          "argv": [
+            "D:\\Tools\\RimQud\\3d-benchmark-v1\\envs\\hi3d-v1\\Scripts\\python.exe",
+            "-u",
+            "-B",
+            "D:\\Tools\\RimQud\\3d-benchmark-v1\\refinement-20261026\\human\\hi3d-v1\\windows1024-pass2-v4\\code\\hi3d_trial.py",
+            "--worker",
+            "--phase",
+            "refine",
+            "--out",
+            "D:\\Tools\\RimQud\\3d-benchmark-v1\\refinement-20261026\\human\\hi3d-v1\\windows1024-pass2-v4\\artifact",
+            "--resolution",
+            "1024",
+            "--continue-pass",
+            "D:\\Tools\\RimQud\\3d-benchmark-v1\\refinement-20261026\\human\\hi3d-v1\\windows1024-v3\\artifact"
+          ],
+          "ram_limit_bytes": 10000000000,
+          "vram_limit_bytes": 10000000000,
+          "native_job_commit_limit_bytes": 9900000000,
+          "measurement_mode": "gpu_supervised",
+          "ram_enforcement": "hard job-wide private commitment; sampled working-set sum",
+          "gpu_enforcement": "sampled process-tree dedicated usage; not hard driver quota",
+          "sample_interval_seconds": 0.1,
+          "samples": 451,
+          "seen_pids": [
+            13680,
+            21832,
+            28336,
+            58524
+          ],
+          "peak_working_set_sum": 2191540224,
+          "peak_private_sum": 9719644160,
+          "peak_sampled_dedicated_gpu": 6024499200,
+          "peak_sampled_shared_gpu": 75497472,
+          "termination_reason": null,
+          "root_pid": 28336,
+          "exit_code": 1,
+          "peak_job_committed_bytes": 9963307008,
+          "all_descendants_exited": true,
+          "duration_seconds": 45.67866309999954
+        }
+      }
+    },
+    {
+      "attempt": "human/windows1024-boundednorm-v5",
+      "reason": "Bit-exact row-batched normalization passed the prior failure, then sparse convolution allocation failed near RAM cap.",
+      "phases": {
+        "refine": {
+          "argv": [
+            "D:\\Tools\\RimQud\\3d-benchmark-v1\\envs\\hi3d-v1\\Scripts\\python.exe",
+            "-u",
+            "-B",
+            "D:\\Tools\\RimQud\\3d-benchmark-v1\\refinement-20261026\\human\\hi3d-v1\\windows1024-boundednorm-v5\\code\\hi3d_trial.py",
+            "--worker",
+            "--phase",
+            "refine",
+            "--out",
+            "D:\\Tools\\RimQud\\3d-benchmark-v1\\refinement-20261026\\human\\hi3d-v1\\windows1024-boundednorm-v5\\artifact",
+            "--resolution",
+            "1024",
+            "--continue-pass",
+            "D:\\Tools\\RimQud\\3d-benchmark-v1\\refinement-20261026\\human\\hi3d-v1\\windows1024-v3\\artifact",
+            "--bounded-norm"
+          ],
+          "ram_limit_bytes": 10000000000,
+          "vram_limit_bytes": 10000000000,
+          "native_job_commit_limit_bytes": 9900000000,
+          "measurement_mode": "gpu_supervised",
+          "ram_enforcement": "hard job-wide private commitment; sampled working-set sum",
+          "gpu_enforcement": "sampled process-tree dedicated usage; not hard driver quota",
+          "sample_interval_seconds": 0.1,
+          "samples": 412,
+          "seen_pids": [
+            22700,
+            46112,
+            49272,
+            55660,
+            59932
+          ],
+          "peak_working_set_sum": 2214928384,
+          "peak_private_sum": 9885642752,
+          "peak_sampled_dedicated_gpu": 6303424512,
+          "peak_sampled_shared_gpu": 75497472,
+          "termination_reason": null,
+          "root_pid": 49272,
+          "exit_code": 1,
+          "peak_job_committed_bytes": 9962500096,
+          "all_descendants_exited": true,
+          "duration_seconds": 41.68189410000923
+        }
+      }
+    },
+    {
+      "attempt": "human/windows1024-vramonly-v6",
+      "reason": "RAM uncapped; second-pass sampling finished, VAE decoding exceeded sampled dedicated-VRAM limit.",
+      "phases": {
+        "refine": {
+          "argv": [
+            "D:\\Tools\\RimQud\\3d-benchmark-v1\\envs\\hi3d-v1\\Scripts\\python.exe",
+            "-u",
+            "-B",
+            "D:\\Tools\\RimQud\\3d-benchmark-v1\\refinement-20261026\\human\\hi3d-v1\\windows1024-vramonly-v6\\code\\hi3d_trial.py",
+            "--worker",
+            "--phase",
+            "refine",
+            "--out",
+            "D:\\Tools\\RimQud\\3d-benchmark-v1\\refinement-20261026\\human\\hi3d-v1\\windows1024-vramonly-v6\\artifact",
+            "--resolution",
+            "1024",
+            "--continue-pass",
+            "D:\\Tools\\RimQud\\3d-benchmark-v1\\refinement-20261026\\human\\hi3d-v1\\windows1024-v3\\artifact"
+          ],
+          "ram_limit_bytes": null,
+          "vram_limit_bytes": 10000000000,
+          "native_job_commit_limit_bytes": null,
+          "measurement_mode": "gpu_supervised",
+          "ram_enforcement": "measurement only; no job commitment or resident cap",
+          "gpu_enforcement": "sampled process-tree dedicated usage; not hard driver quota",
+          "sample_interval_seconds": 0.1,
+          "samples": 2203,
+          "seen_pids": [
+            22168,
+            59336,
+            62160,
+            64776
+          ],
+          "peak_working_set_sum": 2394345472,
+          "peak_private_sum": 15519494144,
+          "peak_sampled_dedicated_gpu": 10669735936,
+          "peak_sampled_shared_gpu": 75497472,
+          "termination_reason": "dedicated_vram_limit_exceeded",
+          "root_pid": 62160,
+          "exit_code": 125,
+          "peak_job_committed_bytes": 15519494144,
+          "all_descendants_exited": true,
+          "duration_seconds": 222.7746186000004
+        }
+      }
+    },
+    {
+      "attempt": "human/windows1024-decode-v7",
+      "reason": "Fresh VAE-only decode of the unchanged 1024 latent also exceeded sampled dedicated-VRAM limit.",
+      "phases": {
+        "decode": {
+          "argv": [
+            "D:\\Tools\\RimQud\\3d-benchmark-v1\\envs\\hi3d-v1\\Scripts\\python.exe",
+            "-u",
+            "-B",
+            "D:\\Tools\\RimQud\\3d-benchmark-v1\\refinement-20261026\\human\\hi3d-v1\\windows1024-decode-v7\\code\\hi3d_trial.py",
+            "--worker",
+            "--phase",
+            "decode",
+            "--out",
+            "D:\\Tools\\RimQud\\3d-benchmark-v1\\refinement-20261026\\human\\hi3d-v1\\windows1024-decode-v7\\artifact",
+            "--resolution",
+            "1024",
+            "--decode-latent",
+            "D:\\Tools\\RimQud\\3d-benchmark-v1\\refinement-20261026\\human\\hi3d-v1\\windows1024-vramonly-v6\\artifact\\native-latent-1024.pt"
+          ],
+          "ram_limit_bytes": null,
+          "vram_limit_bytes": 10000000000,
+          "native_job_commit_limit_bytes": null,
+          "measurement_mode": "gpu_supervised",
+          "ram_enforcement": "measurement only; no job commitment or resident cap",
+          "gpu_enforcement": "sampled process-tree dedicated usage; not hard driver quota",
+          "sample_interval_seconds": 0.1,
+          "samples": 431,
+          "seen_pids": [
+            4704,
+            22088,
+            35916,
+            45160
+          ],
+          "peak_working_set_sum": 1828622336,
+          "peak_private_sum": 12719435776,
+          "peak_sampled_dedicated_gpu": 10168504320,
+          "peak_sampled_shared_gpu": 75497472,
+          "termination_reason": "dedicated_vram_limit_exceeded",
+          "root_pid": 35916,
+          "exit_code": 125,
+          "peak_job_committed_bytes": 12719435776,
+          "all_descendants_exited": true,
+          "duration_seconds": 43.63988970000355
+        }
+      }
+    }
+  ],
+  "high_resolution": {
+    "status": "NOT EXPORTED",
+    "score": null,
+    "saved_latent_sha256": "c6f2f826299f1448eba41d4d012288cf0ea100bcc161e5f6b7a20df73678c223",
+    "reason": "Native1024 VAE-only decoding exceeds retained 10GB dedicated-VRAM limit; no1024 result or quality conclusion."
+  },
+  "quantization_search": {
+    "checked_utc": "2026-10-26T19:19:26.832017+00:00",
+    "evidence": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\evidence\\limbless-pilot-v1\\hi3d-v1-followup\\quantization-search.json",
+    "actual_quantized_releases": [
+      "devin-lai/Hi3Dv1.0-mlx-int8",
+      "devin-lai/Hi3Dv1.0-mlx-int4",
+      "devin-lai/Hi3Dv1.0-mlx-w8a8"
+    ],
+    "compatibility": "Published runtime targets Apple silicon/macOS; not a supported Windows NVIDIA drop-in.",
+    "quality_caveat": "Author reports substantial INT4 geometry drift; INT8 reference agreement is author evidence, not our fixture validation.",
+    "empty_cuda_named_repository": "ApacheOne/Hi3Dv1.0-ConvRot_Int4_In8_mixed",
+    "decision": "No usable Windows NVIDIA quantized release verified in the bounded search. Do not download empty repos or substitute an Apple runtime.",
+    "decoder_implication": "Quantized transformers retain shared FP32 VAE. Our VAE-only failure isolates decoded-feature memory; transformer weight quantization alone does not directly address it."
+  },
+  "production_approved": false,
+  "decision": "Do not adopt Hi3D512 refinement: no net reduction in fitting cleanup established. TripoSG default and ReconViaGen crash fallback unchanged.",
+  "measurement_limits": "Process-tree dedicated GPU usage sampled every100ms; not a hard driver quota and may overshoot before owned termination. RAM is private committed memory, not resident RAM. Times exclude setup, rendering and failed attempts."
+}

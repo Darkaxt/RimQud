@@ -1,0 +1,88 @@
+{
+  "schema": "rimqud.benchmark-followup.v1",
+  "trellis_status": "COMPLETE",
+  "hi3d_v1_status": "COMPLETE",
+  "hi3d_verified_results": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\evidence\\limbless-pilot-v1\\hi3d-v1-followup\\verified-results.json",
+  "fixtures": [
+    {
+      "body": "human",
+      "attempt": "human/trellis2-fp8/retire-flows-three-view-v4",
+      "artifact": "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\human\\trellis2-fp8\\retire-flows-three-view-v4\\artifact",
+      "mesh_sha256": "8bec3e69d3ebc8fb04f564e138e16d3c60ff3f2adc2252f9b1789fa821d40ade",
+      "score": 69,
+      "refinement_hours": {
+        "minimum": 3,
+        "maximum": 7,
+        "basis": "Skilled cleanup/resculpt estimate for this artifact: remove or resolve sheets/loops/slivers, simplify nipple/groin forms, blend seams and reshape abdominal/flank transitions. Includes uncertainty if visible seams are actual mesh separation; excludes production retopology, rigging, garments and runtime acceptance."
+      },
+      "review": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\evidence\\limbless-pilot-v1\\3d-benchmark-recovery-v1\\review-human-trellis2-fp8-three-view.json",
+      "duration_seconds_including_parent": 125.5052875999827,
+      "peaks": {
+        "peak_private_sum": 8195502080,
+        "peak_working_set_sum": 4607123456,
+        "peak_sampled_dedicated_gpu": 3295457280,
+        "peak_job_committed_bytes": 8195502080
+      },
+      "ready_for_fitting": false
+    },
+    {
+      "body": "sheeptaur",
+      "attempt": "sheeptaur/trellis2-fp8/isolated-decode-v6",
+      "artifact": "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\sheeptaur\\trellis2-fp8\\isolated-decode-v6\\artifact",
+      "mesh_sha256": "5b9e3530cb574f0b174679dd0433f7fd520c5fd87ff6b557b33c392cab40bd1c",
+      "score": 66,
+      "refinement_hours": {
+        "minimum": 6,
+        "maximum": 12,
+        "basis": "Skilled cleanup estimate to remove invented arms/hands/strips/spikes, rebuild shoulder ends and neck/chest, soften wool plates, blend torso/forequarter/flanks, and clarify four leg chains/feet. Includes a topology inspection and local repair allowance; excludes production retopology, UV/textures, rigging, garments, runtime integration and production acceptance."
+      },
+      "review": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\evidence\\limbless-pilot-v1\\3d-benchmark-recovery-v1\\review-sheeptaur-trellis2-fp8-followup.json",
+      "duration_seconds_including_parent": 310.55820069999027,
+      "peaks": {
+        "peak_private_sum": 9874755584,
+        "peak_working_set_sum": 4637270016,
+        "peak_sampled_dedicated_gpu": 6041280512,
+        "peak_job_committed_bytes": 9943965696
+      },
+      "ready_for_fitting": false
+    },
+    {
+      "body": "dromad",
+      "attempt": "dromad/trellis2-fp8/isolated-decode-v6",
+      "artifact": "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\dromad\\trellis2-fp8\\isolated-decode-v6\\artifact",
+      "mesh_sha256": "487dbe7c27458697c088291420de1fd972031269e84f42a6316f5959affee5d6",
+      "score": 58,
+      "refinement_hours": {
+        "minimum": 8,
+        "maximum": 16,
+        "basis": "Skilled estimate for inspecting and repairing surface discontinuities, rebuilding the distorted bilateral pelvis, removing sheets/spikes, and resculpting neck/hump, pectoral junctions and abdominal/flank transitions. This is substantial reconstruction, not simple polish. Excludes production retopology, UV/textures, rigging, garments, runtime integration and production acceptance."
+      },
+      "review": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\evidence\\limbless-pilot-v1\\3d-benchmark-recovery-v1\\review-dromad-trellis2-fp8-followup.json",
+      "duration_seconds_including_parent": 164.66768309999316,
+      "peaks": {
+        "peak_private_sum": 8231034880,
+        "peak_working_set_sum": 4640477184,
+        "peak_sampled_dedicated_gpu": 3314958336,
+        "peak_job_committed_bytes": 8231034880
+      },
+      "ready_for_fitting": false
+    }
+  ],
+  "trellis_mean": 64.33333333333333,
+  "selection": {
+    "primary": "triposg",
+    "fallback": "reconviagen-v05"
+  },
+  "user_sheeptaur_rejection": {
+    "schema": "rimqud.benchmark-user-feedback.v1",
+    "date": "2026-10-26",
+    "candidate": "trellis2-fp8",
+    "body": "sheeptaur-male-standard",
+    "mesh_sha256": "5b9e3530cb574f0b174679dd0433f7fd520c5fd87ff6b557b33c392cab40bd1c",
+    "raw_mesh_visually_accepted": false,
+    "user_feedback": "Fuck, that is ugly as heck",
+    "scope": "User rejects the displayed raw Sheeptaur result. Preserve independent score66 and labor estimate as review evidence, not user approval. No sculpting or seed search is requested by this feedback. Continue the authorized remaining tests."
+  },
+  "production_approved": false,
+  "resource_note": "Parent sampling and fresh decode are sequential measured jobs; maxima are not summed. Raw native job peak can include a denied allocation. Dedicated GPU use is sampled, not an exhaustive high-water mark."
+}

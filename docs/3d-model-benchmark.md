@@ -135,6 +135,67 @@ This supersedes the earlier per-body recommendation. Required sculpt cleanup and
 actual garment fitting remain authoring
 work, not completed benchmark acceptance claims.
 
+## Remaining candidates resumed — 2026-10-26
+
+The user authorized testing the two remaining models: TRELLIS.2 FP8 and the
+distinct Hi3D v1.0 refinement model. This remains an authoring experiment;
+no game rollout, new generator matrix or production conversion is authorized.
+E: is unavailable for maintenance: use C: project sources and D: runtime,
+scratch and outputs only. Do not read, write or launch tools from E:.
+
+Compact execution plan within authoring Stage1:
+
+1. TRELLIS.2 follow-up — COMPLETE. Run the missing male-standard Sheeptaur and
+   Dromad fixtures with the successful human recipe, native named three-view
+   conditioning, seed42, FP8 bounded loading and finished-flow retirement.
+   Preserve B01–B10 measurements, eight neutral views, independent review and
+   refinement-hour estimates. Reconcile the resulting three-fixture average
+   against the existing default/fallback policy without hiding raw defects.
+   Verified outcome: both missing meshes exported and independently reviewed;
+   human69, Sheeptaur66, Dromad58, average64.3. User rejects raw Sheeptaur;
+   Dromad is not fit-ready. TripoSG/default and ReconViaGen/fallback remain.
+   Exact meshes, measurements, continuation lineage and reviews are reconciled
+   in `evidence/limbless-pilot-v1/3d-benchmark-recovery-v1/FOLLOWUP-20261026.md`.
+2. Hi3D v1.0 refinement — COMPLETE. Pin official source/weights and determine
+   local compatibility. Refine the retained TripoSG human mesh using its bound
+   front drawing first, then the corresponding Sheeptaur and Dromad meshes to
+   assess transfer. Use the same measured 10GB RAM/VRAM profile, seed42 where
+   supported, and the lowest documented native extraction tier initially.
+   Compare neutral before/after geometry, topology/anatomy, resource use and
+   estimated remaining refinement effort. Explicitly label its actual image
+   support; a single-reference refinement is not joint three-view generation.
+   Repair deterministic setup failures and preserve their evidence. An actual
+   external platform/resource blocker must identify the unsatisfied criterion.
+   Verified outcome: native512 human, Sheeptaur and Dromad refinements exported
+   and were independently reviewed against the bound coarse meshes and all
+   three drawings. No net reduction in clothing-fitting cleanup was established;
+   all raw refinements remain rejected. Human1024 completed sampling after the
+   RAM cap was removed, but native VAE decoding exceeded the retained VRAM cap,
+   including fresh VAE-only decoding. No1024 final mesh or quality score exists.
+   Public INT8/INT4/W8A8 releases target Apple silicon and retain the FP32 VAE;
+   the CUDA-named ConvRot repository contains no weights. No usable Windows
+   NVIDIA quantized release was verified. This closes the measured experiment,
+   not higher-resolution execution or fitting acceptance. Full bindings, source
+   pins, telemetry, failure coverage and review evidence are reconciled in
+   `evidence/limbless-pilot-v1/hi3d-v1-followup/REPORT.md`.
+
+Acceptance is measured output and reviewed shape quality for both routes, or
+an evidenced unresolved execution blocker after available corrective work.
+Imports/downloads alone do not establish successful tests. The Hi3D refinement
+scores remain separate from coarse-generator averages. No new blanket uncapped
+authorization is inferred from the older ReconViaGen Sheeptaur exception.
+
+### Latest resource instruction — 2026-10-26
+
+The user explicitly replaced the RAM cap for the remaining tests: "Since we have
+so much RAM free, enforce only the VRAm." Subsequent attempts have no native job
+commitment or resident-RAM limit. Continue measuring RAM, preserve process-tree
+ownership and sequential execution, and retain the 10,000,000,000-byte sampled
+dedicated-VRAM limit and existing allocator guard. Record this as a distinct
+VRAM-only profile; do not relabel historical 10GB/10GB attempts or mix their
+resource-compliance claims. Hi3D1024 continues from its exact saved first pass
+using native unmodified LayerNorm; the bounded-norm diagnostic remains preserved.
+
 ## Authorized uncapped Sheeptaur extension — 2026-10-25
 
 The user explicitly requested another ReconViaGen Sheeptaur attempt with the RAM

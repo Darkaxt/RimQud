@@ -10,6 +10,7 @@ Generator selection is not approval of any raw mesh. TripoSG Dromad and ReconVia
 |---|---:|---:|---:|---:|---|
 | triposg | 79 | 79 | 72 | 76.7 | 2.3-5.3 h |
 | reconviagen-v05 | 82 | 60 | 77 | 73.0 | 3.7-7.7 h |
+| trellis2-fp8 | 69 | 66 | 58 | 64.3 | 5.7-11.7 h |
 | hi3dgen | 68 | 61 | 52 | 60.3 | 5.3-10.0 h |
 | pixal3d | 79 | 24 | 71 | 58.0 | 6.3-12.3 h |
 
@@ -30,12 +31,14 @@ Aggregate includes the authorized uncapped ReconViaGen Sheeptaur full export. It
 | human | spar3d / single_image_baseline | 35 | 8–16 h | 9.78 / 7.33 GB | 58.5s |
 | human | spar3d / experimental_native_core_posed_multi_image | 31 | 8–16 h | 9.84 / 7.40 GB | 153.2s |
 | sheeptaur | triposg / single_image_baseline | 79 | 2–5 h | 8.23 / 4.79 GB | 202.5s |
+| sheeptaur | trellis2-fp8 / native_named_three_view | 66 | 6–12 h | 9.87 / 6.04 GB | 310.6s |
 | sheeptaur | hi3dgen / native_multi_image | 61 | 6–12 h | 9.89 / 7.84 GB | 179.6s |
 | sheeptaur | spar3d / single_image_baseline | 31 | 12–24 h | 9.79 / 7.33 GB | 124.3s |
 | sheeptaur | pixal3d / native_posed_three_view_estimated_cameras | 24 | 12–24 h | 9.54 / 5.95 GB | 243.8s |
 | dromad | reconviagen-v05 / native_three_view_full_mesh_hybrid1024_cascade | 77 | 3–6 h | 9.87 / 7.40 GB | 458.1s |
 | dromad | triposg / single_image_baseline | 72 | 3–6 h | 7.39 / 4.79 GB | 175.9s |
 | dromad | pixal3d / native_posed_three_view_estimated_cameras | 71 | 4–7 h | 9.51 / 5.95 GB | 200.8s |
+| dromad | trellis2-fp8 / native_named_three_view | 58 | 8–16 h | 8.23 / 3.31 GB | 164.7s |
 | dromad | hi3dgen / native_multi_image | 52 | 6–10 h | 7.80 / 5.20 GB | 160.8s |
 
 *Sampled process-tree maxima; dedicated VRAM is not an instantaneous hard quota. Native private-commit enforcement and all-descendant exit were checked. Raw OS job peak can include denied allocations. Times include the parent run when decoding continued a saved latent; earlier exploratory repairs are recorded separately.
@@ -200,6 +203,22 @@ Accept current user-adjusted appearance as an experimental authoring candidate. 
 
 Source views: [south](<D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/inputs/sheeptaur/body-south.png>) · [east](<D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/inputs/sheeptaur/body-east.png>) · [north](<D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/inputs/sheeptaur/body-north.png>)
 
+## Sheeptaur — trellis2-fp8
+
+Protocol: native_named_three_view. Score: 66/100.
+
+[Mesh GLB](<D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/sheeptaur/trellis2-fp8/isolated-decode-v6/artifact/mesh.glb>) · [Rotatable Blender inspection](<D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/sheeptaur/trellis2-fp8/isolated-decode-v6/artifact/inspection.blend>)
+
+Accept as a coarse experimental fitting-base candidate because rotatable torso/quadruped volume and four principal animal legs are visually recoverable. Invented human arms, chest strips and plated wool require substantial removal/resculpting before fitting use.
+
+[Independent source-fidelity review](<C:/Users/darka/Documents/Projects/RimQud/evidence/limbless-pilot-v1/3d-benchmark-recovery-v1/review-sheeptaur-trellis2-fp8-followup.json>)
+
+![Front geometry](<D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/sheeptaur/trellis2-fp8/isolated-decode-v6/artifact/proof/azimuth-270.png>)
+
+![Oblique geometry](<D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/sheeptaur/trellis2-fp8/isolated-decode-v6/artifact/proof/azimuth-315.png>)
+
+Source views: [south](<D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/inputs/sheeptaur/body-south.png>) · [east](<D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/inputs/sheeptaur/body-east.png>) · [north](<D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/inputs/sheeptaur/body-north.png>)
+
 ## Sheeptaur — hi3dgen
 
 Protocol: native_multi_image. Score: 61/100.
@@ -297,6 +316,22 @@ Accept only as a refinable experimental candidate: recognizable long-neck torso 
 ![Front geometry](<D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/dromad/pixal3d/native-mv-species-dromad-v8/artifact/proof/azimuth-090.png>)
 
 ![Oblique geometry](<D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/dromad/pixal3d/native-mv-species-dromad-v8/artifact/proof/azimuth-315.png>)
+
+Source views: [south](<D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/inputs/dromad/body-south.png>) · [east](<D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/inputs/dromad/body-east.png>) · [north](<D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/inputs/dromad/body-north.png>)
+
+## Dromad — trellis2-fp8
+
+Protocol: native_named_three_view. Score: 58/100.
+
+[Mesh GLB](<D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/dromad/trellis2-fp8/isolated-decode-v6/artifact/mesh.glb>) · [Rotatable Blender inspection](<D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/dromad/trellis2-fp8/isolated-decode-v6/artifact/inspection.blend>)
+
+Reject raw fitting readiness. Recognizable Dromad neck/chest/torso volumes offer experimental sculpt reference utility, but interrupted surfaces and a severely asymmetric pelvic base prevent approving the current mesh for fitting.
+
+[Independent source-fidelity review](<C:/Users/darka/Documents/Projects/RimQud/evidence/limbless-pilot-v1/3d-benchmark-recovery-v1/review-dromad-trellis2-fp8-followup.json>)
+
+![Front geometry](<D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/dromad/trellis2-fp8/isolated-decode-v6/artifact/proof/azimuth-270.png>)
+
+![Oblique geometry](<D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/dromad/trellis2-fp8/isolated-decode-v6/artifact/proof/azimuth-315.png>)
 
 Source views: [south](<D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/inputs/dromad/body-south.png>) · [east](<D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/inputs/dromad/body-east.png>) · [north](<D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/inputs/dromad/body-north.png>)
 

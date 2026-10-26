@@ -3639,6 +3639,322 @@
         "all_descendants_exited": true,
         "duration_seconds": 241.43476000003284
       }
+    },
+    "sheeptaur/trellis2-fp8/followup-three-view-v5": {
+      "state": "FAILED",
+      "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\sheeptaur\\trellis2-fp8\\followup-three-view-v5",
+      "reason": "User resumed the remaining candidates on 2026-10-26; missing species coverage using the successful human v4 native three-view recipe",
+      "started_utc": "2026-10-26T17:59:59.548516+00:00",
+      "complete_candidate": true,
+      "protocol": "native_named_three_view",
+      "input_views": [
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\sheeptaur\\male\\standard\\body-south.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\sheeptaur\\body-south.png",
+          "sha256": "a8b7b8423fcd36caa15153f47f680529fcb611fc941f09c44558a6596069b2a5",
+          "role": "inference_and_evaluation",
+          "view": "south"
+        },
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\sheeptaur\\male\\standard\\body-east.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\sheeptaur\\body-east.png",
+          "sha256": "8c369f0f9e3e9efb5b8a842559449fadfb848cb588885421394b17a129b09edf",
+          "role": "inference_and_evaluation",
+          "view": "east"
+        },
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\sheeptaur\\male\\standard\\body-north.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\sheeptaur\\body-north.png",
+          "sha256": "a9fc5cccf1714131f560eefad2b2c3e46a2cd2d7a2a5226b1f1429844fed05b8",
+          "role": "inference_and_evaluation",
+          "view": "north"
+        }
+      ],
+      "source_revision": "b0e84c0f29857a444e8bcb5b9be2ea218e96efd0",
+      "worker_sha256": "25747d04bfed2c783579d2d64b980c515ffc5fe3d158c700c716642c7d82281c",
+      "bounded_loading": true,
+      "retire_flows": true,
+      "loader_sha256": "4d35b020af3b5c2d61c6ba0d4b8a03ff2152c3b24e88014e45aa05993e32c1bf",
+      "result": {
+        "argv": [
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\envs\\trellis2-fp8\\Scripts\\python.exe",
+          "-u",
+          "-B",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\sheeptaur\\trellis2-fp8\\followup-three-view-v5\\code\\trellis_fp8.py",
+          "--worker",
+          "--out",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\sheeptaur\\trellis2-fp8\\followup-three-view-v5\\artifact",
+          "--bounded-loading",
+          "--retire-flows"
+        ],
+        "ram_limit_bytes": 10000000000,
+        "vram_limit_bytes": 10000000000,
+        "native_job_commit_limit_bytes": 9900000000,
+        "measurement_mode": "gpu_supervised",
+        "ram_enforcement": "hard job-wide private commitment; sampled working-set sum",
+        "gpu_enforcement": "sampled process-tree dedicated usage; not hard driver quota",
+        "sample_interval_seconds": 0.1,
+        "samples": 2787,
+        "seen_pids": [
+          24160,
+          28448,
+          31224,
+          31660,
+          49280,
+          50148,
+          50728,
+          51476,
+          51560,
+          52292,
+          53040,
+          55712,
+          59004,
+          60076
+        ],
+        "peak_working_set_sum": 4637270016,
+        "peak_private_sum": 9874755584,
+        "peak_sampled_dedicated_gpu": 4688609280,
+        "peak_sampled_shared_gpu": 75497472,
+        "termination_reason": null,
+        "root_pid": 49280,
+        "exit_code": 1,
+        "peak_job_committed_bytes": 9943965696,
+        "all_descendants_exited": true,
+        "duration_seconds": 281.9668549999915
+      }
+    },
+    "sheeptaur/trellis2-fp8/isolated-decode-v6": {
+      "state": "EXPORTED",
+      "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\sheeptaur\\trellis2-fp8\\isolated-decode-v6",
+      "started_utc": "2026-10-26T18:06:24.123327+00:00",
+      "complete_candidate": true,
+      "protocol": "native_named_three_view",
+      "reason": "Saved full-resolution shape after sparse-convolution allocation failure near native job commitment ceiling; release all encoder/condition/flow process allocations before unchanged decoder, no resampling",
+      "input_views": [
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\sheeptaur\\male\\standard\\body-south.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\sheeptaur\\body-south.png",
+          "sha256": "a8b7b8423fcd36caa15153f47f680529fcb611fc941f09c44558a6596069b2a5",
+          "role": "inference_and_evaluation",
+          "view": "south"
+        },
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\sheeptaur\\male\\standard\\body-east.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\sheeptaur\\body-east.png",
+          "sha256": "8c369f0f9e3e9efb5b8a842559449fadfb848cb588885421394b17a129b09edf",
+          "role": "inference_and_evaluation",
+          "view": "east"
+        },
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\sheeptaur\\male\\standard\\body-north.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\sheeptaur\\body-north.png",
+          "sha256": "a9fc5cccf1714131f560eefad2b2c3e46a2cd2d7a2a5226b1f1429844fed05b8",
+          "role": "inference_and_evaluation",
+          "view": "north"
+        }
+      ],
+      "source_revision": "b0e84c0f29857a444e8bcb5b9be2ea218e96efd0",
+      "worker_sha256": "54e652ef53055652394172a92e711daee9a6b05103a73e7aead5d7e8960ffaab",
+      "continuation": {
+        "attempt": "sheeptaur/trellis2-fp8/followup-three-view-v5",
+        "latent_sha256": "3e3669b59b5ca0e0bd4ae7391add455adfff727677981c9398b5258b5b453559"
+      },
+      "result": {
+        "argv": [
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\envs\\trellis2-fp8\\Scripts\\python.exe",
+          "-u",
+          "-B",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\sheeptaur\\trellis2-fp8\\isolated-decode-v6\\code\\trellis_decode.py",
+          "--worker",
+          "--resume-latent",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\sheeptaur\\trellis2-fp8\\followup-three-view-v5\\artifact\\structured-latent.pt",
+          "--out",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\sheeptaur\\trellis2-fp8\\isolated-decode-v6\\artifact"
+        ],
+        "ram_limit_bytes": 10000000000,
+        "vram_limit_bytes": 10000000000,
+        "native_job_commit_limit_bytes": 9900000000,
+        "measurement_mode": "gpu_supervised",
+        "ram_enforcement": "hard job-wide private commitment; sampled working-set sum",
+        "gpu_enforcement": "sampled process-tree dedicated usage; not hard driver quota",
+        "sample_interval_seconds": 0.1,
+        "samples": 283,
+        "seen_pids": [
+          31668,
+          45928,
+          53128,
+          62240
+        ],
+        "peak_working_set_sum": 3338985472,
+        "peak_private_sum": 9326608384,
+        "peak_sampled_dedicated_gpu": 6041280512,
+        "peak_sampled_shared_gpu": 75497472,
+        "termination_reason": null,
+        "root_pid": 31668,
+        "exit_code": 0,
+        "peak_job_committed_bytes": 9326891008,
+        "all_descendants_exited": true,
+        "duration_seconds": 28.591345699998783
+      }
+    },
+    "dromad/trellis2-fp8/followup-three-view-v5": {
+      "state": "INTERMEDIATE_EXPORTED",
+      "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\dromad\\trellis2-fp8\\followup-three-view-v5",
+      "reason": "Complete missing Dromad coverage; same native seed42 three-view sampler as human, with fresh-process decoding to avoid the diagnosed Sheeptaur pipeline lifetime allocation failure",
+      "started_utc": "2026-10-26T18:08:52.481129+00:00",
+      "complete_candidate": false,
+      "protocol": "native_named_three_view",
+      "input_views": [
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\dromad\\male\\standard\\body-south.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\dromad\\body-south.png",
+          "sha256": "9f8b95acc07b3ddb54f25d203598dd0a96965ce77c88c5cd5208b41d76e36100",
+          "role": "inference_and_evaluation",
+          "view": "south"
+        },
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\dromad\\male\\standard\\body-east.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\dromad\\body-east.png",
+          "sha256": "38d0d16cd3062e8d4f6b0fce2a8bb8c499ac9f848833ed00db75a2f38d9bd275",
+          "role": "inference_and_evaluation",
+          "view": "east"
+        },
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\dromad\\male\\standard\\body-north.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\dromad\\body-north.png",
+          "sha256": "f22205e79566337e2c20529ef43c1ebbd820664c53fb3e0dcccbfb496b6a0df1",
+          "role": "inference_and_evaluation",
+          "view": "north"
+        }
+      ],
+      "source_revision": "b0e84c0f29857a444e8bcb5b9be2ea218e96efd0",
+      "worker_sha256": "60879031b13d7f25929d45e0d4e69c5c91d0877b116981c2999731d66221d239",
+      "bounded_loading": true,
+      "retire_flows": true,
+      "decode_separately": true,
+      "loader_sha256": "4d35b020af3b5c2d61c6ba0d4b8a03ff2152c3b24e88014e45aa05993e32c1bf",
+      "result": {
+        "argv": [
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\envs\\trellis2-fp8\\Scripts\\python.exe",
+          "-u",
+          "-B",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\dromad\\trellis2-fp8\\followup-three-view-v5\\code\\trellis_fp8.py",
+          "--worker",
+          "--out",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\dromad\\trellis2-fp8\\followup-three-view-v5\\artifact",
+          "--bounded-loading",
+          "--retire-flows",
+          "--decode-separately"
+        ],
+        "ram_limit_bytes": 10000000000,
+        "vram_limit_bytes": 10000000000,
+        "native_job_commit_limit_bytes": 9900000000,
+        "measurement_mode": "gpu_supervised",
+        "ram_enforcement": "hard job-wide private commitment; sampled working-set sum",
+        "gpu_enforcement": "sampled process-tree dedicated usage; not hard driver quota",
+        "sample_interval_seconds": 0.1,
+        "samples": 1225,
+        "seen_pids": [
+          5244,
+          16744,
+          22720,
+          26596,
+          35620,
+          39040,
+          39244,
+          39680,
+          39980,
+          42832,
+          43416,
+          54660,
+          58684,
+          59744,
+          62700
+        ],
+        "peak_working_set_sum": 4640477184,
+        "peak_private_sum": 8231034880,
+        "peak_sampled_dedicated_gpu": 3314958336,
+        "peak_sampled_shared_gpu": 75497472,
+        "termination_reason": null,
+        "root_pid": 62700,
+        "exit_code": 0,
+        "peak_job_committed_bytes": 8231034880,
+        "all_descendants_exited": true,
+        "duration_seconds": 124.03711910000129
+      }
+    },
+    "dromad/trellis2-fp8/isolated-decode-v6": {
+      "state": "EXPORTED",
+      "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\dromad\\trellis2-fp8\\isolated-decode-v6",
+      "started_utc": "2026-10-26T18:11:03.831482+00:00",
+      "complete_candidate": true,
+      "protocol": "native_named_three_view",
+      "reason": "Decode the unchanged completed Dromad three-view latent with native decoder only; same measured 10GB limits",
+      "input_views": [
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\dromad\\male\\standard\\body-south.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\dromad\\body-south.png",
+          "sha256": "9f8b95acc07b3ddb54f25d203598dd0a96965ce77c88c5cd5208b41d76e36100",
+          "role": "inference_and_evaluation",
+          "view": "south"
+        },
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\dromad\\male\\standard\\body-east.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\dromad\\body-east.png",
+          "sha256": "38d0d16cd3062e8d4f6b0fce2a8bb8c499ac9f848833ed00db75a2f38d9bd275",
+          "role": "inference_and_evaluation",
+          "view": "east"
+        },
+        {
+          "source": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\local\\limbless-pilot-v1\\bodies\\dromad\\male\\standard\\body-north.png",
+          "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\trials-20261025\\inputs\\dromad\\body-north.png",
+          "sha256": "f22205e79566337e2c20529ef43c1ebbd820664c53fb3e0dcccbfb496b6a0df1",
+          "role": "inference_and_evaluation",
+          "view": "north"
+        }
+      ],
+      "source_revision": "b0e84c0f29857a444e8bcb5b9be2ea218e96efd0",
+      "worker_sha256": "54e652ef53055652394172a92e711daee9a6b05103a73e7aead5d7e8960ffaab",
+      "continuation": {
+        "attempt": "dromad/trellis2-fp8/followup-three-view-v5",
+        "latent_sha256": "10eb8505f9ecf66bcc9194af4b78cfb4182f049daa4732e85180ed966eda8868"
+      },
+      "result": {
+        "argv": [
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\envs\\trellis2-fp8\\Scripts\\python.exe",
+          "-u",
+          "-B",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\dromad\\trellis2-fp8\\isolated-decode-v6\\code\\trellis_decode.py",
+          "--worker",
+          "--resume-latent",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\dromad\\trellis2-fp8\\followup-three-view-v5\\artifact\\structured-latent.pt",
+          "--out",
+          "D:\\Tools\\RimQud\\3d-benchmark-v1\\recovery-20261025\\dromad\\trellis2-fp8\\isolated-decode-v6\\artifact"
+        ],
+        "ram_limit_bytes": 10000000000,
+        "vram_limit_bytes": 10000000000,
+        "native_job_commit_limit_bytes": 9900000000,
+        "measurement_mode": "gpu_supervised",
+        "ram_enforcement": "hard job-wide private commitment; sampled working-set sum",
+        "gpu_enforcement": "sampled process-tree dedicated usage; not hard driver quota",
+        "sample_interval_seconds": 0.1,
+        "samples": 402,
+        "seen_pids": [
+          12160,
+          29588,
+          34152
+        ],
+        "peak_working_set_sum": 2455572480,
+        "peak_private_sum": 6084616192,
+        "peak_sampled_dedicated_gpu": 2585141248,
+        "peak_sampled_shared_gpu": 75497472,
+        "termination_reason": null,
+        "root_pid": 12160,
+        "exit_code": 0,
+        "peak_job_committed_bytes": 6084616192,
+        "all_descendants_exited": true,
+        "duration_seconds": 40.630563999991864
+      }
     }
   },
   "resource_limits_unchanged": true

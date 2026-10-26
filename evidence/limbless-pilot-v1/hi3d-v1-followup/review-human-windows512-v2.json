@@ -1,0 +1,94 @@
+{
+  "schema": "rimqud.3d-independent-review.v1",
+  "candidate": "hi3d-v1",
+  "body": "human-male-standard",
+  "variant": "windows512-v2",
+  "complete_candidate": true,
+  "scope": "Independent before/after geometry review against all three original source drawings; front-image-conditioned refinement of the specified TripoSG coarse mesh",
+  "mesh_sha256": "5bb6689ebdd4d529231d7e03ef3b1ba8360f22b67558806a6e13b9805ebde84c",
+  "mesh_hash_verification": "Actual new mesh.glb SHA256 matches requested hash and new proof/proof.json. Actual before mesh hash matches coarse_mesh_sha256 in input-binding.json and before proof.",
+  "input_binding_verification": {
+    "path": "D:/Tools/RimQud/3d-benchmark-v1/refinement-20261026/human/hi3d-v1/windows512-v2/artifact/input-binding.json",
+    "coarse_mesh_sha256": "1a771843eec675ba6390930df3945e343cd4c659c49c334b54a73ad73db8f8d3",
+    "coarse_mesh_actual_hash_matches": true,
+    "image_sha256": "64edf105d8819ab5d523091a2c8594cdd9bf05e01160a83d3c532df46047f6eb",
+    "image_actual_hash_matches": true,
+    "all_three_evaluation_drawing_hashes_match_binding": true,
+    "conditioning_support": "Binding explicitly states one front reference for native Hi3D API, with side/back used for evaluation. Broad per-drawing inference_and_evaluation role labels do not independently prove three-view conditioning."
+  },
+  "inspected": {
+    "mesh": "D:/Tools/RimQud/3d-benchmark-v1/refinement-20261026/human/hi3d-v1/windows512-v2/artifact/mesh.glb",
+    "proof": "D:/Tools/RimQud/3d-benchmark-v1/refinement-20261026/human/hi3d-v1/windows512-v2/artifact/proof/proof.json",
+    "geometry_only_renders": [
+      "D:/Tools/RimQud/3d-benchmark-v1/refinement-20261026/human/hi3d-v1/windows512-v2/artifact/proof/azimuth-000.png",
+      "D:/Tools/RimQud/3d-benchmark-v1/refinement-20261026/human/hi3d-v1/windows512-v2/artifact/proof/azimuth-045.png",
+      "D:/Tools/RimQud/3d-benchmark-v1/refinement-20261026/human/hi3d-v1/windows512-v2/artifact/proof/azimuth-090.png",
+      "D:/Tools/RimQud/3d-benchmark-v1/refinement-20261026/human/hi3d-v1/windows512-v2/artifact/proof/azimuth-135.png",
+      "D:/Tools/RimQud/3d-benchmark-v1/refinement-20261026/human/hi3d-v1/windows512-v2/artifact/proof/azimuth-180.png",
+      "D:/Tools/RimQud/3d-benchmark-v1/refinement-20261026/human/hi3d-v1/windows512-v2/artifact/proof/azimuth-225.png",
+      "D:/Tools/RimQud/3d-benchmark-v1/refinement-20261026/human/hi3d-v1/windows512-v2/artifact/proof/azimuth-270.png",
+      "D:/Tools/RimQud/3d-benchmark-v1/refinement-20261026/human/hi3d-v1/windows512-v2/artifact/proof/azimuth-315.png"
+    ],
+    "source_drawings": [
+      "D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/inputs/human/body-south.png",
+      "D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/inputs/human/body-east.png",
+      "D:/Tools/RimQud/3d-benchmark-v1/trials-20261025/inputs/human/body-north.png"
+    ],
+    "before_mesh": "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/human/triposg/native-scheduler-baseline-v6/artifact/mesh.glb",
+    "before_proof": "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/human/triposg/native-scheduler-baseline-v6/artifact/proof/proof.json",
+    "before_mesh_sha256": "1a771843eec675ba6390930df3945e343cd4c659c49c334b54a73ad73db8f8d3",
+    "before_geometry_only_renders": [
+      "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/human/triposg/native-scheduler-baseline-v6/artifact/proof/azimuth-000.png",
+      "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/human/triposg/native-scheduler-baseline-v6/artifact/proof/azimuth-045.png",
+      "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/human/triposg/native-scheduler-baseline-v6/artifact/proof/azimuth-090.png",
+      "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/human/triposg/native-scheduler-baseline-v6/artifact/proof/azimuth-135.png",
+      "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/human/triposg/native-scheduler-baseline-v6/artifact/proof/azimuth-180.png",
+      "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/human/triposg/native-scheduler-baseline-v6/artifact/proof/azimuth-225.png",
+      "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/human/triposg/native-scheduler-baseline-v6/artifact/proof/azimuth-270.png",
+      "D:/Tools/RimQud/3d-benchmark-v1/recovery-20261025/human/triposg/native-scheduler-baseline-v6/artifact/proof/azimuth-315.png"
+    ],
+    "before_review": "C:/Users/darka/Documents/Projects/RimQud/evidence/limbless-pilot-v1/3d-benchmark-recovery-v1/review-human-triposg-native-scheduler.json",
+    "render_detail": "All sixteen individual before/after neutral renders and all three original source drawings inspected using view_image"
+  },
+  "orientation": {"front": "270", "back": "090", "sides": ["000", "180"], "confidence": "high", "basis": "Pectorals and abdominal pairs distinguish front from posterior spinal/gluteal cleft"},
+  "scores": {
+    "silhouette_proportions": {"score": 24, "maximum": 30, "reason": "Source broad shoulders/chest, short neck stump, narrow waist and pelvic envelope remain recognizable and fairly close frontally. Side torso is thick and barrel-like, shoulder caps too swollen, pelvis square and chest overly protruding relative to source east. Refinement largely inherits these proportional errors rather than correcting them."},
+    "anatomical_volumes": {"score": 21, "maximum": 30, "reason": "Paired pectoral, abdominal, flank and pelvic masses exist, but fidelity is uneven: abs become flat rectangular tiles, under-pectoral nipple regions remain ledges/clusters, and north-source scapular/lumbar hierarchy remains unresolved as swollen broad back masses with a deep spinal channel. Smoothing does not restore the source anatomy."},
+    "continuity_novel_angles": {"score": 20, "maximum": 25, "reason": "Torso stays coherent around all eight angles and most posterior pits are reduced. Source flow is still interrupted by sharp shoulder/pectoral shelves, deep central back cleft, incised abdominal boundaries and new scratch-like cuts over back/chest. No gross view-dependent collapse is apparent; continuous rendered mass alone does not certify topology."},
+    "unwanted_invented_geometry": {"score": 7, "maximum": 15, "reason": "Many coarse posterior bumps disappear, but scratch/slit marks absent from source appear on chest, shoulders, neck and back, with residual isolated nodules and exaggerated groin line-relief. Valid source ink accents are not justification for carving each mark into the fitting surface. Nipple shelves and excess shoulder/back volume remain."},
+    "total": 72,
+    "maximum": 100
+  },
+  "improvements_vs_before": [
+    "045/090/135: most numerous rounded pits, bumps and scribble-like posterior marks are suppressed; the broad back and pelvic surfaces are visibly cleaner.",
+    "000/180: flank and pelvic surfaces lose some scattered nodules and become more uniform.",
+    "270: central sternum/pectoral separation and abdominal pairing are more explicitly delineated, though this does not establish better anatomical volume."
+  ],
+  "regressions_vs_before": [
+    "045/090/135: new long scratch/slit-like cuts replace some coarse dimples, including paired diagonal posterior shoulder cuts absent from north source.",
+    "225/270/315: new short incised marks across chest/collar and sharper dark abdominal channels turn drawing accents into surface scars; lower abs become flatter slabs.",
+    "000/180/225/315: under-pectoral ledges persist and become sharper irregular lips; refinement has not converted them into the source's smooth pectoral/nipple transition.",
+    "270/225/315: groin line-relief remains strongly striated and the surface looks cut into rather than naturally blended."
+  ],
+  "concrete_defects": [
+    "090/045/135: posterior spinal cleft is much deeper than the light source north midline; scapular masses flow into broad swollen lats without the source's clean layered hierarchy.",
+    "000/180: barrel-like side depth and oversized shoulder cap remain; source east has a more controlled waist/back profile.",
+    "225/270/315: pectoral underside forms nipple ledges/clusters, lower abs resemble flat rectangular tiles and waist-to-pelvis boundaries are sharply grooved.",
+    "090/045/135 and 270: unsupported scratches/slits across back and chest compromise otherwise smoother surfaces.",
+    "045/090/135: pelvic base remains blocky with shallow unnatural dents and a few isolated nodules; 270 shows pronounced groin relief requiring simplification."
+  ],
+  "net_refinement_benefit": {
+    "established": false,
+    "assessment": "Mixed visual change, with a clear local posterior surface-cleaning benefit but no demonstrated net improvement in source-faithful raw fitting utility. New cuts, flattened abdominal forms and persistent major anatomy errors offset the cleanup. This is not a numerical rescore of the coarse candidate.",
+    "recommendation": "Do not replace the coarse candidate as the approved fitting base on this evidence; neither raw artifact has fitting approval. Preserve this as a comparison result, not proof that learned refinement reduced artist work."
+  },
+  "refinement_hours": {"minimum": 3, "maximum": 6, "before_review_minimum": 2, "before_review_maximum": 5, "basis": "Skilled remaining cleanup estimate: repair new incisions, restore rounded source-faithful abdominal volumes, reshape back/scapular hierarchy and spinal channel, correct shoulder/chest nipple shelves and pelvis/groin. Coarse prior review estimated 2-5 hours; that historical estimate is retained, not revised. Current evidence does not substantiate a labor reduction. Excludes production retopology, UV/textures, rigging, garment construction and runtime acceptance."},
+  "accepted": false,
+  "acceptance_scope": "Rejected as a raw clothing-fitting base; visual comparison/sculpt reference utility does not constitute current fitting approval",
+  "raw_fitting_ready": false,
+  "ready_garment_fitting_verified": false,
+  "production_approved": false,
+  "decision": "Reject raw fitting approval. Hi3D removes many posterior coarse artifacts but introduces new cuts and slab-like detail while retaining source anatomy/proportion errors; no net fitting-readiness benefit is established.",
+  "confidence": "High for visible before/after changes and raw fitting rejection; medium for anatomy interpretation of oblique source surfaces and labor estimate",
+  "limits": "Actual before/after GLB hashes and bound drawing hashes verified; all sixteen renders inspected. No mesh connectivity, watertightness, self-intersection, real garment fit or runtime inspection performed. Unseen source surfaces remain uncertain and are not penalized merely for lacking a drawing. No polygon-count quality inference. Prior review scores, including the earlier human coarse and Sheeptaur scores, remain unchanged."
+}

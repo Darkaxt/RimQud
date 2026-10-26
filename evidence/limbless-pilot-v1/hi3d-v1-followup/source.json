@@ -1,0 +1,15 @@
+{
+  "upstream": "https://github.com/hi3d-official/Hi3Dv1.0",
+  "revision": "13657ad09afaa92e350b461a1cd66399e44a59c4",
+  "path": "D:\\Tools\\RimQud\\3d-benchmark-v1\\sources\\hi3d-v1",
+  "license_sha256": "e7914ddbb068110d9f9e1e1283dd4bc23ec2a5223909b7fd2a2ca9a152d853fe",
+  "official_stack": "Linux Python3.10 torch2.5.0+cu124 spconv-cu1202.3.6 flash-attn2.7.4.post1",
+  "test_stack": "Experimental native Windows Python3.10 torch2.8+cu128 spconv-cu1262.3.8 triton-windows3.4.0.post21 and community FlashAttention2.7.4.post1 wheel; no model/attention-math substitution",
+  "kernel_repair": {
+    "wheel": "D:\\Tools\\RimQud\\3d-benchmark-v1\\packages\\hi3d-v1\\flash_attn-2.7.4.post1+cu124torch2.8-cp310-cp310-win_amd64.whl",
+    "sha256": "59ded1df8372b3fdae353ebed4330a191555f762efaa1e6efc68876f8a62bb5c",
+    "producer": "https://github.com/mjun0812/flash-attention-prebuild-wheels/releases/download/v0.4.19/flash_attn-2.7.4.post1+cu124torch2.8-cp310-cp310-win_amd64.whl",
+    "reason": "Original wheel imports missing c10 TypeMeta.toScalarType and c10_cuda.SetDevice symbols; producer build has zero unresolved imports against actual runtime",
+    "runtime_difference": "FlashAttention2.7.4.post1 kernels built with CUDA12.4; Torch remains2.8.0+cu128; actual GPU validation still required"
+  }
+}

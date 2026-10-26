@@ -3,13 +3,33 @@
   "status": "COMPLETE",
   "scope": "One generator for new shapes; one execution-failure fallback. Parent authoring Stage1 remains ACTIVE.",
   "authority": "User2026-10-25: average the three existing shape benchmarks; do not benchmark every new shape; at most one fallback if primary crashes.",
-  "winner": {"primary": "triposg", "fallback": "reconviagen-v05"},
-  "aggregate_candidates": ["triposg", "reconviagen-v05", "hi3dgen", "pixal3d"],
+  "winner": {
+    "primary": "triposg",
+    "fallback": "reconviagen-v05"
+  },
+  "aggregate_candidates": [
+    "triposg",
+    "reconviagen-v05",
+    "hi3dgen",
+    "pixal3d",
+    "trellis2-fp8"
+  ],
   "aggregation": "Equal-weight arithmetic mean of current independently reviewed full human, Sheeptaur and Dromad exports. Exclude coarse intermediates and invalid configuration attempts. Include the explicitly uncapped full ReconViaGen Sheeptaur score, labeling its resource exception. Keep all raw scores unchanged.",
   "fallback_trigger": "Primary execution failure only: crash, allocation failure or no exported mesh. Preserve diagnostics. A successfully exported mesh with repairable anatomy/surface defects receives sculpt correction and independent review; it does not trigger another model comparison or quality-based fallback.",
   "new_shape_policy": "Run TripoSG by default for every new body shape, then correct and review its output. Use only ReconViaGen as fallback for primary execution failure. No per-shape benchmark matrix, per-species generator selection or new seed/model search is introduced.",
   "decision": "TripoSG is the universal default: human79, Sheeptaur79, Dromad72 average76.7/100. ReconViaGen is the sole execution-failure fallback:82,60,77 average73.0/100. Hi3DGen averages60.3 and Pixal3D58.0. The previous per-body recommendation is superseded. TripoSG also has lower average estimated cleanup effort and shorter observed execution times than ReconViaGen in these fixtures.",
   "limitations": "Generator selection is not approval of any raw mesh. TripoSG Dromad and ReconViaGen Sheeptaur still require correction before fitting; the six-leg artifact remains rejected as-is. No estimate is reduced or score raised on the assumption that removing legs will be easy. TripoSG is front-only; ReconViaGen uses three views and required an uncapped Sheeptaur continuation at13.88GB private RAM/11.15GB sampled dedicated GPU. This aggregate compares tested authoring utility across protocols, not same-protocol10GB compliance. Original budgeted rankings remain separate. Resource limits and any future exceptions remain governed by their actual task authorization. Candidates without all three fixture results have no comparable average; no extra inference is requested. Scores and refinement hours are subjective estimates, not production readiness or measured repair costs.",
   "remaining_benchmark_requirements": [],
-  "production_approved": false
+  "production_approved": false,
+  "followup_20261026": {
+    "authority": "User authorized remaining TRELLIS.2 and Hi3D v1.0 tests",
+    "trellis_scores": {
+      "human": 69,
+      "sheeptaur": 66,
+      "dromad": 58
+    },
+    "trellis_mean": 64.33333333333333,
+    "decision": "Default and fallback unchanged. Raw TRELLIS.2 Sheeptaur visually rejected by user; scores are retained as independent estimates, not fitting approval.",
+    "hi3d_v1_scope": "Separate refinement evaluation; not a coarse-generator average"
+  }
 }

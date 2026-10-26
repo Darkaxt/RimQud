@@ -269,6 +269,35 @@
     },
     {
       "body": "sheeptaur",
+      "candidate": "trellis2-fp8",
+      "attempt": "sheeptaur/trellis2-fp8/isolated-decode-v6",
+      "protocol": "native_named_three_view",
+      "resource_profile": "benchmark_10GB",
+      "complete_candidate": true,
+      "mesh_sha256": "5b9e3530cb574f0b174679dd0433f7fd520c5fd87ff6b557b33c392cab40bd1c",
+      "metrics": {
+        "peak_private_sum": 9874755584,
+        "peak_working_set_sum": 4637270016,
+        "peak_sampled_dedicated_gpu": 6041280512,
+        "peak_job_committed_bytes": 9943965696
+      },
+      "duration_seconds_including_parent": 310.55820069999027,
+      "proof_verified": true,
+      "independent_review": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\evidence\\limbless-pilot-v1\\3d-benchmark-recovery-v1\\review-sheeptaur-trellis2-fp8-followup.json",
+      "score": 66,
+      "accepted": true,
+      "refinement_hours": {
+        "minimum": 6,
+        "maximum": 12,
+        "basis": "Skilled cleanup estimate to remove invented arms/hands/strips/spikes, rebuild shoulder ends and neck/chest, soften wool plates, blend torso/forequarter/flanks, and clarify four leg chains/feet. Includes a topology inspection and local repair allowance; excludes production retopology, UV/textures, rigging, garments, runtime integration and production acceptance."
+      },
+      "acceptance_scope": "Experimental fitting-base candidate only, after substantial cleanup; current artifact is not ready for direct garment fitting",
+      "ready_garment_fitting_verified": false,
+      "production_approved": false,
+      "replacement_hours": null
+    },
+    {
+      "body": "sheeptaur",
       "candidate": "hi3dgen",
       "attempt": "sheeptaur/hi3dgen/sheep-no-cube-decode-v11",
       "protocol": "native_multi_image",
@@ -437,6 +466,35 @@
         "basis": "Skilled estimate for hump/neck-junction reshaping, anatomical panel blending and incidental relief/sliver cleanup. Excludes production topology, garments, rigging and runtime acceptance; mesh inspection may reveal additional junction work."
       },
       "acceptance_scope": "Limited experimental volumetric authoring candidate requiring substantial local correction",
+      "ready_garment_fitting_verified": false,
+      "production_approved": false,
+      "replacement_hours": null
+    },
+    {
+      "body": "dromad",
+      "candidate": "trellis2-fp8",
+      "attempt": "dromad/trellis2-fp8/isolated-decode-v6",
+      "protocol": "native_named_three_view",
+      "resource_profile": "benchmark_10GB",
+      "complete_candidate": true,
+      "mesh_sha256": "487dbe7c27458697c088291420de1fd972031269e84f42a6316f5959affee5d6",
+      "metrics": {
+        "peak_private_sum": 8231034880,
+        "peak_working_set_sum": 4640477184,
+        "peak_sampled_dedicated_gpu": 3314958336,
+        "peak_job_committed_bytes": 8231034880
+      },
+      "duration_seconds_including_parent": 164.66768309999316,
+      "proof_verified": true,
+      "independent_review": "C:\\Users\\darka\\Documents\\Projects\\RimQud\\evidence\\limbless-pilot-v1\\3d-benchmark-recovery-v1\\review-dromad-trellis2-fp8-followup.json",
+      "score": 58,
+      "accepted": false,
+      "refinement_hours": {
+        "minimum": 8,
+        "maximum": 16,
+        "basis": "Skilled estimate for inspecting and repairing surface discontinuities, rebuilding the distorted bilateral pelvis, removing sheets/spikes, and resculpting neck/hump, pectoral junctions and abdominal/flank transitions. This is substantial reconstruction, not simple polish. Excludes production retopology, UV/textures, rigging, garments, runtime integration and production acceptance."
+      },
+      "acceptance_scope": "Not accepted as a current fitting base. It has experimental volumetric reference utility, but requires reconstruction and fresh review before fitting approval.",
       "ready_garment_fitting_verified": false,
       "production_approved": false,
       "replacement_hours": null
@@ -636,6 +694,43 @@
       ]
     },
     {
+      "candidate": "trellis2-fp8",
+      "mean_score": 64.33333333333333,
+      "mean_refinement_hours": {
+        "minimum": 5.666666666666667,
+        "maximum": 11.666666666666666
+      },
+      "mean_observed_seconds": 200.24372379998871,
+      "peak_private_sum": 9874755584,
+      "peak_sampled_dedicated_gpu": 6041280512,
+      "fixtures": [
+        {
+          "body": "human",
+          "attempt": "human/trellis2-fp8/retire-flows-three-view-v4",
+          "mesh_sha256": "8bec3e69d3ebc8fb04f564e138e16d3c60ff3f2adc2252f9b1789fa821d40ade",
+          "resource_profile": "benchmark_10GB",
+          "score": 69,
+          "accepted": true
+        },
+        {
+          "body": "sheeptaur",
+          "attempt": "sheeptaur/trellis2-fp8/isolated-decode-v6",
+          "mesh_sha256": "5b9e3530cb574f0b174679dd0433f7fd520c5fd87ff6b557b33c392cab40bd1c",
+          "resource_profile": "benchmark_10GB",
+          "score": 66,
+          "accepted": true
+        },
+        {
+          "body": "dromad",
+          "attempt": "dromad/trellis2-fp8/isolated-decode-v6",
+          "mesh_sha256": "487dbe7c27458697c088291420de1fd972031269e84f42a6316f5959affee5d6",
+          "resource_profile": "benchmark_10GB",
+          "score": 58,
+          "accepted": false
+        }
+      ]
+    },
+    {
       "candidate": "hi3dgen",
       "mean_score": 60.333333333333336,
       "mean_refinement_hours": {
@@ -784,7 +879,7 @@
     "triposg": 820.2108579000924,
     "spar3d": 335.9950937999529,
     "reconviagen-v05": 1749.0066480999812,
-    "trellis2-fp8": 497.2296629000339,
+    "trellis2-fp8": 972.4555467000173,
     "pixal3d": 1212.7056638999493
   },
   "winner": {
@@ -804,7 +899,8 @@
       "triposg",
       "reconviagen-v05",
       "hi3dgen",
-      "pixal3d"
+      "pixal3d",
+      "trellis2-fp8"
     ],
     "aggregation": "Equal-weight arithmetic mean of current independently reviewed full human, Sheeptaur and Dromad exports. Exclude coarse intermediates and invalid configuration attempts. Include the explicitly uncapped full ReconViaGen Sheeptaur score, labeling its resource exception. Keep all raw scores unchanged.",
     "fallback_trigger": "Primary execution failure only: crash, allocation failure or no exported mesh. Preserve diagnostics. A successfully exported mesh with repairable anatomy/surface defects receives sculpt correction and independent review; it does not trigger another model comparison or quality-based fallback.",
@@ -812,7 +908,18 @@
     "decision": "TripoSG is the universal default: human79, Sheeptaur79, Dromad72 average76.7/100. ReconViaGen is the sole execution-failure fallback:82,60,77 average73.0/100. Hi3DGen averages60.3 and Pixal3D58.0. The previous per-body recommendation is superseded. TripoSG also has lower average estimated cleanup effort and shorter observed execution times than ReconViaGen in these fixtures.",
     "limitations": "Generator selection is not approval of any raw mesh. TripoSG Dromad and ReconViaGen Sheeptaur still require correction before fitting; the six-leg artifact remains rejected as-is. No estimate is reduced or score raised on the assumption that removing legs will be easy. TripoSG is front-only; ReconViaGen uses three views and required an uncapped Sheeptaur continuation at13.88GB private RAM/11.15GB sampled dedicated GPU. This aggregate compares tested authoring utility across protocols, not same-protocol10GB compliance. Original budgeted rankings remain separate. Resource limits and any future exceptions remain governed by their actual task authorization. Candidates without all three fixture results have no comparable average; no extra inference is requested. Scores and refinement hours are subjective estimates, not production readiness or measured repair costs.",
     "remaining_benchmark_requirements": [],
-    "production_approved": false
+    "production_approved": false,
+    "followup_20261026": {
+      "authority": "User authorized remaining TRELLIS.2 and Hi3D v1.0 tests",
+      "trellis_scores": {
+        "human": 69,
+        "sheeptaur": 66,
+        "dromad": 58
+      },
+      "trellis_mean": 64.33333333333333,
+      "decision": "Default and fallback unchanged. Raw TRELLIS.2 Sheeptaur visually rejected by user; scores are retained as independent estimates, not fitting approval.",
+      "hi3d_v1_scope": "Separate refinement evaluation; not a coarse-generator average"
+    }
   },
   "remaining": "No benchmark acceptance work remains. Selected meshes still require the separately scoped authoring/fitting work; parent Stage1 remains ACTIVE."
 }
