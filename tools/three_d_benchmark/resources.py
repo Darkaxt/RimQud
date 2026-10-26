@@ -226,6 +226,21 @@ def gpu_for_pids(snapshot, pids):
             for name, rows in snapshot.items()}
 
 
+def coordinator_argv(argv, cwd, env):
+    """Retain these resource caps while coordinating inference host-wide."""
+    root = Path(os.environ['LOCALAPPDATA']) / 'Tools/llm-coordinator'
+    pointer = json.loads((root / 'active.json').read_text())
+    runtime = json.loads((root / 'releases' / pointer['release'] / 'runtime.json').read_text())
+    launcher = Path.home() / '.agents/skills/local-ai-gate/scripts/invoke_native_gate.py'
+    if not launcher.is_file():
+        raise RuntimeError('Installed Coordinator local-ai-gate is required before inference')
+    return [runtime['python'], '-B', str(launcher), 'exec', '--tool', 'local-ai',
+            '--model', Path(argv[0]).parent.parent.name, '--owner-task',
+            'Local AI generation: ' + Path(argv[0]).parent.parent.name,
+            '--scratch-root', env.get('TEMP', 'D:/Temp/rimqud-local-ai'),
+            '--work-directory', str(cwd), '--', *argv]
+
+
 def supervise(argv, cwd, env, out, ram_limit=10_000_000_000,
               vram_limit=10_000_000_000, gpu=None, interval=.1, observer=None,
               audit_cpu_only=False):
@@ -251,7 +266,9 @@ def supervise(argv, cwd, env, out, ram_limit=10_000_000_000,
     try:
         if gpu is not None:
             gpu.sample()  # Fail closed BEFORE launch if provider cannot be read.
-        result["root_pid"] = job.start(argv, cwd, env, out / "workload.log")
+        launched_argv = argv if audit_cpu_only else coordinator_argv(argv, cwd, env)
+        result['coordinator_gate'] = not audit_cpu_only
+        result["root_pid"] = job.start(launched_argv, cwd, env, out / "workload.log")
         with (out / "samples.jsonl").open("w", encoding="utf-8") as stream:
             while True:
                 pids = job.pids()
