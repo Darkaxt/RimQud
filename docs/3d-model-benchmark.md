@@ -137,6 +137,15 @@ work, not completed benchmark acceptance claims.
 
 ## Remaining candidates resumed — 2026-10-26
 
+PoC CLOSED by the user's 2026-10-26 instruction after the remaining tests and
+quantization search. Retain TripoSG as the primary and ReconViaGen v0.5 as the
+sole execution-failure fallback under B11. No further benchmark or Hi3D tuning
+is pending in this PoC. A release-only check for lighter Hi3D versions in about
+one week is a separate follow-up; it does not reopen testing or authorize model
+replacement. Preserve inputs, artifacts, measurements and independent reviews.
+This closure does not claim production mesh approval or close the parent
+authoring stage.
+
 The user authorized testing the two remaining models: TRELLIS.2 FP8 and the
 distinct Hi3D v1.0 refinement model. This remains an authoring experiment;
 no game rollout, new generator matrix or production conversion is authorized.
