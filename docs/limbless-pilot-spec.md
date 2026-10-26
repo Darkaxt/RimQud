@@ -8,6 +8,54 @@ No historical native acceptance is credited to a replacement asset.
 
 ## Required outcome
 
+### Step 0 â€” complete the reusable 3D body-template library
+
+2026-10-27 explicit user addition, `BODY-3D-TEMPLATES-ALL`: before further
+clothing/equipment fit authoring, generate, correct and approve a reusable 3D
+fitting template for **every body shape in use**. Step0 is the first work item
+within existing Stage1, preserving the four implementation-stage IDs. Current
+coverage is 20 recipients: four human, eight Sheeptaur and eight Dromad variants,
+bound to the current authoring catalog's 60 south/east/north drawings. Any new
+recipient must enter this inventory and pass the same gate before gear fitting.
+Three benchmark fixtures or two anatomical studies cannot satisfy full coverage.
+
+Each recipient needs its own source-bound editable geometry or an explicitly
+saved and independently approved variant of a shared mesh. Retain actual species,
+sex and build: chest/pectoral or breast volumes, sternum, abdomen/fat distribution,
+waist/love handles, back, neck bulge/lean, hump and animal barrel where present.
+A generic neutral barrel, flat cutout, rotationally ribbed envelope, uniformly
+scaled different body or engraved linework in place of real volume fails.
+Polygon count and matching silhouettes alone cannot pass. Inspect neutral
+front/side/back, 45-degree and continuous rotation; anatomy must remain readable
+away from source cameras. Preserve source body/head pixels, pose, attachments,
+scale and the headless/armless short-knee body plan. Do not invent arms, extra
+legs, feet or support; Sheeptaur requires exactly four animal legs. Record
+uncertain hidden depth honestly.
+
+Every entry must bind exact source hashes, template/variant identity, generation
+settings and corrections, reusable editable mesh/scene, orientation/scale and
+attachment metadata, rotatable preview, neutral required views and an independent
+review of its current mesh hash. Correct serious anatomy and fitting-surface
+defects before explicit template-use approval. Raw benchmark exports and
+provisional anatomical-v2 studies remain candidates/history until they pass this
+gate; their earlier reviews do not approve the new library.
+
+Use TripoSG as primary and ReconViaGen only for primary execution failure, per
+the closed PoC. Poor geometry requires correction/review, not another per-shape
+model benchmark. Model work uses the installed Coordinator local-AI gate through
+the integrated runner, sequentially, preserving current authorized workload
+caps. Keep weights and outputs persistent and per-run caches disposable; do not
+double-wrap an already gated runner. E: remains unavailable.
+
+After **all** templates pass, resume garment corrections and the two-item
+demonstration using their approved exact recipient templates. Clothes stay
+separate editable meshes with adjustable ease/tightness and drape that preserve
+the body's recognizable volumes. This supersedes provisional anatomical-v2
+meshes as authority for new fitting; keep prior studies and limits as history.
+Footwear remains withheld pending actual support; native integration stays
+parked on reviewed garment inputs. This is a plan/coverage update only: no model
+generation, installation, equipment replacement or game run is started here.
+
 2026-10-22 red-mask trial (explicit user revision): use the new Standard Female
 red-overlay template for one complete sheeptaur south/front-facing generation
 (user corrected the initial east assumption while that request was running), process
@@ -223,8 +271,8 @@ required by P9 still depends on actual pilot validation.
 
 | Stage | Status | Requirements and acceptance |
 | --- | --- | --- |
-| 1. Author selected bodies and complete equipment sets | BLOCKED | P0-P3 and P10: source fidelity, exhaustive tracking, registered body variants, editable Blender items, pose/hand compositions reviewed in all facings; P8 authoring report surface |
-| 2. Integrate and validate native appearance lifecycle | ACTIVE | P4-P5 and P7: real player/NPC assignment, multi-slot equipment, combat, death/loot, save/load and movement evidence |
+| 1. Author selected bodies and complete equipment sets | ACTIVE | Step0 BODY-3D-TEMPLATES-ALL first: approve every body template before garment correction; P0-P3 and P10 authoring/approval criteria remain; footwear stays withheld |
+| 2. Integrate and validate native appearance lifecycle | BLOCKED | Parked on reviewed garment inputs; P4-P5 and P7 lifecycle, equipment, combat, death/loot, save/load and movement evidence remain required |
 | 3. Correct terrain and validate integrated views | BLOCKED | P6-P7: source-faithful paths/reeds, all four native captures, game-scale and performance review |
 | 4. Reconcile, deploy guidance and deliver pilot | NOT STARTED | P8-P9: compact final report, no unresolved pilot criteria, skill parity, ledgers, verified commit and local usable delivery |
 
@@ -236,14 +284,14 @@ Stage4 RECONCILE-FINAL checks the complete requirement across all categories.
 This corrects the derived ledger's earlier cross-stage wording; no terrain,
 plant or native fidelity check is removed or treated as completed by Stage1 art.
 
-Stage1 is BLOCKED on the six unsupported footwear fits. Full independent review is finished, and all 47 supported current conversions are approved after headgear v5 and weapon-state corrections. The authoring catalog binds 20 body sets/60 directional views, editable equipment, full/visible exports, material/ownership masks and reviewed recipient/state proofs. Closed-shoulder tunics/robes, mail, horns, banded hats and rest/carry/aim weapon proofs are independently reviewed. Source body bytes remain unchanged. Current sandals/boots are withheld and unapproved because actual support is absent.
+Stage1 is ACTIVE for Step0 all-body 3D templates and subsequent garment corrections. The earlier 47 supported conversions were independently approved after headgear v5 and weapon-state corrections; that evidence does not approve new templates or replacement garments. The catalog binds 20 body sets/60 views and the prior editable equipment/masks/proofs. Source body bytes remain unchanged. Six unsupported footwear fits remain withheld and unapproved because actual support is absent.
 The earlier missing views, withheld north and rejected generation attempts below
 are historical; they no longer describe canonical body availability.
 
-Stage2 is ACTIVE after the user resumed execution. Native lifecycle integration is implemented. Seated head attachment is verified and independently approved across 20 variants/four facings; other Stage2 criteria remain under final reconciliation.
+Stage2 is BLOCKED, parked on reviewed corrected garments. Earlier native lifecycle implementation and seated head-attachment evidence across 20 variants/four facings are retained; other Stage2 acceptance still requires reconciliation after authoring prerequisites pass.
 Stage3 stays BLOCKED on native integration/captures; Stage4 is NOT STARTED. No Stage2 completion or pilot release is credited.
 
-Stage-boundary assessment: six footwear fits and the complete-set approval/source gates remain blocked on actual support. All47 supported conversions are independently approved; no current-scope refactor is required.
+Stage-boundary assessment: full 3D template coverage and reviewed garment corrections are current internal advancement blockers; six footwear fits additionally require actual support. Earlier supported 2D approvals remain evidence for their exact assets, not completion of these new prerequisites.
 Authoring selection and verification: local/limbless-pilot-v1/stage1-authoring-v1/.
 
 Authoring checkpoint: rejected raw alpha extrusion because diagonal sprite pixels
@@ -613,12 +661,12 @@ The user accepted the flat chain-mail material trial and instructed that this be
 2026-10-23 P3-RIMWORLD-POSE-REFERENCE (user request): inspect RimWorld itself for natural resting, drafted-carry and aiming positions, including actual one/two-hand item and hand-reference behavior. Do not equate drafted with actively aiming, or invent one-/two-hand distinctions unsupported by vanilla and the selected separate-hand source. Bind authoring poses to that evidence before independent approval.
 
 
-### 2026-10-23 — finish review and corrections before Stage2
+### 2026-10-23 â€” finish review and corrections before Stage2
 
 The user requires the complete independent conversion review before corrective authoring begins. Resolve the confirmed Stage1 findings and independently review changed outputs; pause before starting Stage2. Weapon corrections include the installed RimWorld ordinary-rest, drafted-carry and active-aim distinctions and actual one-/two-hand grip references. Before hat corrections, compare the 3D head proxy projection/volume with the exact destination head textures in all required views and update the fitting mesh if needed. Do not change the head/body artwork to fit the proxy. Unsupported footwear remains withheld until an explicit support requirement is resolved; no invented anatomy.
 
 
-### 2026-10-23 — reviewed corrections and remaining footwear support
+### 2026-10-23 â€” reviewed corrections and remaining footwear support
 
 Full 53-entry independent review is finished with no unreviewed entries. The current supported 47-entry selection is independently approved after hat v5 and weapon-state corrections. Hat review includes the native enlarged sprite, explicit dark crown-base band and user-supplied fedora structure reference; corrected crown/proxy clearance and rounded cord are verified. Weapon contracts/proofs distinguish rest, drafted carry and target-driven active aim with source-axis calibration and separate main/support grips. All 60 body PNG hashes are unchanged. Six unsupported footwear fits remain withheld and unapproved; the complete Stage1 gate remains BLOCKED pending actual supporting anatomy or an explicitly accepted attachment. This is not a tracked deferral or stage completion. No supporting anatomy has been invented. Stage2 is NOT STARTED and execution stops before it as requested.
 
@@ -660,3 +708,7 @@ The user clarified the high-fidelity requirement: the 3D body must visibly repro
 The user supplied a painted T-shirt example as a fit/volume reference: cloth should preserve the underlying pectoral, belly-fold and hump shapes, with visible tension and gathers, rather than becoming a flat plate or replacing the body with a rigid lumpy shell. The example is intentionally undersized; normal garment ease must be retained. It illustrates required anatomical readability under fabric, not a request to turn every garment into a skin-tight copy or to add sleeve holes.
 
 The user reaffirmed the purpose: keep the anatomical body as a reusable, rotatable 3D reference; construct clothing as separate meshes with controllable ease/tightness, tension, fold bridging and drape. Do not flatten the body to simplify clothes or rely on stretching finished 2D shapes.
+
+### 2026-10-24: two clothing items on the anatomical studies
+
+The user accepted the anatomical attempt as a useful basis and explicitly requested a couple of clothing items to inspect their renders on these models. Create a fitted woven shirt and a looser robe on both exact anatomical-body-trial-v2 models (Male Fat and Female Standard). This authorizes demonstration fitting on the provisional anatomical studies without claiming final source-body fidelity. Keep body geometry/source bytes unchanged; clothes remain separate editable meshes. Show distinct ease/drape, actual chest/belly/hump response, closed shoulders/no arm holes, intentional neck/hem boundaries, cloth material and strong selective ink. Deliver rotatable body+garment previews plus south/east/north/45-degree renders, complete/visible garment exports and body/cloth ownership diagnostics. Independently review all four demonstration fits before presenting them as accepted studies. Do not replace production equipment or launch the game. This trial remains in Stage1 and does not close full body-fidelity or native garment acceptance.

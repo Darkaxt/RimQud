@@ -27,6 +27,327 @@
   "tracked_deferrals": [],
   "requirements": [
     {
+      "id": "BODY-3D-TEMPLATES-ALL",
+      "stage": 1,
+      "specification": "BODY-3D-TEMPLATES-ALL",
+      "requirement": "Step0: approve every body template before clothing authoring",
+      "acceptance": "All 20 current catalog recipients (4 human, 8 Sheeptaur, 8 Dromad; 60 source views) have exact approved reusable 3D template versions. Every per-body task passes, with source/model/review hashes indexed. Preserve sex/build anatomy; no generic substitute or missing variant. Any newly used body must join and pass the gate before fitting gear.",
+      "depends_on": [
+        "TEMPLATE-3D-SHEEPTAUR-MALE-THIN",
+        "TEMPLATE-3D-SHEEPTAUR-MALE-STANDARD",
+        "TEMPLATE-3D-SHEEPTAUR-MALE-HULK",
+        "TEMPLATE-3D-SHEEPTAUR-MALE-FAT",
+        "TEMPLATE-3D-SHEEPTAUR-FEMALE-THIN",
+        "TEMPLATE-3D-SHEEPTAUR-FEMALE-STANDARD",
+        "TEMPLATE-3D-SHEEPTAUR-FEMALE-HULK",
+        "TEMPLATE-3D-SHEEPTAUR-FEMALE-FAT",
+        "TEMPLATE-3D-DROMAD-MALE-THIN",
+        "TEMPLATE-3D-DROMAD-MALE-STANDARD",
+        "TEMPLATE-3D-DROMAD-MALE-HULK",
+        "TEMPLATE-3D-DROMAD-MALE-FAT",
+        "TEMPLATE-3D-DROMAD-FEMALE-THIN",
+        "TEMPLATE-3D-DROMAD-FEMALE-STANDARD",
+        "TEMPLATE-3D-DROMAD-FEMALE-HULK",
+        "TEMPLATE-3D-DROMAD-FEMALE-FAT",
+        "TEMPLATE-3D-HUMAN-FEMALE-STANDARD",
+        "TEMPLATE-3D-HUMAN-FEMALE-STOCKY",
+        "TEMPLATE-3D-HUMAN-MALE-STANDARD",
+        "TEMPLATE-3D-HUMAN-MALE-THIN"
+      ],
+      "status": "NOT STARTED",
+      "evidence": [],
+      "remaining": "Full-library generation/correction and independent approval have not started; three benchmark fixtures and two provisional studies do not satisfy this gate.",
+      "blockers": [
+        {
+          "requirement": "BODY-3D-TEMPLATES-ALL",
+          "kind": "internal",
+          "reason": "The full approved body-template library is missing.",
+          "resolution_condition": "Approve each exact template and reconcile every body/source/review binding.",
+          "dependent_work": "New equipment fit authoring, garment corrections/demonstrations and dependent native rerun."
+        }
+      ]
+    },
+    {
+      "id": "TEMPLATE-3D-SHEEPTAUR-MALE-THIN",
+      "stage": 1,
+      "specification": "BODY-3D-TEMPLATES-ALL",
+      "requirement": "sheeptaur-male-thin: reusable source-faithful 3D fitting template",
+      "acceptance": "Exact catalog S/E/N source hashes; real species/sex/build anatomy, proportions and lean; editable mesh/scene, fitting surface, orientation/scale/attachments and correction provenance. Neutral cardinal/45-degree plus rotatable inspection and independent exact-mesh template-use approval. Generic barrels, flat/ribbed envelopes, silhouette-only matching and invented anatomy fail.",
+      "depends_on": [
+        "BODY-SHEEPTAUR-MALE-THIN-REVIEW"
+      ],
+      "status": "NOT STARTED",
+      "evidence": [],
+      "blockers": [],
+      "remaining": "Generate or explicitly bind a candidate to these sources, correct it and obtain template approval. PoC/study meshes carry no automatic approval."
+    },
+    {
+      "id": "TEMPLATE-3D-SHEEPTAUR-MALE-STANDARD",
+      "stage": 1,
+      "specification": "BODY-3D-TEMPLATES-ALL",
+      "requirement": "sheeptaur-male-standard: reusable source-faithful 3D fitting template",
+      "acceptance": "Exact catalog S/E/N source hashes; real species/sex/build anatomy, proportions and lean; editable mesh/scene, fitting surface, orientation/scale/attachments and correction provenance. Neutral cardinal/45-degree plus rotatable inspection and independent exact-mesh template-use approval. Generic barrels, flat/ribbed envelopes, silhouette-only matching and invented anatomy fail.",
+      "depends_on": [
+        "BODY-SHEEPTAUR-MALE-STANDARD-REVIEW"
+      ],
+      "status": "NOT STARTED",
+      "evidence": [],
+      "blockers": [],
+      "remaining": "Generate or explicitly bind a candidate to these sources, correct it and obtain template approval. PoC/study meshes carry no automatic approval."
+    },
+    {
+      "id": "TEMPLATE-3D-SHEEPTAUR-MALE-HULK",
+      "stage": 1,
+      "specification": "BODY-3D-TEMPLATES-ALL",
+      "requirement": "sheeptaur-male-hulk: reusable source-faithful 3D fitting template",
+      "acceptance": "Exact catalog S/E/N source hashes; real species/sex/build anatomy, proportions and lean; editable mesh/scene, fitting surface, orientation/scale/attachments and correction provenance. Neutral cardinal/45-degree plus rotatable inspection and independent exact-mesh template-use approval. Generic barrels, flat/ribbed envelopes, silhouette-only matching and invented anatomy fail.",
+      "depends_on": [
+        "BODY-SHEEPTAUR-MALE-STOCKY-REVIEW"
+      ],
+      "status": "NOT STARTED",
+      "evidence": [],
+      "blockers": [],
+      "remaining": "Generate or explicitly bind a candidate to these sources, correct it and obtain template approval. PoC/study meshes carry no automatic approval."
+    },
+    {
+      "id": "TEMPLATE-3D-SHEEPTAUR-MALE-FAT",
+      "stage": 1,
+      "specification": "BODY-3D-TEMPLATES-ALL",
+      "requirement": "sheeptaur-male-fat: reusable source-faithful 3D fitting template",
+      "acceptance": "Exact catalog S/E/N source hashes; real species/sex/build anatomy, proportions and lean; editable mesh/scene, fitting surface, orientation/scale/attachments and correction provenance. Neutral cardinal/45-degree plus rotatable inspection and independent exact-mesh template-use approval. Generic barrels, flat/ribbed envelopes, silhouette-only matching and invented anatomy fail.",
+      "depends_on": [
+        "BODY-SHEEPTAUR-MALE-FAT-REVIEW"
+      ],
+      "status": "NOT STARTED",
+      "evidence": [],
+      "blockers": [],
+      "remaining": "Generate or explicitly bind a candidate to these sources, correct it and obtain template approval. PoC/study meshes carry no automatic approval."
+    },
+    {
+      "id": "TEMPLATE-3D-SHEEPTAUR-FEMALE-THIN",
+      "stage": 1,
+      "specification": "BODY-3D-TEMPLATES-ALL",
+      "requirement": "sheeptaur-female-thin: reusable source-faithful 3D fitting template",
+      "acceptance": "Exact catalog S/E/N source hashes; real species/sex/build anatomy, proportions and lean; editable mesh/scene, fitting surface, orientation/scale/attachments and correction provenance. Neutral cardinal/45-degree plus rotatable inspection and independent exact-mesh template-use approval. Generic barrels, flat/ribbed envelopes, silhouette-only matching and invented anatomy fail.",
+      "depends_on": [
+        "BODY-SHEEPTAUR-FEMALE-THIN-REVIEW"
+      ],
+      "status": "NOT STARTED",
+      "evidence": [],
+      "blockers": [],
+      "remaining": "Generate or explicitly bind a candidate to these sources, correct it and obtain template approval. PoC/study meshes carry no automatic approval."
+    },
+    {
+      "id": "TEMPLATE-3D-SHEEPTAUR-FEMALE-STANDARD",
+      "stage": 1,
+      "specification": "BODY-3D-TEMPLATES-ALL",
+      "requirement": "sheeptaur-female-standard: reusable source-faithful 3D fitting template",
+      "acceptance": "Exact catalog S/E/N source hashes; real species/sex/build anatomy, proportions and lean; editable mesh/scene, fitting surface, orientation/scale/attachments and correction provenance. Neutral cardinal/45-degree plus rotatable inspection and independent exact-mesh template-use approval. Generic barrels, flat/ribbed envelopes, silhouette-only matching and invented anatomy fail.",
+      "depends_on": [
+        "BODY-SHEEPTAUR-FEMALE-STANDARD-REVIEW"
+      ],
+      "status": "NOT STARTED",
+      "evidence": [],
+      "blockers": [],
+      "remaining": "Generate or explicitly bind a candidate to these sources, correct it and obtain template approval. PoC/study meshes carry no automatic approval."
+    },
+    {
+      "id": "TEMPLATE-3D-SHEEPTAUR-FEMALE-HULK",
+      "stage": 1,
+      "specification": "BODY-3D-TEMPLATES-ALL",
+      "requirement": "sheeptaur-female-hulk: reusable source-faithful 3D fitting template",
+      "acceptance": "Exact catalog S/E/N source hashes; real species/sex/build anatomy, proportions and lean; editable mesh/scene, fitting surface, orientation/scale/attachments and correction provenance. Neutral cardinal/45-degree plus rotatable inspection and independent exact-mesh template-use approval. Generic barrels, flat/ribbed envelopes, silhouette-only matching and invented anatomy fail.",
+      "depends_on": [
+        "BODY-SHEEPTAUR-FEMALE-HULK-REVIEW"
+      ],
+      "status": "NOT STARTED",
+      "evidence": [],
+      "blockers": [],
+      "remaining": "Generate or explicitly bind a candidate to these sources, correct it and obtain template approval. PoC/study meshes carry no automatic approval."
+    },
+    {
+      "id": "TEMPLATE-3D-SHEEPTAUR-FEMALE-FAT",
+      "stage": 1,
+      "specification": "BODY-3D-TEMPLATES-ALL",
+      "requirement": "sheeptaur-female-fat: reusable source-faithful 3D fitting template",
+      "acceptance": "Exact catalog S/E/N source hashes; real species/sex/build anatomy, proportions and lean; editable mesh/scene, fitting surface, orientation/scale/attachments and correction provenance. Neutral cardinal/45-degree plus rotatable inspection and independent exact-mesh template-use approval. Generic barrels, flat/ribbed envelopes, silhouette-only matching and invented anatomy fail.",
+      "depends_on": [
+        "BODY-SHEEPTAUR-FEMALE-STOCKY-REVIEW"
+      ],
+      "status": "NOT STARTED",
+      "evidence": [],
+      "blockers": [],
+      "remaining": "Generate or explicitly bind a candidate to these sources, correct it and obtain template approval. PoC/study meshes carry no automatic approval."
+    },
+    {
+      "id": "TEMPLATE-3D-DROMAD-MALE-THIN",
+      "stage": 1,
+      "specification": "BODY-3D-TEMPLATES-ALL",
+      "requirement": "dromad-male-thin: reusable source-faithful 3D fitting template",
+      "acceptance": "Exact catalog S/E/N source hashes; real species/sex/build anatomy, proportions and lean; editable mesh/scene, fitting surface, orientation/scale/attachments and correction provenance. Neutral cardinal/45-degree plus rotatable inspection and independent exact-mesh template-use approval. Generic barrels, flat/ribbed envelopes, silhouette-only matching and invented anatomy fail.",
+      "depends_on": [
+        "BODY-DROMAD-MALE-THIN-REVIEW"
+      ],
+      "status": "NOT STARTED",
+      "evidence": [],
+      "blockers": [],
+      "remaining": "Generate or explicitly bind a candidate to these sources, correct it and obtain template approval. PoC/study meshes carry no automatic approval."
+    },
+    {
+      "id": "TEMPLATE-3D-DROMAD-MALE-STANDARD",
+      "stage": 1,
+      "specification": "BODY-3D-TEMPLATES-ALL",
+      "requirement": "dromad-male-standard: reusable source-faithful 3D fitting template",
+      "acceptance": "Exact catalog S/E/N source hashes; real species/sex/build anatomy, proportions and lean; editable mesh/scene, fitting surface, orientation/scale/attachments and correction provenance. Neutral cardinal/45-degree plus rotatable inspection and independent exact-mesh template-use approval. Generic barrels, flat/ribbed envelopes, silhouette-only matching and invented anatomy fail.",
+      "depends_on": [
+        "BODY-DROMAD-STANDARD-REVIEW"
+      ],
+      "status": "NOT STARTED",
+      "evidence": [],
+      "blockers": [],
+      "remaining": "Generate or explicitly bind a candidate to these sources, correct it and obtain template approval. PoC/study meshes carry no automatic approval."
+    },
+    {
+      "id": "TEMPLATE-3D-DROMAD-MALE-HULK",
+      "stage": 1,
+      "specification": "BODY-3D-TEMPLATES-ALL",
+      "requirement": "dromad-male-hulk: reusable source-faithful 3D fitting template",
+      "acceptance": "Exact catalog S/E/N source hashes; real species/sex/build anatomy, proportions and lean; editable mesh/scene, fitting surface, orientation/scale/attachments and correction provenance. Neutral cardinal/45-degree plus rotatable inspection and independent exact-mesh template-use approval. Generic barrels, flat/ribbed envelopes, silhouette-only matching and invented anatomy fail.",
+      "depends_on": [
+        "BODY-DROMAD-MALE-HULK-REVIEW"
+      ],
+      "status": "NOT STARTED",
+      "evidence": [],
+      "blockers": [],
+      "remaining": "Generate or explicitly bind a candidate to these sources, correct it and obtain template approval. PoC/study meshes carry no automatic approval."
+    },
+    {
+      "id": "TEMPLATE-3D-DROMAD-MALE-FAT",
+      "stage": 1,
+      "specification": "BODY-3D-TEMPLATES-ALL",
+      "requirement": "dromad-male-fat: reusable source-faithful 3D fitting template",
+      "acceptance": "Exact catalog S/E/N source hashes; real species/sex/build anatomy, proportions and lean; editable mesh/scene, fitting surface, orientation/scale/attachments and correction provenance. Neutral cardinal/45-degree plus rotatable inspection and independent exact-mesh template-use approval. Generic barrels, flat/ribbed envelopes, silhouette-only matching and invented anatomy fail.",
+      "depends_on": [
+        "BODY-DROMAD-STOCKY-REVIEW"
+      ],
+      "status": "NOT STARTED",
+      "evidence": [],
+      "blockers": [],
+      "remaining": "Generate or explicitly bind a candidate to these sources, correct it and obtain template approval. PoC/study meshes carry no automatic approval."
+    },
+    {
+      "id": "TEMPLATE-3D-DROMAD-FEMALE-THIN",
+      "stage": 1,
+      "specification": "BODY-3D-TEMPLATES-ALL",
+      "requirement": "dromad-female-thin: reusable source-faithful 3D fitting template",
+      "acceptance": "Exact catalog S/E/N source hashes; real species/sex/build anatomy, proportions and lean; editable mesh/scene, fitting surface, orientation/scale/attachments and correction provenance. Neutral cardinal/45-degree plus rotatable inspection and independent exact-mesh template-use approval. Generic barrels, flat/ribbed envelopes, silhouette-only matching and invented anatomy fail.",
+      "depends_on": [
+        "BODY-DROMAD-FEMALE-THIN-REVIEW"
+      ],
+      "status": "NOT STARTED",
+      "evidence": [],
+      "blockers": [],
+      "remaining": "Generate or explicitly bind a candidate to these sources, correct it and obtain template approval. PoC/study meshes carry no automatic approval."
+    },
+    {
+      "id": "TEMPLATE-3D-DROMAD-FEMALE-STANDARD",
+      "stage": 1,
+      "specification": "BODY-3D-TEMPLATES-ALL",
+      "requirement": "dromad-female-standard: reusable source-faithful 3D fitting template",
+      "acceptance": "Exact catalog S/E/N source hashes; real species/sex/build anatomy, proportions and lean; editable mesh/scene, fitting surface, orientation/scale/attachments and correction provenance. Neutral cardinal/45-degree plus rotatable inspection and independent exact-mesh template-use approval. Generic barrels, flat/ribbed envelopes, silhouette-only matching and invented anatomy fail.",
+      "depends_on": [
+        "BODY-DROMAD-FEMALE-STANDARD-REVIEW"
+      ],
+      "status": "NOT STARTED",
+      "evidence": [],
+      "blockers": [],
+      "remaining": "Generate or explicitly bind a candidate to these sources, correct it and obtain template approval. PoC/study meshes carry no automatic approval."
+    },
+    {
+      "id": "TEMPLATE-3D-DROMAD-FEMALE-HULK",
+      "stage": 1,
+      "specification": "BODY-3D-TEMPLATES-ALL",
+      "requirement": "dromad-female-hulk: reusable source-faithful 3D fitting template",
+      "acceptance": "Exact catalog S/E/N source hashes; real species/sex/build anatomy, proportions and lean; editable mesh/scene, fitting surface, orientation/scale/attachments and correction provenance. Neutral cardinal/45-degree plus rotatable inspection and independent exact-mesh template-use approval. Generic barrels, flat/ribbed envelopes, silhouette-only matching and invented anatomy fail.",
+      "depends_on": [
+        "BODY-DROMAD-FEMALE-HULK-REVIEW"
+      ],
+      "status": "NOT STARTED",
+      "evidence": [],
+      "blockers": [],
+      "remaining": "Generate or explicitly bind a candidate to these sources, correct it and obtain template approval. PoC/study meshes carry no automatic approval."
+    },
+    {
+      "id": "TEMPLATE-3D-DROMAD-FEMALE-FAT",
+      "stage": 1,
+      "specification": "BODY-3D-TEMPLATES-ALL",
+      "requirement": "dromad-female-fat: reusable source-faithful 3D fitting template",
+      "acceptance": "Exact catalog S/E/N source hashes; real species/sex/build anatomy, proportions and lean; editable mesh/scene, fitting surface, orientation/scale/attachments and correction provenance. Neutral cardinal/45-degree plus rotatable inspection and independent exact-mesh template-use approval. Generic barrels, flat/ribbed envelopes, silhouette-only matching and invented anatomy fail.",
+      "depends_on": [
+        "BODY-DROMAD-FEMALE-FAT-REVIEW"
+      ],
+      "status": "NOT STARTED",
+      "evidence": [],
+      "blockers": [],
+      "remaining": "Generate or explicitly bind a candidate to these sources, correct it and obtain template approval. PoC/study meshes carry no automatic approval."
+    },
+    {
+      "id": "TEMPLATE-3D-HUMAN-FEMALE-STANDARD",
+      "stage": 1,
+      "specification": "BODY-3D-TEMPLATES-ALL",
+      "requirement": "human-female-standard: reusable source-faithful 3D fitting template",
+      "acceptance": "Exact catalog S/E/N source hashes; real species/sex/build anatomy, proportions and lean; editable mesh/scene, fitting surface, orientation/scale/attachments and correction provenance. Neutral cardinal/45-degree plus rotatable inspection and independent exact-mesh template-use approval. Generic barrels, flat/ribbed envelopes, silhouette-only matching and invented anatomy fail.",
+      "depends_on": [
+        "BODY-HUMAN-FEMALE-STANDARD-REVIEW"
+      ],
+      "status": "NOT STARTED",
+      "evidence": [],
+      "blockers": [],
+      "remaining": "Generate or explicitly bind a candidate to these sources, correct it and obtain template approval. PoC/study meshes carry no automatic approval."
+    },
+    {
+      "id": "TEMPLATE-3D-HUMAN-FEMALE-STOCKY",
+      "stage": 1,
+      "specification": "BODY-3D-TEMPLATES-ALL",
+      "requirement": "human-female-stocky: reusable source-faithful 3D fitting template",
+      "acceptance": "Exact catalog S/E/N source hashes; real species/sex/build anatomy, proportions and lean; editable mesh/scene, fitting surface, orientation/scale/attachments and correction provenance. Neutral cardinal/45-degree plus rotatable inspection and independent exact-mesh template-use approval. Generic barrels, flat/ribbed envelopes, silhouette-only matching and invented anatomy fail.",
+      "depends_on": [
+        "BODY-HUMAN-FEMALE-STOCKY-REVIEW"
+      ],
+      "status": "NOT STARTED",
+      "evidence": [],
+      "blockers": [],
+      "remaining": "Generate or explicitly bind a candidate to these sources, correct it and obtain template approval. PoC/study meshes carry no automatic approval."
+    },
+    {
+      "id": "TEMPLATE-3D-HUMAN-MALE-STANDARD",
+      "stage": 1,
+      "specification": "BODY-3D-TEMPLATES-ALL",
+      "requirement": "human-male-standard: reusable source-faithful 3D fitting template",
+      "acceptance": "Exact catalog S/E/N source hashes; real species/sex/build anatomy, proportions and lean; editable mesh/scene, fitting surface, orientation/scale/attachments and correction provenance. Neutral cardinal/45-degree plus rotatable inspection and independent exact-mesh template-use approval. Generic barrels, flat/ribbed envelopes, silhouette-only matching and invented anatomy fail.",
+      "depends_on": [
+        "BODY-HUMAN-MALE-STANDARD-REVIEW"
+      ],
+      "status": "NOT STARTED",
+      "evidence": [],
+      "blockers": [],
+      "remaining": "Generate or explicitly bind a candidate to these sources, correct it and obtain template approval. PoC/study meshes carry no automatic approval."
+    },
+    {
+      "id": "TEMPLATE-3D-HUMAN-MALE-THIN",
+      "stage": 1,
+      "specification": "BODY-3D-TEMPLATES-ALL",
+      "requirement": "human-male-thin: reusable source-faithful 3D fitting template",
+      "acceptance": "Exact catalog S/E/N source hashes; real species/sex/build anatomy, proportions and lean; editable mesh/scene, fitting surface, orientation/scale/attachments and correction provenance. Neutral cardinal/45-degree plus rotatable inspection and independent exact-mesh template-use approval. Generic barrels, flat/ribbed envelopes, silhouette-only matching and invented anatomy fail.",
+      "depends_on": [
+        "BODY-HUMAN-MALE-THIN-REVIEW"
+      ],
+      "status": "NOT STARTED",
+      "evidence": [],
+      "blockers": [],
+      "remaining": "Generate or explicitly bind a candidate to these sources, correct it and obtain template approval. PoC/study meshes carry no automatic approval."
+    },
+    {
       "id": "TRACKING-SETUP",
       "stage": 1,
       "specification": "P10",
@@ -4357,7 +4678,10 @@
           "dependent_work": "Final garment fitting, promotion and native rerun."
         }
       ],
-      "depends_on": []
+      "depends_on": [
+        "TEMPLATE-3D-DROMAD-MALE-FAT",
+        "TEMPLATE-3D-DROMAD-FEMALE-STANDARD"
+      ]
     },
     {
       "id": "GARMENT-DRAPE-MATERIAL-CORRECTION",
@@ -4367,7 +4691,7 @@
       "acceptance": "Correct the pictured male Fat robe and female garments: cloth drape bridges body folds, preserves natural chest/waist volume, has real construction folds/seams and readable fabric material with strong selective ink. Full coverage and closed shoulders, source bodies unchanged; exact all-view independent approval before selection. User-painted T-shirt example governs the fit principle: pectorals, belly folds and hump remain legible through cloth with tension/gathers and appropriate ease; the intentionally undersized example is not a mandate for skin-tight fitting. Body is a reusable 3D anatomical reference; garments are separate meshes with adjustable ease/tightness, tension, fold bridging and drape.",
       "status": "ACTIVE",
       "evidence": [],
-      "remaining": "Garment trial topology repaired but significant body intersections remain. No garment selection changed. Correct fit/drape, seams and fabric detail, including female recipients, then obtain all-view approval.",
+      "remaining": "After Step0 full-library approval: Garment trial topology repaired but significant body intersections remain. No garment selection changed. Correct fit/drape, seams and fabric detail, including female recipients, then obtain all-view approval.",
       "blockers": [
         {
           "requirement": "Reviewed garment fit and drape",
@@ -4377,7 +4701,23 @@
           "dependent_work": "Garment promotion and Stage2 native rerun."
         }
       ],
-      "depends_on": []
+      "depends_on": [
+        "BODY-3D-TEMPLATES-ALL"
+      ]
+    },
+    {
+      "id": "ANATOMICAL-CLOTHING-RENDER-TRIAL",
+      "stage": 1,
+      "specification": "2026-10-24 two clothing items on anatomical studies",
+      "requirement": "Two-item, two-recipient anatomical clothing demonstration",
+      "acceptance": "Separate fitted shirt and loose robe meshes on approved exact Dromad Male Fat/Female Standard Step0 templates; anatomical-v2 studies remain historical references; meaningful chest/belly/hump shape with distinct ease/drape, closed shoulders, readable fabric/ink and intended collar/hem. Verify unchanged recipients, garment clearance/topology, cardinal/45-degree outputs, ownership diagnostics, editable scenes and working served rotatable previews. Exact all-four independent study review; no production/native approval inferred.",
+      "status": "ACTIVE",
+      "evidence": [],
+      "remaining": "After Step0 full-library approval: Construct and render all four clothing fits, inspect and independently review the full demonstration, deliver served previews.",
+      "blockers": [],
+      "depends_on": [
+        "BODY-3D-TEMPLATES-ALL"
+      ]
     }
   ],
   "report_execution": {
@@ -4648,5 +4988,423 @@
     "current_verification": "Native v15 exited 0; delivered 570 files verified byte-for-byte. Current verifier passes 245 source images / 60 body views, 54 native phases, 80 variant facings, observed NPC 0.62 / player 1.0 scale,head attachment/ink checks and wool-only diagnostic isolation. Independent current 20-variant review approved after contrasting report-background inspection. Original normal saves/settings unchanged; Unity preferences restored; game logs/analytics changes classified separately.",
     "head_attachment": "Seated runtime head/gear transform verified across 20 variants/four facings and independently approved; all 60 body source PNGs unchanged. Other Stage2 criteria remain ACTIVE pending final reconciliation.",
     "current_work": "Parked on current garment authoring prerequisite: user rejected lumpy/plain robe and requested detailed base-body fitting meshes. No Stage2 completion or native relaunch until reviewed garment inputs."
+  },
+  "body_template_step0": {
+    "status": "NOT STARTED",
+    "implementation_stage": 1,
+    "scope": "Plan update only; no model generation started",
+    "required_models": 20,
+    "required_source_views": 60,
+    "catalog": "local/limbless-pilot-v1/stage1-authoring-v1/asset-catalog.json",
+    "catalog_sha256": "c921b0cac72d6266961e662929446d0df575132bf23a107d5c8a08cf73f5cd6f",
+    "variants": [
+      {
+        "body_key": "sheeptaur-male-thin",
+        "requirement": "TEMPLATE-3D-SHEEPTAUR-MALE-THIN",
+        "source_views": {
+          "south": {
+            "path": "local/limbless-pilot-v1/bodies/sheeptaur/male/thin/body-south.png",
+            "sha256": "bf1fcc640554e655c183662a30366b0d24bc8474ee7560514aa4436c70f59be0"
+          },
+          "east": {
+            "path": "local/limbless-pilot-v1/bodies/sheeptaur/male/thin/body-east.png",
+            "sha256": "9bdd1c0e7bfc32eb4393ecc8207f3e88b2ea1f7fe5d870562b7d17aff0e2565c"
+          },
+          "north": {
+            "path": "local/limbless-pilot-v1/bodies/sheeptaur/male/thin/body-north.png",
+            "sha256": "95b31970ef9e8bef5021826bede733b7326c93747ce3c216acb5722671bc6376"
+          }
+        },
+        "status": "NOT STARTED",
+        "approved_mesh_sha256": null
+      },
+      {
+        "body_key": "sheeptaur-male-standard",
+        "requirement": "TEMPLATE-3D-SHEEPTAUR-MALE-STANDARD",
+        "source_views": {
+          "south": {
+            "path": "local/limbless-pilot-v1/bodies/sheeptaur/male/standard/body-south.png",
+            "sha256": "a8b7b8423fcd36caa15153f47f680529fcb611fc941f09c44558a6596069b2a5"
+          },
+          "east": {
+            "path": "local/limbless-pilot-v1/bodies/sheeptaur/male/standard/body-east.png",
+            "sha256": "8c369f0f9e3e9efb5b8a842559449fadfb848cb588885421394b17a129b09edf"
+          },
+          "north": {
+            "path": "local/limbless-pilot-v1/bodies/sheeptaur/male/standard/body-north.png",
+            "sha256": "a9fc5cccf1714131f560eefad2b2c3e46a2cd2d7a2a5226b1f1429844fed05b8"
+          }
+        },
+        "status": "NOT STARTED",
+        "approved_mesh_sha256": null
+      },
+      {
+        "body_key": "sheeptaur-male-hulk",
+        "requirement": "TEMPLATE-3D-SHEEPTAUR-MALE-HULK",
+        "source_views": {
+          "south": {
+            "path": "local/limbless-pilot-v1/bodies/sheeptaur/male/hulk/body-south.png",
+            "sha256": "efb4dda3f93464646eada375088b0f8456eee376ae8ec9ab0b934311ba943a37"
+          },
+          "east": {
+            "path": "local/limbless-pilot-v1/bodies/sheeptaur/male/hulk/body-east.png",
+            "sha256": "36f04a67af674500d157502da842fae501cf4f995cd6116defe3bc9dc1a8e3f7"
+          },
+          "north": {
+            "path": "local/limbless-pilot-v1/bodies/sheeptaur/male/hulk/body-north.png",
+            "sha256": "a28e81b7bf69940ba8a352d501d6f976f65674bd0f1d6b5c8a52744f549688b2"
+          }
+        },
+        "status": "NOT STARTED",
+        "approved_mesh_sha256": null
+      },
+      {
+        "body_key": "sheeptaur-male-fat",
+        "requirement": "TEMPLATE-3D-SHEEPTAUR-MALE-FAT",
+        "source_views": {
+          "south": {
+            "path": "local/limbless-pilot-v1/bodies/sheeptaur/male/fat/body-south.png",
+            "sha256": "f6ad0910b6c684ecf82c4759595426f10b0e124767b1446adfb5a147759c9fca"
+          },
+          "east": {
+            "path": "local/limbless-pilot-v1/bodies/sheeptaur/male/fat/body-east.png",
+            "sha256": "8d575b66c61495af8d89256c64fd9435632dc697d2b29a08a25deba9dc095481"
+          },
+          "north": {
+            "path": "local/limbless-pilot-v1/bodies/sheeptaur/male/fat/body-north.png",
+            "sha256": "e009906141a89b39a2e63b01364784cc7d5954f3b759cbe2e9e9d99c9a117b01"
+          }
+        },
+        "status": "NOT STARTED",
+        "approved_mesh_sha256": null
+      },
+      {
+        "body_key": "sheeptaur-female-thin",
+        "requirement": "TEMPLATE-3D-SHEEPTAUR-FEMALE-THIN",
+        "source_views": {
+          "south": {
+            "path": "local/limbless-pilot-v1/bodies/sheeptaur/female/thin/body-south.png",
+            "sha256": "3d85f66edf44fbf6ae1f04215a78de096350acc61f04886d3617cdb72b967219"
+          },
+          "east": {
+            "path": "local/limbless-pilot-v1/bodies/sheeptaur/female/thin/body-east.png",
+            "sha256": "e4a69243682c006033b23140a70f2d157206506260bc58049d2f09cca4cf73d1"
+          },
+          "north": {
+            "path": "local/limbless-pilot-v1/bodies/sheeptaur/female/thin/body-north.png",
+            "sha256": "275f4e3d4ceda2c01ba7742c3d1cf59d5438ecee311d588ea576534374237712"
+          }
+        },
+        "status": "NOT STARTED",
+        "approved_mesh_sha256": null
+      },
+      {
+        "body_key": "sheeptaur-female-standard",
+        "requirement": "TEMPLATE-3D-SHEEPTAUR-FEMALE-STANDARD",
+        "source_views": {
+          "south": {
+            "path": "local/limbless-pilot-v1/bodies/sheeptaur/female/standard/body-south.png",
+            "sha256": "f5faef2dc979a261788e5dac333ae90b709669f1f3850719d413dc80b0ef4a2e"
+          },
+          "east": {
+            "path": "local/limbless-pilot-v1/bodies/sheeptaur/female/standard/body-east.png",
+            "sha256": "6443af65849ddc4119bdb3d39b723d687973a5a0404fcdc616395bf060db0811"
+          },
+          "north": {
+            "path": "local/limbless-pilot-v1/bodies/sheeptaur/female/standard/body-north.png",
+            "sha256": "272c23eb93c8fdebd1eb837554e6afb3d13fcb2b59c918081190d49a14d8ead8"
+          }
+        },
+        "status": "NOT STARTED",
+        "approved_mesh_sha256": null
+      },
+      {
+        "body_key": "sheeptaur-female-hulk",
+        "requirement": "TEMPLATE-3D-SHEEPTAUR-FEMALE-HULK",
+        "source_views": {
+          "south": {
+            "path": "local/limbless-pilot-v1/bodies/sheeptaur/female/hulk/body-south.png",
+            "sha256": "9d3dc9e32a108fb12ed58acae21f0731ffc4fa5c71a044f8d0e20d594379dfaf"
+          },
+          "east": {
+            "path": "local/limbless-pilot-v1/bodies/sheeptaur/female/hulk/body-east.png",
+            "sha256": "3dd92d5a02b7d91c4d1a800dab927fcc3f5e6892aa267a88494234045e3c3bb6"
+          },
+          "north": {
+            "path": "local/limbless-pilot-v1/bodies/sheeptaur/female/hulk/body-north.png",
+            "sha256": "f14d159b62723cba28b60e34abff7d2fb221c84b21fa159f139024c4eba4d4b2"
+          }
+        },
+        "status": "NOT STARTED",
+        "approved_mesh_sha256": null
+      },
+      {
+        "body_key": "sheeptaur-female-fat",
+        "requirement": "TEMPLATE-3D-SHEEPTAUR-FEMALE-FAT",
+        "source_views": {
+          "south": {
+            "path": "local/limbless-pilot-v1/bodies/sheeptaur/female/fat/body-south.png",
+            "sha256": "865bb7882393fef28a397d37608bb99b9167826551d0cff5e2aff51dcc84615a"
+          },
+          "east": {
+            "path": "local/limbless-pilot-v1/bodies/sheeptaur/female/fat/body-east.png",
+            "sha256": "980536afb74fa2303b3b137970ed9d877d2a0fa4a521975a1049b7b6f92379ed"
+          },
+          "north": {
+            "path": "local/limbless-pilot-v1/bodies/sheeptaur/female/fat/body-north.png",
+            "sha256": "8d96fa1840eb738e88060f625af42544555672f9abf7948b2369584046f73854"
+          }
+        },
+        "status": "NOT STARTED",
+        "approved_mesh_sha256": null
+      },
+      {
+        "body_key": "dromad-male-thin",
+        "requirement": "TEMPLATE-3D-DROMAD-MALE-THIN",
+        "source_views": {
+          "south": {
+            "path": "local/limbless-pilot-v1/bodies/dromad/male/thin/body-south.png",
+            "sha256": "2d710c6d31d6d16c85ef0761e6c07e7bb152d38ed40b8a176cd41a69d7f8d1ae"
+          },
+          "east": {
+            "path": "local/limbless-pilot-v1/bodies/dromad/male/thin/body-east.png",
+            "sha256": "b8b2d1a5395fa23f23ba81449f200b9242c175c8660ac7aad5ab579d27525f95"
+          },
+          "north": {
+            "path": "local/limbless-pilot-v1/bodies/dromad/male/thin/body-north.png",
+            "sha256": "38b10113aee8783490a4994a28af064c28e7b8914287795ace235643a8325191"
+          }
+        },
+        "status": "NOT STARTED",
+        "approved_mesh_sha256": null
+      },
+      {
+        "body_key": "dromad-male-standard",
+        "requirement": "TEMPLATE-3D-DROMAD-MALE-STANDARD",
+        "source_views": {
+          "south": {
+            "path": "local/limbless-pilot-v1/bodies/dromad/male/standard/body-south.png",
+            "sha256": "9f8b95acc07b3ddb54f25d203598dd0a96965ce77c88c5cd5208b41d76e36100"
+          },
+          "east": {
+            "path": "local/limbless-pilot-v1/bodies/dromad/male/standard/body-east.png",
+            "sha256": "38d0d16cd3062e8d4f6b0fce2a8bb8c499ac9f848833ed00db75a2f38d9bd275"
+          },
+          "north": {
+            "path": "local/limbless-pilot-v1/bodies/dromad/male/standard/body-north.png",
+            "sha256": "f22205e79566337e2c20529ef43c1ebbd820664c53fb3e0dcccbfb496b6a0df1"
+          }
+        },
+        "status": "NOT STARTED",
+        "approved_mesh_sha256": null
+      },
+      {
+        "body_key": "dromad-male-hulk",
+        "requirement": "TEMPLATE-3D-DROMAD-MALE-HULK",
+        "source_views": {
+          "south": {
+            "path": "local/limbless-pilot-v1/bodies/dromad/male/hulk/body-south.png",
+            "sha256": "bd12af62c94c88d8242697de1c199fab3899bc22c18a425719afa994eae464b7"
+          },
+          "east": {
+            "path": "local/limbless-pilot-v1/bodies/dromad/male/hulk/body-east.png",
+            "sha256": "902df23991c48862f83e4d1dea324b3a52ef18a5ca84b6592253f82ee0501681"
+          },
+          "north": {
+            "path": "local/limbless-pilot-v1/bodies/dromad/male/hulk/body-north.png",
+            "sha256": "d4fdec55e3471dc236f242393aefdb11e2af6a848d5cf5dd48505c51fa5a4f80"
+          }
+        },
+        "status": "NOT STARTED",
+        "approved_mesh_sha256": null
+      },
+      {
+        "body_key": "dromad-male-fat",
+        "requirement": "TEMPLATE-3D-DROMAD-MALE-FAT",
+        "source_views": {
+          "south": {
+            "path": "local/limbless-pilot-v1/bodies/dromad/male/fat/body-south.png",
+            "sha256": "bfea5231ac2d425e04c02a39c473cdd91dea86392ea2200bd47d0986148779a8"
+          },
+          "east": {
+            "path": "local/limbless-pilot-v1/bodies/dromad/male/fat/body-east.png",
+            "sha256": "223c7719b49cde365cbf0067d2def8f1d930ac145e8b8459df0024209ea834ff"
+          },
+          "north": {
+            "path": "local/limbless-pilot-v1/bodies/dromad/male/fat/body-north.png",
+            "sha256": "458bbdf3b060bd83fb23e4e5987662151fa69373a9680a02e5b2b67feb6f42cb"
+          }
+        },
+        "status": "NOT STARTED",
+        "approved_mesh_sha256": null
+      },
+      {
+        "body_key": "dromad-female-thin",
+        "requirement": "TEMPLATE-3D-DROMAD-FEMALE-THIN",
+        "source_views": {
+          "south": {
+            "path": "local/limbless-pilot-v1/bodies/dromad/female/thin/body-south.png",
+            "sha256": "e4ddaf5df29437ebc732bed2fe11de31347df10c5232a88ccc8f67f434d41e1e"
+          },
+          "east": {
+            "path": "local/limbless-pilot-v1/bodies/dromad/female/thin/body-east.png",
+            "sha256": "6903b9ca015ca0bcb6fe7f7a4e9c0aa06103b83f3030b12f0582a8ac565afe79"
+          },
+          "north": {
+            "path": "local/limbless-pilot-v1/bodies/dromad/female/thin/body-north.png",
+            "sha256": "f0b0d95110df986e1e46e1cf1e87b23a4bbfbcfbf2d8cbb0ba1bdb9daea8d3d3"
+          }
+        },
+        "status": "NOT STARTED",
+        "approved_mesh_sha256": null
+      },
+      {
+        "body_key": "dromad-female-standard",
+        "requirement": "TEMPLATE-3D-DROMAD-FEMALE-STANDARD",
+        "source_views": {
+          "south": {
+            "path": "local/limbless-pilot-v1/bodies/dromad/female/standard/body-south.png",
+            "sha256": "7c2c2ca9f664d77f9fed3cf81e591f55e1b59e463e59e0e8518607ea8986ba81"
+          },
+          "east": {
+            "path": "local/limbless-pilot-v1/bodies/dromad/female/standard/body-east.png",
+            "sha256": "271d5b4fe6b0e84f16b647fd0180ae34134bba9f94192bc75059471ea2e8cd73"
+          },
+          "north": {
+            "path": "local/limbless-pilot-v1/bodies/dromad/female/standard/body-north.png",
+            "sha256": "7e7f5f756f3b55d15f61f25737df40e8521bd878c6988352524375d3cf85fcf6"
+          }
+        },
+        "status": "NOT STARTED",
+        "approved_mesh_sha256": null
+      },
+      {
+        "body_key": "dromad-female-hulk",
+        "requirement": "TEMPLATE-3D-DROMAD-FEMALE-HULK",
+        "source_views": {
+          "south": {
+            "path": "local/limbless-pilot-v1/bodies/dromad/female/hulk/body-south.png",
+            "sha256": "81342740d3037495ef460e9bd087627795b1d08f7b3c8f0284d2237af2d3bcb5"
+          },
+          "east": {
+            "path": "local/limbless-pilot-v1/bodies/dromad/female/hulk/body-east.png",
+            "sha256": "983b0572b063a31795b7c733a337624ec351c871b7a6b522740083384c74abfb"
+          },
+          "north": {
+            "path": "local/limbless-pilot-v1/bodies/dromad/female/hulk/body-north.png",
+            "sha256": "974ad567de3eb0f63358d8ebc975de08f24b92290f54769ae4f3e69ac1741c0d"
+          }
+        },
+        "status": "NOT STARTED",
+        "approved_mesh_sha256": null
+      },
+      {
+        "body_key": "dromad-female-fat",
+        "requirement": "TEMPLATE-3D-DROMAD-FEMALE-FAT",
+        "source_views": {
+          "south": {
+            "path": "local/limbless-pilot-v1/bodies/dromad/female/fat/body-south.png",
+            "sha256": "7ed6d4503f1ff2cdd9866dc2e9a52d267f418f8e7b4676738f0d444911fab5ed"
+          },
+          "east": {
+            "path": "local/limbless-pilot-v1/bodies/dromad/female/fat/body-east.png",
+            "sha256": "5125fbe0ba910b56c357040da101e3ff13bfbf6120ec02b03bcfa9d8c749bd06"
+          },
+          "north": {
+            "path": "local/limbless-pilot-v1/bodies/dromad/female/fat/body-north.png",
+            "sha256": "0d7ac8e4492cce4eba0abe18f65bcdb1976e2619c8bd1f336d912dff753652ce"
+          }
+        },
+        "status": "NOT STARTED",
+        "approved_mesh_sha256": null
+      },
+      {
+        "body_key": "human-female-standard",
+        "requirement": "TEMPLATE-3D-HUMAN-FEMALE-STANDARD",
+        "source_views": {
+          "south": {
+            "path": "local/limbless-pilot-v1/bodies/human-fixtures/human-female-standard/body-south.png",
+            "sha256": "524f6c0de8145eca48d271b012d380b32f833dcae4f65b8be5aaddf59d3a118c"
+          },
+          "east": {
+            "path": "local/limbless-pilot-v1/bodies/human-fixtures/human-female-standard/body-east.png",
+            "sha256": "d7d9d54e052cbf4383aa831af65d8d5b02fb35d407d65d8ee6a790584a3efbe1"
+          },
+          "north": {
+            "path": "local/limbless-pilot-v1/bodies/human-fixtures/human-female-standard/body-north.png",
+            "sha256": "41aec2d6b91669e82332f5c81552b194a64f8e4911d880e56dcecd77109c5503"
+          }
+        },
+        "status": "NOT STARTED",
+        "approved_mesh_sha256": null
+      },
+      {
+        "body_key": "human-female-stocky",
+        "requirement": "TEMPLATE-3D-HUMAN-FEMALE-STOCKY",
+        "source_views": {
+          "south": {
+            "path": "local/limbless-pilot-v1/bodies/human-fixtures/human-female-stocky/body-south.png",
+            "sha256": "7c5495e5b14eb1e69ff4ac34fd937b43cd7b2c7eb93da50896136f9827bda457"
+          },
+          "east": {
+            "path": "local/limbless-pilot-v1/bodies/human-fixtures/human-female-stocky/body-east.png",
+            "sha256": "9afd6e5f49a78700bce4c44c51b9b04efcfdc5affef8c7190d32950938301a67"
+          },
+          "north": {
+            "path": "local/limbless-pilot-v1/bodies/human-fixtures/human-female-stocky/body-north.png",
+            "sha256": "4cfeb4a3d57d0686ee4d267a2bbbd308b8727a8ab8c4583751ccdb519c863d1c"
+          }
+        },
+        "status": "NOT STARTED",
+        "approved_mesh_sha256": null
+      },
+      {
+        "body_key": "human-male-standard",
+        "requirement": "TEMPLATE-3D-HUMAN-MALE-STANDARD",
+        "source_views": {
+          "south": {
+            "path": "local/limbless-pilot-v1/bodies/human-fixtures/human-male-standard/body-south.png",
+            "sha256": "64edf105d8819ab5d523091a2c8594cdd9bf05e01160a83d3c532df46047f6eb"
+          },
+          "east": {
+            "path": "local/limbless-pilot-v1/bodies/human-fixtures/human-male-standard/body-east.png",
+            "sha256": "e158227b70506576f923bb260fd6c2f5ec2724813db6eeb21a47fe6efbb92eeb"
+          },
+          "north": {
+            "path": "local/limbless-pilot-v1/bodies/human-fixtures/human-male-standard/body-north.png",
+            "sha256": "8c1869a52db29d2ace132acb1c8f5601bf1a88c6c772896e19fd35dde78a8543"
+          }
+        },
+        "status": "NOT STARTED",
+        "approved_mesh_sha256": null
+      },
+      {
+        "body_key": "human-male-thin",
+        "requirement": "TEMPLATE-3D-HUMAN-MALE-THIN",
+        "source_views": {
+          "south": {
+            "path": "local/limbless-pilot-v1/bodies/human-fixtures/human-male-thin/body-south.png",
+            "sha256": "2287aca860b75ef66d7251ec05de4996d76caadfc6daa4657a838cb7ad9307cc"
+          },
+          "east": {
+            "path": "local/limbless-pilot-v1/bodies/human-fixtures/human-male-thin/body-east.png",
+            "sha256": "47c21a69b36a9a80ec721cf62c16a68dab19738262f839b6d7b7c0284b199eb7"
+          },
+          "north": {
+            "path": "local/limbless-pilot-v1/bodies/human-fixtures/human-male-thin/body-north.png",
+            "sha256": "2abc24695c1aaf7cfa2f995dda2eaf6b6cc6b60a0de69c0aada01121a7ac258e"
+          }
+        },
+        "status": "NOT STARTED",
+        "approved_mesh_sha256": null
+      }
+    ],
+    "execution_order": [
+      "All body templates approved",
+      "Clothing corrections/demonstrations",
+      "Native lifecycle",
+      "Terrain/captures/performance",
+      "Final pilot delivery"
+    ]
   }
 }
