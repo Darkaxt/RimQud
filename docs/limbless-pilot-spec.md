@@ -1,5 +1,7 @@
 # Focused limbless conversion pilot
 
+> **Superseded 2026-12-22 by [pilot-design.md](pilot-design.md).** Kept as history and as the record of owner decisions.
+
 Authorization: user enabled the complete pilot objective on 2026-10-21.
 This specification governs the bounded second-pass pilot. The previous full-set
 Stage 3 remains unfinished; this explicitly authorized pilot permits generating

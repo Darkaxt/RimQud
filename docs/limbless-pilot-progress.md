@@ -1,5 +1,7 @@
 # Limbless pilot progress
 
+> **Superseded 2026-12-22 by [pilot-design.md](pilot-design.md).** Kept as history and as the record of owner decisions.
+
 Stage1 is **ACTIVE**. Its first work item is **Step0: generate, correct and independently approve all 3D body templates**. Step0 is **NOT STARTED**: this update records requirements/source bindings only. Stage2 and Stage3 remain **BLOCKED**; Stage4 is **NOT STARTED**.
 
 **20 templates / 60 source views**: 4 human, 8 Sheeptaur, 8 Dromad. Each recipient retains actual species/sex/build anatomy; a generic barrel or silhouette-only proxy fails. Newly used bodies enter the same gate before equipment fitting. Prior PoC/study meshes are candidates/history until exact-template approval.
