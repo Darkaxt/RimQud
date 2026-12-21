@@ -7,7 +7,7 @@ import numpy as np
 from PIL import Image
 from scipy import ndimage as nd
 
-def drawing(z, line=1.0, height=335, light=(-.45, .55, .70), shade_at=.30, crease=.030, smooth=5):
+def drawing(z, line=1.0, height=335, light=(-.45, .55, .70), shade_at=.30, crease=.030, smooth=5, wool_from=None):
     """Return an RGBA uint8 drawing. Widths are fractions of the body height, so they survive rescaling."""
     m = z['mask']
     ys = np.where(m.any(1))[0]
@@ -36,6 +36,15 @@ def drawing(z, line=1.0, height=335, light=(-.45, .55, .70), shade_at=.30, creas
     keep &= size > (H * .035) ** 2 * .35
     keep[0] = False
     fold = keep[lab] & nd.binary_erosion(m, iterations=3)
+    # Wool: below this height creases become grey tufts; only the outline and overlapping legs stay black.
+    if wool_from is not None:
+        wool = np.zeros_like(m)
+        wool[ys[0] + int(H * wool_from):] = True
+        tuft = nd.binary_dilation(fold & wool, iterations=max(1, round(H * .003)))
+        shade = np.where(wool, nd.binary_opening(tuft, iterations=2) | (shade & (ao < .55)), shade) & m
+        fold &= ~wool
+        near = nd.binary_dilation(jump > .12, iterations=2)
+        overlap &= ~wool | near
     r = lambda f: max(1, int(round(H * f * line)))
     disk = lambda q: np.hypot(*np.mgrid[-q:q + 1, -q:q + 1]) <= q + .3
     outer = nd.binary_dilation(m, disk(r(.0085))) & ~nd.binary_erosion(m, disk(r(.003)))
@@ -53,7 +62,8 @@ if __name__ == '__main__':
     p.add_argument('--passes', required=True)
     p.add_argument('--out', required=True)
     p.add_argument('--height', type=int, default=335)
+    p.add_argument('--wool-from', type=float)
     a = p.parse_args()
     os.makedirs(a.out, exist_ok=True)
     for v in ('south', 'east', 'north', 'west'):
-        drawing(np.load(f'{a.passes}/{v}.npz'), height=a.height).save(f'{a.out}/{v}.png')
+        drawing(np.load(f'{a.passes}/{v}.npz'), height=a.height, wool_from=a.wool_from).save(f'{a.out}/{v}.png')
