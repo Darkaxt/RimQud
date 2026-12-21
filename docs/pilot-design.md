@@ -22,7 +22,7 @@ recorded decisions.
 | ID | Requirement | Src |
 | --- | --- | --- |
 | R1 | Qud owns simulation, inventory, combat, death and saves. The mod only draws: it writes nothing into objects or saves, and switching it off mid-game or removing it restores the original look with the same save. | O (no save data: D) |
-| R2 | Bodies in the game are the original 2D drawings, unchanged. 3D bodies are fitting forms only. Clothes, armour, headgear and weapons are authored in 3D and drawn by one shader for south, east, north and west. West uses the mirrored east body, as the drawings have three views, but gear is rendered for west so one-sided details stay correct. | O (west rule: D) |
+| R2 | Bodies in the game are the original 2D drawings, unchanged. 3D bodies are fitting forms only. Clothes, armour, headgear and weapons are authored in 3D and drawn by one shader. Three body drawings give four facings, with west the mirrored east drawing; gear gets four real renders, so one-sided details stay on their true side. | O (west rule: D) |
 | R3 | Gear matches the Mali drawings it sits on: same line weight, sparse inner lines, one flat shadow tone. | O |
 | R4 | Adult anatomy is kept as drawn, because the drawings themselves are used. Fitting forms are repaired only where the shape matters for fitting; do not remove or invent features. Detailed bodies are used only for creatures positively classified as adult. Known young creatures use a separate featureless base, always clothed, at 30% or 50% scale; anything whose age is unclear keeps the Qud sprite. | O (classification and fallback: D) |
 | R5 | RimWorld conventions: no arms or lower legs, floating hands, separate heads placed by the engine, headgear moving with the head. | O |
@@ -47,7 +47,7 @@ recorded decisions.
 | Do the forms match the drawings? | Side outline overlap before: human 0.79, dromad 0.78. After a gentle bend: 0.97 and 0.94. Built sheeptaur form: side 0.91, front 0.80, back 0.80 | Usable starting points. The number is measured against the drawing used for fitting and says nothing about volume |
 | Which generator? | TripoSG sees only the front drawing; ReconViaGen uses three and its backs match better here. Its sheeptaur has six legs, so that form is built by hand (`tools/build_sheeptaur_body.py`) | Good enough for these fitting forms. It is not a new general ranking |
 | Do the three drawings of a body agree with each other? | Sheeptaur width to height: front 0.79, back 0.60 | Not always. One rigid form cannot match every view, so each view needs its own small correction |
-| How big is an actor on screen? | About 25 px at the 1280x800 full-map view | The present outline is about 0.3 px there, so small sizes need their own ink |
+| How big is an actor on screen? | About 25 px at the 1280x800 full-map view | The 0.3 px outline measured earlier came from the retired 3D-drawn bodies. The reduced original ink is still to be measured |
 
 Not tested: cloth on these bodies, carrying a garment from one build to another, merged layers, an installable mod, real
 speed, anything outside Joppa.
@@ -56,13 +56,25 @@ speed, anything outside Joppa.
 
 **Bodies.** The registered Mali-based PNGs, byte for byte. Nothing in this plan redraws them.
 
-**Fitting forms.** A hidden 3D copy per body: generated from its three drawings or built by hand, cleaned
-(`clean_body_mesh.py`) and gently bent to the drawings (`fit_body_to_drawings.py`). It needs the right outline and volumes,
-not beauty: no wool, no fine detail.
+**Fitting forms.** A hidden 3D copy per body. It needs the right outline and volumes, not beauty: no wool, no fine detail.
+Two routes:
 
-**One correction per view.** For each view the form is bent a little further until its outline meets that view's drawing. The
-same bend is applied to the clothes on it. This keeps one garment model while following drawings that disagree with each
-other. The bend is kept coarse and checked, because a strong one crushes shapes.
+- *Generated* (human, dromad): made from the three drawings, cleaned (`clean_body_mesh.py`), gently bent to the drawings
+  (`fit_body_to_drawings.py`).
+- *Built* (sheeptaur): only the torso goes through that cleaning and bending. The assembled form
+  (`build_sheeptaur_body.py`) keeps its separate, numbered parts, because they say which leg is in front. If cloth needs one
+  closed surface to rest on, a smooth union is derived from it as an extra file. The cleaner must never run on the assembly:
+  it keeps only the largest piece.
+
+**One correction per view.** One garment and one form stay canonical. Before inking, the rendered passes of form and gear are
+moved together by a coarse, non-folding adjustment on the drawing's canvas, steered by a few landmarks at real contact
+points: neck, waist, hem, leg roots. Wool and small bumps are ignored. Weapons stay rigid; only their attachment points
+move. This registers data from 3D; it does not stretch finished clothes. The sheeptaur's front and back differ a lot, so it
+is tried there first.
+
+**West.** The body is the mirrored east drawing, so the form is mirrored for that view as well: the leg that is near in the
+drawing is near in the form. Gear is still rendered from the west, with one-sided details and weapon hands on their true
+side.
 
 **Builds.** Preferred: reshape one form per family and sex to each build's drawings through a coarse cage that is saved, so
 the same cage carries the clothes. Fallback: a separate form per build with clothes refitted. Stage 2 decides. Male and
@@ -75,16 +87,20 @@ cut, seams and colour areas, not a source of pasted sprites.
 **Drawing.** Blender writes direction, depth, occlusion and region passes (`toon_passes.py`; regions are not built yet).
 `compose_toon.py` makes two tones and ink. Each output size has its own ink preset. The 25 px preset has one strong
 outline, a few high-contrast colour areas and one identifying gap or accent per actor. Bodies at that size are the same
-drawings reduced, with the outline strengthened when they are scaled, not redrawn.
+drawings reduced. If their ink is too weak there, it is strengthened as a display step; the source files never change.
 
 **One frame.** The camera is registered to the drawing's own canvas: same scale, pivot and pixel grid for the form and every
 piece of gear, so a render lands on the drawing without moving it. The present scripts centre, scale and crop each input
 separately; that is fixed before any gear is baked.
 
-**What covers what.** The form is rendered as an invisible blocker, so a neck, leg or hump hides the cloth behind it. The edge
-of that mask then snaps to the nearest ink line of the drawing. Two faults are counted on every bake: body pixels showing
-outside cloth that should cover them, and cloth over parts that should stay in front. Hand-painted masks are the exception
-and are recorded.
+**What covers what.** Gear is rendered complete, never cut in the render. The form supplies a separate depth and part pass.
+Compositing decides per pixel which is in front: at the outside, the drawing's own transparency is the edge; inside, only the
+named boundary for that contact counts (this neck, this near leg), searched within a small distance. Unclear places are listed
+for review, never snapped to whatever ink is closest. If the projection adjustment is good enough, no snapping is built.
+
+**Independent marks.** On each original drawing, once per body and view, a few small regions are marked by hand: *must be
+covered* and *must stay visible*, away from soft edges. They are not made from the form, so they can catch its mistakes. They
+serve every garment of that type and are not masks for cutting.
 
 **Layers.** The reference is the drawing with the complete outfit baked on it in one render. That is also what is tried first
 in game, for the few supported combinations, with colour regions kept separate and the head, headgear, hands and held item as
@@ -113,7 +129,7 @@ Each stage retires one risk and ends with something the owner can look at.
 
 | Stage | Work | Done when | Status |
 | --- | --- | --- | --- |
-| 0. Forms and frame | Camera registered to the drawing canvas; forms for the male human, dromad and sheeptaur; one correction per view; the blocker mask | Each form laid over its drawings in three views; a plain test shell covers the torso with both fault counts reported; an independent agent approves the current hashes | ACTIVE |
+| 0. Projection proof | Camera registered to the drawing canvas; forms for the male human, dromad and sheeptaur. Sheeptaur first: a plain shell with a collar, a strip that passes behind the near leg and in front of the far leg, and a different mark on each side. Then the same on the other two | In all four facings: every marked region is exercised, no body shows in a must-cover region, no gear covers a must-stay-visible region, and marks, legs and contacts are right in west. A test overlay shifted on purpose fails every check. An independent agent approves the seams at play size and close up, by hash | ACTIVE |
 | 1. Tam | List every untouched Joppa resident with what would be drawn, not drawn or fall back, and why, with the evidence that each is an adult (missing data is not evidence). Then Tam: his original body drawing with a 3D robe, Shillelagh, head and hands, four views, shown in the harness with his real, untouched gear | In game beside Qud's Tam at three zooms and four facings; robe off and on; mod on and off. Ink presets for 25, 40 and 80 px chosen on him. A first speed probe. **Owner looks before stage 2** | NOT STARTED |
 | 2. Clothes | Carry one robe through the cage from the standard male dromad to fat and to thin, on their own drawings. Refit it once to the standard female. One tight shirt over the same steps. One over-the-back sample on the sheeptaur. Two layers and a hat checked against the complete outfit bake | Fits pass the checks below; time per transfer against time per refit recorded; route for builds and for layers chosen | NOT STARTED |
 | 3. Installable mod | New renderer, manifest, fallback rules, on/off switch, separate test driver | Installed in a test profile; R1, R6, R8, R10 and R11 pass on the installed package with the assets that exist | NOT STARTED |
@@ -126,9 +142,10 @@ Stage 3 may start once stage 1 has fixed the format of the baked files.
 
 - **R1:** switch off in mid-game, then remove the mod and load the same save. Graphics, input and inventory are original and
   the save holds nothing from the mod.
-- **R2, R5:** four real views. West uses an asymmetric item, so mirroring would show. The head stays seated and the hat
+- **R2, R5:** four gear renders. One-sided items on each side show the right mark, visible leg and contact in west. The head stays seated and the hat
   follows it while moving, turning and re-equipping.
-- **R2:** the body pixels in the game come from the original files, by hash.
+- **R2:** the body as finally drawn in the game, without gear, is compared with the registered original, allowing only scale,
+  flip and tint. An input hash alone is not enough.
 - **R3, R12:** the owner judges a sheet at 25, 40 and 80 px first, then close up, beside the reference.
 - **R4:** a table of adult, young and unclear cases. Unequip, cached images and reload never put a detailed body on a young or
   unclear creature. Unequipping a young creature shows its simple clothes.
@@ -192,3 +209,5 @@ Stages 0 and 1 need no new generation for the human and dromad, so the second ch
 - Recheck at 6d8db3d: AUTHORIZE for the approach. It does not accept assets or answer the two proposals in section 8.
 - 2026-12-22, after that verdict: the owner's ruling on original bodies replaced the 3D-drawn bodies. Sections 1 to 5 changed;
   recheck requested.
+- Recheck at ac49b2f: BLOCK on two points, the cover rule with its pass condition (A11) and near and far legs in west (A12),
+  plus two improvements (A13, A14). All accepted.
