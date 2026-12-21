@@ -29,7 +29,7 @@ recorded decisions.
 | R10 | Weapons have rest, carry and aim poses, and one- and two-handed sizes. | O |
 | R11 | Anything unsupported shows Qud's own sprite over the new ground, never a black box or a gap. If the ground under it is not certain, the whole cell stays original. Nothing is drawn that Qud does not currently show: unseen, remembered and hidden things follow Qud. | D |
 | R12 | Art is accepted at play size first, then close up. | D |
-| R13 | A changed turn takes at most 16 ms longer to appear on screen than without the mod, at the 95th percentile, on the owner's laptop, on the finished village. First-time stalls are reported separately. | D |
+| R13 | A changed turn takes at most 16 ms longer to appear on screen than without the mod, at the 95th percentile of paired differences, on the owner's laptop, on the finished village. First-time stalls are reported separately. | D |
 | R14 | Map art (ground, paths, walls, water, plants) is at the agent's discretion, within R9 and R11. Day, night and fog must read. | O |
 | R15 | Footwear is not drawn while bodies have no feet. The item stays equipped in Qud and the rest of the actor is drawn. | O |
 | R16 | An agent that did not make an asset approves its current version, by hash, before the stage closes. A changed file loses its approval. | O |
@@ -98,7 +98,7 @@ Each stage retires one risk and ends with something the owner can look at.
 | Stage | Work | Done when | Status |
 | --- | --- | --- | --- |
 | 0. Look | Repair the human and dromad masters; sheeptaur on a smooth four-legged body with drawn tufts, rump and tail; ink presets for 25, 40 and 80 px; one locked frame | Owner accepts the three families; an independent agent approves the current hashes, including a 45-degree view | ACTIVE |
-| 1. Tam | List every untouched Joppa resident with what would be drawn, not drawn or fall back, and why. Then Tam as a complete 3D assembly: robe, Shillelagh, head, hands, four views, shown in the harness with his real, untouched gear | In game beside Qud's Tam at three zooms and four facings; robe off and on; original view on and off. A first speed probe. **Owner looks before stage 2** | NOT STARTED |
+| 1. Tam | List every untouched Joppa resident with what would be drawn, not drawn or fall back, and why, with the evidence that each is an adult (missing data is not evidence). Then Tam as a complete 3D assembly: robe, Shillelagh, head, hands, four views, shown in the harness with his real, untouched gear | In game beside Qud's Tam at three zooms and four facings; robe off and on; original view on and off. A first speed probe. **Owner looks before stage 2** | NOT STARTED |
 | 2. Clothes | Carry one robe through the cage from the standard male dromad to fat and to thin. Refit it once to the standard female. One tight shirt over the same steps. One over-the-back sample on the sheeptaur. Two layers and a hat checked against the complete assembly | Fits pass the checks below; time per transfer against time per refit recorded; route for builds and for layers chosen | NOT STARTED |
 | 3. Installable mod | New renderer, manifest, fallback rules, on/off switch, separate test driver | Installed in a test profile; R1, R6, R8, R10 and R11 pass on the installed package with the assets that exist | NOT STARTED |
 | 4. Joppa | Remaining bodies, clothes for the farmers, Mehmet and Yrame, weapon poses, palettes, map art | Tam, a farmer, Mehmet and Yrame are visible in their own gear; every other fallback has a reason; R6, R9 and R13 pass on the full map; day, night and fog captures reviewed | NOT STARTED |
@@ -162,8 +162,8 @@ reorganised on that basis. Two older rulings change as a result. They are propos
 
 | Earlier ruling | This plan | Why | If refused |
 | --- | --- | --- | --- |
-| 2026-10-26: 3D templates of every body before any clothing | One dressed character first, then the other bodies | Clothes on these bodies are the unproven part; one trial shows whether 24 bodies are worth making | Build all bodies in stage 0 |
-| 2026-10-25: TripoSG for every new shape, ReconViaGen only when it crashes | ReconViaGen where three matching drawings exist and the number of limbs comes out right | Clothes and four views need a correct back and side | Regenerate with TripoSG and repair the back by hand |
+| 2026-10-27: 3D templates of every body before any clothing | One dressed character first, then the other bodies | Clothes on these bodies are the unproven part; one trial shows whether 24 bodies are worth making | Build all bodies in stage 0 |
+| 2026-10-25: TripoSG for every new shape, ReconViaGen only when it fails to run or export | ReconViaGen where three matching drawings exist and the number of limbs comes out right | Clothes and four views need a correct back and side | Regenerate with TripoSG and repair the back by hand |
 
 Stages 0 and 1 need no new generation for the human and dromad, so the second change costs nothing until more bodies are made.
 
@@ -172,3 +172,4 @@ Stages 0 and 1 need no new generation for the human and dromad, so the second ch
 - Approach audit rimqud-1797896133837 by Astra 6.3 at efbada5: BLOCK, six blockers (A1-A6), three improvements (A7-A9), one
   maintenance note (A10). All accepted and worked into this revision. A10 is answered by writing a new renderer in stage 3
   instead of growing `probe/JoppaRenderer.cs`.
+- Recheck at 6d8db3d: AUTHORIZE for the approach. It does not accept assets or answer the two proposals in section 8.
