@@ -7,8 +7,12 @@ owner decisions. The "Carried over" table maps every old requirement.
 ## 1. Outcome
 
 An installable, local Caves of Qud mod that draws the starting village in a RimWorld-like style. Characters are the
-hard part and the point of the pilot: bodies, clothes, hats and weapons are **3D models, turned into drawings by one
-shader, and baked into four views**. Qud keeps the simulation, controls, saves and interface.
+hard part and the point of the pilot. **Bodies are the original 2D Mali drawings.** Clothes, armour, hats and weapons are
+made in 3D on hidden 3D copies of those bodies, drawn by one shader, and laid over the original drawings. Qud keeps the
+simulation, controls, saves and interface.
+
+Owner, 2026-12-22: "the 3D to 2D exported models should be used only as a reference during the armor and weapon
+implementation, the original 2D shapes are still superior". A body rendered from 3D is never shown in the game.
 
 ## 2. Requirements
 
@@ -18,9 +22,9 @@ recorded decisions.
 | ID | Requirement | Src |
 | --- | --- | --- |
 | R1 | Qud owns simulation, inventory, combat, death and saves. The mod only draws: it writes nothing into objects or saves, and switching it off mid-game or removing it restores the original look with the same save. | O (no save data: D) |
-| R2 | Bodies, clothes, headgear and weapons are authored in 3D. One drawing shader produces south, east, north and west views; west is rendered, not mirrored. | O (real west view: D) |
-| R3 | The result keeps the Chanfana Mali style: proportions, forward lean, thick black outline, sparse inner lines, one flat shadow tone. | O |
-| R4 | Adult anatomy is kept as drawn. Repair what the generator broke; do not remove or invent features. Detailed bodies are used only for creatures positively classified as adult. Known young creatures use a separate featureless base, always clothed, at 30% or 50% scale; anything whose age is unclear keeps the Qud sprite. | O (classification and fallback: D) |
+| R2 | Bodies in the game are the original 2D drawings, unchanged. 3D bodies are fitting forms only. Clothes, armour, headgear and weapons are authored in 3D and drawn by one shader for south, east, north and west. West uses the mirrored east body, as the drawings have three views, but gear is rendered for west so one-sided details stay correct. | O (west rule: D) |
+| R3 | Gear matches the Mali drawings it sits on: same line weight, sparse inner lines, one flat shadow tone. | O |
+| R4 | Adult anatomy is kept as drawn, because the drawings themselves are used. Fitting forms are repaired only where the shape matters for fitting; do not remove or invent features. Detailed bodies are used only for creatures positively classified as adult. Known young creatures use a separate featureless base, always clothed, at 30% or 50% scale; anything whose age is unclear keeps the Qud sprite. | O (classification and fallback: D) |
 | R5 | RimWorld conventions: no arms or lower legs, floating hands, separate heads placed by the engine, headgear moving with the head. | O |
 | R6 | Three families (human, dromad, sheeptaur), both sexes, thin/standard/hulk/fat: 24 bodies, 96 views. An NPC's build is computed from the world seed and its Qud identity over a fixed list of four builds, so it never rerolls and needs no saved data. | O (fixed list: D) |
 | R7 | Clothes fit the body: volumes stay readable under cloth, tightness is adjustable, no arm holes, garments for four-legged bodies run over the animal back. | O |
@@ -39,10 +43,10 @@ recorded decisions.
 | Question | Evidence | What it does and does not show |
 | --- | --- | --- |
 | Can replacement graphics draw through Qud's map camera and follow equipment, loot, death and saves? | `evidence/limbless-pilot-v1/stage2-presentation-native-verification.json`: 54 captured phases with assertions, 80 body and facing cases | Works in a harness limited to Joppa, on fixtures whose gear was cleared first. West was mirrored. Untouched residents were not tested, and those wearing shoes fall back |
-| Can a shader turn a generated 3D body into a Mali-like drawing? | `local/limbless-pilot-v1/toon-shader-trial-v1/sheet.png` | Yes for one male human and one male dromad. On 2026-12-22 the owner called the result much better than before; neither body is accepted as a master yet |
-| Do generated bodies match the side drawings? | Outline overlap before: human 0.79, dromad 0.78, sheeptaur 0.73. After a gentle bend: 0.97, 0.94, 0.95 | The side outline improved. Volume and repair are not approved: the number is measured against the drawing it was fitted to, and a 0.99 version was crushed |
-| Which generator? | TripoSG sees only the front drawing; ReconViaGen uses three and its backs match better here. Its sheeptaur has six legs | ReconViaGen suits these two bodies. It is not a new general ranking |
-| Can wool be geometry? | Both generated attempts were hard lumps. Grey creases (`toon-shader-trial-v1/sheeptaur-soft-wool`) look better but still follow the lumps | These two attempts failed. Drawn tufts are the next try |
+| Can a shader turn a 3D form into a Mali-like drawing? | `local/limbless-pilot-v1/toon-shader-trial-v1/sheet.png` | Close, for one male human and one male dromad, but the owner prefers the originals. The shader is therefore for gear, which has not been tried yet |
+| Do the forms match the drawings? | Side outline overlap before: human 0.79, dromad 0.78. After a gentle bend: 0.97 and 0.94. Built sheeptaur form: side 0.91, front 0.80, back 0.80 | Usable starting points. The number is measured against the drawing used for fitting and says nothing about volume |
+| Which generator? | TripoSG sees only the front drawing; ReconViaGen uses three and its backs match better here. Its sheeptaur has six legs, so that form is built by hand (`tools/build_sheeptaur_body.py`) | Good enough for these fitting forms. It is not a new general ranking |
+| Do the three drawings of a body agree with each other? | Sheeptaur width to height: front 0.79, back 0.60 | Not always. One rigid form cannot match every view, so each view needs its own small correction |
 | How big is an actor on screen? | About 25 px at the 1280x800 full-map view | The present outline is about 0.3 px there, so small sizes need their own ink |
 
 Not tested: cloth on these bodies, carrying a garment from one build to another, merged layers, an installable mod, real
@@ -50,15 +54,19 @@ speed, anything outside Joppa.
 
 ## 4. Design
 
-**Body masters.** Generate from the three Mali drawings, clean (`clean_body_mesh.py`), despeckle and gently bend to the
-drawings (`fit_body_to_drawings.py`), then repair locally by hand. One master per family and sex.
+**Bodies.** The registered Mali-based PNGs, byte for byte. Nothing in this plan redraws them.
 
-**Builds.** Preferred: reshape the master of the same family and sex to each build's drawings through a coarse cage that is
-saved, so the same cage can carry the clothes. Fallback: a separate body per build with clothes refitted. Stage 2 decides.
-Male and female are separate masters; clothes are refitted between them.
+**Fitting forms.** A hidden 3D copy per body: generated from its three drawings or built by hand, cleaned
+(`clean_body_mesh.py`) and gently bent to the drawings (`fit_body_to_drawings.py`). It needs the right outline and volumes,
+not beauty: no wool, no fine detail.
 
-**Sheeptaur.** The repaired human torso joined to a plain, smooth four-legged barrel modelled in Blender. Wool is a tuft
-pattern applied by the drawing step to a wool region, plus a scalloped outline.
+**One correction per view.** For each view the form is bent a little further until its outline meets that view's drawing. The
+same bend is applied to the clothes on it. This keeps one garment model while following drawings that disagree with each
+other. The bend is kept coarse and checked, because a strong one crushes shapes.
+
+**Builds.** Preferred: reshape one form per family and sex to each build's drawings through a coarse cage that is saved, so
+the same cage carries the clothes. Fallback: a separate form per build with clothes refitted. Stage 2 decides. Male and
+female have separate forms; clothes are refitted between them.
 
 **Clothes.** Separate meshes grown from the body surface with a set amount of ease, then settled with cloth simulation.
 Each garment declares its layer (under, middle, outer, head) and its colour regions. RimWorld apparel is a reference for
@@ -66,16 +74,23 @@ cut, seams and colour areas, not a source of pasted sprites.
 
 **Drawing.** Blender writes direction, depth, occlusion and region passes (`toon_passes.py`; regions are not built yet).
 `compose_toon.py` makes two tones and ink. Each output size has its own ink preset. The 25 px preset has one strong
-outline, a few high-contrast colour areas and one identifying gap or accent per actor.
+outline, a few high-contrast colour areas and one identifying gap or accent per actor. Bodies at that size are the same
+drawings reduced, with the outline strengthened when they are scaled, not redrawn.
 
-**One frame.** Every bake of an actor uses the same camera, scale, pivot, depth unit and pixel grid. The present scripts
-centre, scale and crop each input separately, which would misplace a hat or robe; that is fixed before any gear is baked.
+**One frame.** The camera is registered to the drawing's own canvas: same scale, pivot and pixel grid for the form and every
+piece of gear, so a render lands on the drawing without moving it. The present scripts centre, scale and crop each input
+separately; that is fixed before any gear is baked.
 
-**Layers.** The reference is the complete character rendered as one 3D assembly. The first thing tried in game is a body and
-garment baked together, for the few supported combinations, with colour regions kept separate and the head, headgear, hands
-and held item as anchored parts. Merging separately baked garments by depth while the game runs is used only where it
-matches the reference and saves work. If used, solid samples merge before filtering and the ink is drawn once around the
-union. Cached results are keyed by body, facing, items, palette, pose and size.
+**What covers what.** The form is rendered as an invisible blocker, so a neck, leg or hump hides the cloth behind it. The edge
+of that mask then snaps to the nearest ink line of the drawing. Two faults are counted on every bake: body pixels showing
+outside cloth that should cover them, and cloth over parts that should stay in front. Hand-painted masks are the exception
+and are recorded.
+
+**Layers.** The reference is the drawing with the complete outfit baked on it in one render. That is also what is tried first
+in game, for the few supported combinations, with colour regions kept separate and the head, headgear, hands and held item as
+anchored parts. Merging separately baked garments by depth while the game runs is used only where it matches the reference
+and saves work. If used, solid samples merge before filtering and the ink is drawn once round the union of the gear. The
+drawing keeps its own ink. Cached results are keyed by body, facing, items, palette, pose and size.
 
 **Mod.** One renderer with one art path, taken from the probe. The older art modes, capture code and Joppa tables stay in
 the harness. It draws only the frame Qud accepted as visible. The scene is kept and only changed cells
@@ -88,6 +103,7 @@ approval per asset.
 
 - *Live 3D actors in Qud.* Would give free rotation and builds, but adds shader bundles and per-frame cost for a
   four-direction, turn-based game. Baked views also match RimWorld.
+- *Bodies drawn from the 3D models.* Tried on 2026-12-22; the owner judged the original drawings better.
 - *2D garments stretched or masked over 2D bodies.* Tried for days; every new body reopened the fit.
 - *3D templates for all 20 bodies before any clothes (old Step 0).* Commits all the body work before cloth is proven.
 
@@ -97,11 +113,11 @@ Each stage retires one risk and ends with something the owner can look at.
 
 | Stage | Work | Done when | Status |
 | --- | --- | --- | --- |
-| 0. Look | Repair the human and dromad masters; sheeptaur on a smooth four-legged body with drawn tufts, rump and tail; ink presets for 25, 40 and 80 px; one locked frame | Owner accepts the three families; an independent agent approves the current hashes, including a 45-degree view | ACTIVE |
-| 1. Tam | List every untouched Joppa resident with what would be drawn, not drawn or fall back, and why, with the evidence that each is an adult (missing data is not evidence). Then Tam as a complete 3D assembly: robe, Shillelagh, head, hands, four views, shown in the harness with his real, untouched gear | In game beside Qud's Tam at three zooms and four facings; robe off and on; original view on and off. A first speed probe. **Owner looks before stage 2** | NOT STARTED |
-| 2. Clothes | Carry one robe through the cage from the standard male dromad to fat and to thin. Refit it once to the standard female. One tight shirt over the same steps. One over-the-back sample on the sheeptaur. Two layers and a hat checked against the complete assembly | Fits pass the checks below; time per transfer against time per refit recorded; route for builds and for layers chosen | NOT STARTED |
+| 0. Forms and frame | Camera registered to the drawing canvas; forms for the male human, dromad and sheeptaur; one correction per view; the blocker mask | Each form laid over its drawings in three views; a plain test shell covers the torso with both fault counts reported; an independent agent approves the current hashes | ACTIVE |
+| 1. Tam | List every untouched Joppa resident with what would be drawn, not drawn or fall back, and why, with the evidence that each is an adult (missing data is not evidence). Then Tam: his original body drawing with a 3D robe, Shillelagh, head and hands, four views, shown in the harness with his real, untouched gear | In game beside Qud's Tam at three zooms and four facings; robe off and on; mod on and off. Ink presets for 25, 40 and 80 px chosen on him. A first speed probe. **Owner looks before stage 2** | NOT STARTED |
+| 2. Clothes | Carry one robe through the cage from the standard male dromad to fat and to thin, on their own drawings. Refit it once to the standard female. One tight shirt over the same steps. One over-the-back sample on the sheeptaur. Two layers and a hat checked against the complete outfit bake | Fits pass the checks below; time per transfer against time per refit recorded; route for builds and for layers chosen | NOT STARTED |
 | 3. Installable mod | New renderer, manifest, fallback rules, on/off switch, separate test driver | Installed in a test profile; R1, R6, R8, R10 and R11 pass on the installed package with the assets that exist | NOT STARTED |
-| 4. Joppa | Remaining bodies, clothes for the farmers, Mehmet and Yrame, weapon poses, palettes, map art | Tam, a farmer, Mehmet and Yrame are visible in their own gear; every other fallback has a reason; R6, R9 and R13 pass on the full map; day, night and fog captures reviewed | NOT STARTED |
+| 4. Joppa | Remaining body drawings registered, forms for bodies that need gear, clothes for the farmers, Mehmet and Yrame, weapon poses, palettes, map art | Tam, a farmer, Mehmet and Yrame are visible in their own gear; every other fallback has a reason; R6, R9 and R13 pass on the full map; day, night and fog captures reviewed | NOT STARTED |
 | 5. Delivery | A second area, compact report, installed skill updated to match, local install | Every requirement reconciled with evidence; R13 repeated on the final build | NOT STARTED |
 
 Stage 3 may start once stage 1 has fixed the format of the baked files.
@@ -112,13 +128,14 @@ Stage 3 may start once stage 1 has fixed the format of the baked files.
   the save holds nothing from the mod.
 - **R2, R5:** four real views. West uses an asymmetric item, so mirroring would show. The head stays seated and the hat
   follows it while moving, turning and re-equipping.
+- **R2:** the body pixels in the game come from the original files, by hash.
 - **R3, R12:** the owner judges a sheet at 25, 40 and 80 px first, then close up, beside the reference.
 - **R4:** a table of adult, young and unclear cases. Unequip, cached images and reload never put a detailed body on a young or
   unclear creature. Unequipping a young creature shows its simple clothes.
 - **R6:** 24 bodies and 96 views in the manifest by stage 4. An ordinary, unforced NPC keeps its build across reload, leaving
   and returning, and adding new art.
 - **R7:** on the mesh: no cloth inside the body, no inverted or self-crossing faces, two ease settings measured. By eye:
-  collar, closed shoulders, hem, hump, folds bridging, over-the-back coverage.
+  no body showing past the cloth, collar, closed shoulders, hem, hump, folds bridging, over-the-back coverage.
 - **R8, R10:** the driver uses Qud's own events and compares Qud's item IDs and slots with what is finally on screen: item,
   tint, corpse, drop, loot, one and two grips, weapon size, rest, carry and aim.
 - **R9:** first an unlabelled farmer and Tam on the real map, to someone not told which is which; then the reference beside it.
@@ -134,9 +151,9 @@ The existing harness verifier expects the harness itself, mirrored west views an
 
 | Old item | Now |
 | --- | --- |
-| Step 0, BODY-3D-TEMPLATES-ALL | Same body coverage plus four human builds, later: masters in stage 0, builds in stages 2 and 4. See section 8 |
+| Step 0, BODY-3D-TEMPLATES-ALL | Same purpose, fitting templates, later: three forms in stage 0, the rest in stages 2 and 4. See section 8 |
 | P0 source fidelity, P0 linework | R9, R3 |
-| P1 bodies, builds, separate head | R4, R5, R6. The Mali-based body drawings are now references for the meshes |
+| P1 bodies, builds, separate head | R2, R4, R5, R6. The Mali-based drawings remain the bodies in the game |
 | P2 equipment and P2 silhouette | R7, R9, stages 1, 2 and 4 |
 | P2 footwear | R15, still not drawn |
 | P3 hands and weapon poses | R5, R10 |
@@ -157,13 +174,13 @@ The existing harness verifier expects the harness itself, mirrored west views an
 
 ## 8. Changes to earlier decisions
 
-On 2026-12-22 the owner restated the design (everything in 3D, a 2D shader, four views per NPC) and asked for the pilot to be
-reorganised on that basis. Two older rulings change as a result. They are proposals reported to the owner, not his words:
+On 2026-12-22 the owner restated the design (gear designed in 3D, a 2D shader, four views per NPC), asked for the pilot to be
+reorganised on that basis, and later that day ruled that the original 2D bodies stay. Two older rulings change as a result. They are proposals reported to the owner, not his words:
 
 | Earlier ruling | This plan | Why | If refused |
 | --- | --- | --- | --- |
-| 2026-10-27: 3D templates of every body before any clothing | One dressed character first, then the other bodies | Clothes on these bodies are the unproven part; one trial shows whether 24 bodies are worth making | Build all bodies in stage 0 |
-| 2026-10-25: TripoSG for every new shape, ReconViaGen only when it fails to run or export | ReconViaGen where three matching drawings exist and the number of limbs comes out right | Clothes and four views need a correct back and side | Regenerate with TripoSG and repair the back by hand |
+| 2026-10-27: 3D templates of every body before any clothing | One dressed character first, then the other bodies | Clothes on these bodies are the unproven part; one trial shows whether the method works before every form is made | Build all forms in stage 0 |
+| 2026-10-25: TripoSG for every new shape, ReconViaGen only when it fails to run or export | ReconViaGen where three matching drawings exist and the number of limbs comes out right | Clothes need a form with a correct back and side | Regenerate with TripoSG and repair the back by hand |
 
 Stages 0 and 1 need no new generation for the human and dromad, so the second change costs nothing until more bodies are made.
 
@@ -173,3 +190,5 @@ Stages 0 and 1 need no new generation for the human and dromad, so the second ch
   maintenance note (A10). All accepted and worked into this revision. A10 is answered by writing a new renderer in stage 3
   instead of growing `probe/JoppaRenderer.cs`.
 - Recheck at 6d8db3d: AUTHORIZE for the approach. It does not accept assets or answer the two proposals in section 8.
+- 2026-12-22, after that verdict: the owner's ruling on original bodies replaced the 3D-drawn bodies. Sections 1 to 5 changed;
+  recheck requested.
