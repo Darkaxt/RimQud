@@ -89,6 +89,10 @@ cut, seams and colour areas, not a source of pasted sprites.
 outline, a few high-contrast colour areas and one identifying gap or accent per actor. Bodies at that size are the same
 drawings reduced. If their ink is too weak there, it is strengthened as a display step; the source files never change.
 
+**Colour.** Gear is exported white with grey shadow and black ink, so the game can tint it. A mask beside it marks what takes the
+item's main colour (red) and its detail colour (green), as Qud gives every item both. Shadow stays rare and lines thin: measured
+on the owner's reference clothing, about 94% of the cloth is flat white and up to a third of the picture is ink.
+
 **Hand-drawn finish.** Baked lines are more even than the ink of the bodies. Once shapes and fits are settled, one pass with an
 image model (Nano Banana) gives the gear varied line weight and hatching. It runs on gear only, inside our own outline; body
 pixels stay the originals. The owner's trial on the robe sheet on 2026-12-22 worked. Until then, even lines are accepted.

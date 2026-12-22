@@ -15,6 +15,9 @@ from ease_surface import solid
 
 ROBE, BELT, TRIM = 20, 21, 22
 N, STEP = 360, .01
+FINE, FINE_STEP = 1080, .005  # the finished sheet, so lines stay smooth close up
+DRAG = ((.17, .05, 1), (.83, .95, 1), (.33, .45, .8), (.67, .55, .8), (.13, .10, .6), (.87, .92, .6))
+PEN = .0058  # half width of a full stroke
 
 def slices(grid, lo, step, heights):
     """Centre line and radius of the body for each height and direction. Direction 0 is the front (-Y)."""
@@ -64,12 +67,6 @@ def hang(body, skin, z, belt, hem, ease, flare, folds, seed, pull):
     d = np.abs((t[:, None] - knots + .5) % 1 - .5) * folds
     valley = (depth * np.exp(-(d / .17) ** 2)).sum(1) - .35 * (depth * np.exp(-((d - .42) / .2) ** 2)).sum(1)
     low = np.clip((belt - z) / (belt - hem), 0, 1)[:, None] ** .7
-    line = np.full_like(r, -1.0)
-    reach = np.clip((belt - z - .05) / (belt - hem), 0, 1)[:, None]
-    for k in range(folds):  # thin at the belt, heavier towards the hem; shallow folds start lower
-        start = .10 + .35 * (1.25 - depth[k])
-        width = .0105 * depth[k] * np.clip((reach - start) / .45, 0, 1) ** .7
-        line = np.maximum(line, np.where(reach > start, width - d[None, :, k] / folds * 2 * np.pi * r, -1))
     r = r + .060 * low * (1.05 - valley)  # push the cloth out between folds instead of cutting into the body
     # Short creases where the belt gathers the cloth.
     gather = np.clip(1 - np.abs(z - belt) / .22, 0, 1)[:, None] ** 1.5
@@ -77,16 +74,50 @@ def hang(body, skin, z, belt, hem, ease, flare, folds, seed, pull):
     # Drag folds: from each shoulder down towards the middle of the belt, front and back.
     top = z[np.argmax(body.max(1))]
     down = np.clip((top - z) / (top - belt), 0, 1)
-    for start, end, size in ((.17, .05, 1), (.83, .95, 1), (.33, .45, .8), (.67, .55, .8), (.13, .10, .6), (.87, .92, .6)):
+    for start, end, size in DRAG:
         path = start + (end - start) * down
         away = np.abs((t[None] - path[:, None] + .5) % 1 - .5)
         hold = (np.sin(np.pi * down) ** .7 * (z > belt))[:, None]
-        width = .0095 * size * np.sin(np.pi * np.clip((down - .12) / .72, 0, 1))[:, None]
-        line = np.maximum(line, np.where(width > .001, width - away * 2 * np.pi * r, -1))
         r = r + .030 * size * hold * (np.exp(-(away / .040) ** 2) - np.exp(-(away / .014) ** 2))
-    return line, np.maximum(r, nd.gaussian_filter(skin, (1, 3), mode=('nearest', 'wrap')))  # never inside the body
+    return np.maximum(r, nd.gaussian_filter(skin, (1, 3), mode=('nearest', 'wrap'))), knots, depth, top  # never inside the body
+
+def refine(table, z, fine):
+    """Resample a height by direction table on the finished grid."""
+    rows = np.interp(fine, z[::-1], np.arange(len(z))[::-1])
+    cols = np.arange(FINE) * N / FINE
+    return nd.map_coordinates(np.pad(table, ((0, 0), (4, 4)), mode='wrap'), np.meshgrid(rows, cols + 4, indexing='ij'), order=3, mode='nearest')
+
+def pen_lines(r, z, belt, hem, knots, depth, top, seed):
+    """Ink as a field: above zero inside a stroke. Strokes are thin, pointed and uneven, like the clothing art we follow."""
+    rng = np.random.default_rng(seed + 1)
+    t = np.arange(FINE) / FINE
+    line = np.full_like(r, -1.0)
+    span = belt - hem
+    def stroke(where, along, size):
+        """where: direction for each height; along: 0 to 1 over the stroke; size: relative weight."""
+        nonlocal line
+        width = PEN * size * np.where((along > 0) & (along < 1), np.sin(np.pi * np.clip(along, 0, 1) ** .6) ** .8, 0)
+        away = np.abs((t[None] - np.asarray(where)[:, None] + .5) % 1 - .5) * 2 * np.pi * r
+        line = np.maximum(line, np.where(width[:, None] > 0, width[:, None] - away, -1))
+    down = (belt - .035 - z) / span
+    n = len(knots)
+    for k, q in enumerate(knots):  # main folds run off the hem; each has a shorter neighbour
+        start = .06 + .30 * (1.25 - depth[k])
+        stroke(np.full(len(z), q), (down - start) / (1.45 - start), depth[k])
+        side = rng.choice((-1, 1)) * rng.uniform(.20, .34) / n
+        low = rng.uniform(.45, .65)
+        stroke(q + side * np.clip(1.2 - down, 0, 1), (down - low) / (1.5 - low), .7)
+    for k in range(3 * n):  # gathers at the belt
+        q, length, sign = (k + rng.uniform(-.35, .35)) / (3 * n), rng.uniform(.05, .15), 1 if k % 2 else -1
+        stroke(q + rng.uniform(-.01, .01) * np.abs(z - belt) / length, .35 + .65 * (sign * (z - belt) - .035) / length * (sign * (z - belt) > .035) - (sign * (z - belt) <= .035), .7)
+    fall = np.clip((top - z) / (top - belt), 0, 1)
+    for start, end, size in DRAG:
+        stroke(start + (end - start) * fall, (fall - .12) / .74, size)
+        stroke(start + (end - start) * fall + .018 * np.sign(end - start), (fall - .40) / .40, .6 * size)
+    return line
 
 def sheet(centre, r, out, z, closed_top):
+    N = r.shape[1]
     v = np.concatenate([centre[:, None] + r[..., None] * out[None], np.repeat(z[:, None, None], N, 1)], -1)
     m = len(z)
     i, j = np.mgrid[:m - 1, :N]
@@ -109,7 +140,7 @@ if __name__ == '__main__':
     p.add_argument('--ease', type=float, default=.035)
     p.add_argument('--pull', type=float, default=.45, help='how fast the cloth above the belt falls back to the body')
     p.add_argument('--flare', type=float, default=.07)
-    p.add_argument('--folds', type=int, default=9)
+    p.add_argument('--folds', type=int, default=12)
     p.add_argument('--seed', type=int, default=3)
     p.add_argument('--neck', type=float, nargs=2, help='leave out the form above this height and in front of this depth')
     p.add_argument('--collar', type=float, default=.10, help='width of the collar round a free neck')
@@ -125,7 +156,14 @@ if __name__ == '__main__':
     grid, lo, step = solid(v, keep, part, [0])
     z = np.arange(a.top, a.hem - STEP / 2, -STEP)
     centre, body, skin, out = slices(grid, lo, step, z)
-    line, r = hang(body, skin, z, a.belt, a.hem, a.ease, a.flare, a.folds, a.seed, a.pull)
+    r, knots, depth, high = hang(body, skin, z, a.belt, a.hem, a.ease, a.flare, a.folds, a.seed, a.pull)
+    fine = np.arange(z[0], z[-1] - FINE_STEP / 2, -FINE_STEP)
+    r = refine(r, z, fine)
+    centre = np.stack([np.interp(fine, z[::-1], centre[::-1, i]) for i in (0, 1)], -1)
+    z = fine
+    turn = 2 * np.pi * np.arange(FINE) / FINE
+    out = np.stack([np.sin(turn), -np.cos(turn)], -1)
+    line = pen_lines(r, z, a.belt, a.hem, knots, depth, high, a.seed)
     V, F, P, L = [], [], [], []
 
     def add(q, t, number, ink=-1.0):
@@ -136,7 +174,7 @@ if __name__ == '__main__':
 
     q, t = sheet(centre, r, out, z, bool(a.neck))
     number = np.full(len(q), ROBE)
-    row = np.minimum(np.arange(len(q)) // N, len(z) - 1)
+    row = np.minimum(np.arange(len(q)) // FINE, len(z) - 1)
     number[z[row] < a.hem + .045] = TRIM
     if a.neck:
         number[-1] = ROBE
@@ -147,7 +185,7 @@ if __name__ == '__main__':
     ink = np.append(line.ravel(), -1.0)[:len(q)] if a.neck else line.ravel()
     add(q, t, number, np.where(number == ROBE, ink, -1.0))
     near = np.abs(z - a.belt) <= .035
-    belt = nd.gaussian_filter1d(r[near].max(0), 6, mode='wrap') + .012
+    belt = nd.gaussian_filter1d(r[near].max(0), 18, mode='wrap') + .012
     add(*sheet(centre[near], np.repeat(belt[None], near.sum(), 0), out, z[near], False), BELT)
     if a.west:
         for q in V:

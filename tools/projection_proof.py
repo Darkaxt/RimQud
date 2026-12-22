@@ -33,6 +33,8 @@ def read(a, at, empty):
 
 COLOUR = {10: (126, 140, 152), 11: (96, 72, 52), 12: (140, 96, 58), 13: (140, 96, 58), 14: (196, 52, 44), 15: (50, 92, 190), 20: (176, 158, 124), 21: (96, 72, 52), 22: (132, 108, 78)}
 
+DETAIL = (11, 12, 13, 21, 22)  # collar, straps, belt and trim take the item's second colour
+
 def compose(z, body, over, adjust=0, shift=(0, 0), detail=1):
     drawing = np.array(body.getchannel('A')) > 60
     big = np.kron(drawing, np.ones((over, over), bool))
@@ -45,7 +47,9 @@ def compose(z, body, over, adjust=0, shift=(0, 0), detail=1):
     there = g['part'] >= 0
     shown = there & (g['depth'] < front + .035)  # cloth resting on the body wins against small bumps
     light = np.array((-.45, .55, .70)) / np.linalg.norm((-.45, .55, .70))
-    dark = nd.median_filter((g['normal'].astype(np.float32) @ light < .30).astype(np.uint8), 4 * over + 1).astype(bool)
+    # The clothing art we follow is nearly all flat colour, so shadow is kept to a few large, clean shapes.
+    lit = np.where(there, g['normal'].astype(np.float32) @ light, 0)
+    dark = nd.gaussian_filter(lit, 7 * over) / (nd.gaussian_filter(there.astype(np.float32), 7 * over) + 1e-6) < .22
     rgb = np.zeros(there.shape + (4,), np.uint8)
     for number, c in COLOUR.items():
         rgb[g['part'] == number] = (*c, 255)
@@ -53,7 +57,9 @@ def compose(z, body, over, adjust=0, shift=(0, 0), detail=1):
     rgb[~shown] = 0
     label = np.where(shown, g['part'], -1)
     ink = nd.maximum_filter(label, 3) != nd.minimum_filter(label, 3)
-    ink = nd.binary_dilation(ink, iterations=max(1, over))
+    ink = nd.binary_dilation(ink, iterations=max(1, over * 3 // 4))
+    seen = label >= 0  # the outline is heavier than the lines inside, as on the bodies
+    ink |= nd.binary_dilation(seen, iterations=over) & ~nd.binary_erosion(seen, iterations=over * 2)
     if 'gear_line' in z:  # the garment recipe knows its own fold lines
         ink |= shown & (read(z['gear_line'], at, -1) > 0)
         inner_lines = False
@@ -79,6 +85,18 @@ def compose(z, body, over, adjust=0, shift=(0, 0), detail=1):
     layer = Image.fromarray(rgb).resize(size, Image.Resampling.BOX)
     picture = body.resize(size, Image.Resampling.LANCZOS) if detail > 1 else body.copy()
     picture.alpha_composite(layer)
+    # Game files: white cloth with grey shadow and black ink, and a mask. Red takes the item's main colour, green its detail.
+    visible = rgb[..., 3] > 0
+    line_art = visible & (rgb[..., :3].max(-1) <= 12)
+    white = np.where(visible[..., None], 255, 0).repeat(4, -1).astype(np.uint8)
+    white[dark & visible, :3] = 184
+    white[line_art, :3] = 12
+    mask = np.zeros_like(white)
+    mask[..., 3] = white[..., 3]
+    detail_part = np.isin(g['part'], DETAIL)
+    mask[visible & ~line_art & ~detail_part, 0] = 255
+    mask[visible & ~line_art & detail_part, 1] = 255
+    picture.info['files'] = [Image.fromarray(q).resize(size, Image.Resampling.BOX) for q in (white, mask)]
     small = lambda m: m.reshape(m.shape[0] // over, over, -1, over).mean((1, 3))
     return picture, small(shown), small(there), small(form if not adjust else read(z['form_part'], at, -1) >= 0), drawing
 
@@ -119,6 +137,9 @@ if __name__ == '__main__':
             entry[name]['wrong'] = [q['region'] for q in entry[name]['regions'] if q['wrong'] > 0]
             entry[name]['untested'] = [q['region'] for q in entry[name]['regions'] if not q['gear_present']]
             picture.save(f'{a.out}/{view}-{name}.png')
+            for q, kind in zip(picture.info['files'], ('gear', 'mask')):
+                if name == 'chosen':
+                    q.save(f'{a.out}/{view}-{kind}.png')
         # Each check has to be able to fail: push the gear in several directions and see which regions object.
         caught = set()
         for shift in ((60, 0), (-60, 0), (0, 60), (0, -60), (110, 0), (-110, 0), (0, 110), (0, -110)):
