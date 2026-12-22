@@ -16,7 +16,7 @@ SKIN, CLOTH = (152, 135, 95), (177, 201, 195)  # Qud colours w and y, from Tam a
 TRIM = (118, 104, 80)  # placeholder: the robe has no detail colour of its own
 FLIP = Image.Transpose.FLIP_LEFT_RIGHT
 # Head art: (last row kept, point of the art that sits on the neck), then where that point goes on the body drawing.
-HEAD = {'south': (262, (305, 250), (256, 256)), 'east': (250, (292, 240), (352, 262)), 'north': (268, (207, 262), (256, 262))}
+HEAD = {'south': (262, (305, 250), (256, 260)), 'east': (250, (284, 240), (356, 272)), 'north': (268, (207, 262), (256, 262))}
 HEAD_SCALE = .50
 # Staff hand, free hand, staff mirrored, staff behind the body.
 HANDS = {'south': ((136, 520), (376, 520), True, False), 'east': ((318, 512), None, False, False),
@@ -39,14 +39,21 @@ if __name__ == '__main__':
     a = p.parse_args()
     os.makedirs(a.out, exist_ok=True)
     def seat(head, last):
-        # Round off the cut at the bottom of the head with a line, so it closes over the neck.
-        q = np.array(head.crop((0, 0, head.width, last)))
+        # Round off the cut at the bottom of the head, smooth out its notches and close the outline over the neck.
+        q = np.array(head.crop((0, 0, head.width, last)).convert('RGBA'))
+        q = np.pad(q, ((0, 40), (0, 0), (0, 0)))
         cols = np.where(q[last - 1, :, 3] > 128)[0]
-        x = np.linspace(-1, 1, len(cols))
-        for c, u in zip(cols, x):
-            low = int(last - 1 - 22 * (1 - np.sqrt(max(0, 1 - u * u))))
-            q[low + 1:, c, 3] = 0
-            q[max(0, low - 11):low + 1, c, :3] = 12
+        for c, u in zip(cols, np.linspace(-1, 1, len(cols))):
+            q[int(last - 22 * (1 - np.sqrt(max(0, 1 - u * u)))):, c, 3] = 0
+        shape = q[..., 3] > 128
+        disk = np.hypot(*np.mgrid[-13:14, -13:14]) <= 13
+        low = np.arange(q.shape[0])[:, None] > last - 60
+        shape = np.where(low, nd.binary_opening(nd.binary_closing(shape, disk), disk[4:-4, 4:-4]), shape)
+        new = shape & (q[..., 3] <= 128)
+        q[new, :3] = np.median(q[(q[..., 3] > 128) & (q[..., :3].min(-1) > 150), :3], 0)
+        rim = shape & ~nd.binary_erosion(shape, iterations=11) & low
+        q[rim, :3] = 12
+        q[..., 3] = np.where(low, 255 * shape, q[..., 3])
         return Image.fromarray(q)
     art = ROOT / 'art/pilot/limbless-v1'
     staff = tint(Image.open(art / 'weapons/shillelagh/blender-v4/source-south.png'), SKIN)
