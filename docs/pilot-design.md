@@ -89,6 +89,12 @@ cut, seams and colour areas, not a source of pasted sprites.
 outline, a few high-contrast colour areas and one identifying gap or accent per actor. Bodies at that size are the same
 drawings reduced. If their ink is too weak there, it is strengthened as a display step; the source files never change.
 
+**Weapons.** Held weapons and hands go where RimWorld puts them (`tools/weapon_pose.py`, ported from RimWorld 1.7 and Show Me
+Your Hands). At rest the weapon is not shown. Drafted, it lies across the body and points inward. Attacking, it moves 0.4
+cells towards the target; melee weapons stand 65 degrees back from the aim and the body lunges, guns point at the target and
+recoil. Facing north, weapons are drawn behind the body. In Qud, "drafted" means in combat, and a missile weapon is shown
+while it is being fired.
+
 **Colour.** Gear is exported white with grey shadow and black ink, so the game can tint it. A mask beside it marks what takes the
 item's main colour (red) and its detail colour (green), as Qud gives every item both. Shadow stays rare and lines thin: measured
 on the owner's reference clothing, about 94% of the cloth is flat white and up to a third of the picture is ink.
