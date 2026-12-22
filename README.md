@@ -4,6 +4,17 @@ Research toward a **high-contrast, Qud-faithful visual overhaul** using selected
 RimWorld rendering techniques and locally sourced rendering resources. Qud keeps
 its own simulation and controls.
 
+## Where the project is
+
+The pilot draws characters from the original 2D bodies, with clothes, armour, hats and weapons made in 3D on hidden fitting
+forms and drawn by one shader for four views. The first test garments sit correctly on the sheeptaur and dromad drawings;
+nothing is installable yet.
+
+- Plan, requirements and stages: [docs/pilot-design.md](docs/pilot-design.md)
+- Progress: [milestones](https://github.com/Darkaxt/RimQud/milestones) and [issues](https://github.com/Darkaxt/RimQud/issues)
+
+The sections below are the record of earlier experiments.
+
 ## Current 3D reconstruction study — 2026-10-25
 
 **TripoSG is the default generator for new body shapes; ReconViaGen is the sole
