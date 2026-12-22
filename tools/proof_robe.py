@@ -3,7 +3,7 @@
   python tools/proof_robe.py --form form-south.npz --out scene.npz [--neck 0.42 -0.15] [--west]
 
 --neck Z Y leaves out the form above height Z and in front of depth Y, so a dromad's neck stays free while the robe goes over
-the hump. A ring round the hump passes behind the neck to test that order.
+the hump. A ring round the hump passes behind the neck to test that order. On short necks --back-collar does the same.
 """
 import argparse
 import numpy as np
@@ -25,6 +25,8 @@ if __name__ == '__main__':
     p.add_argument('--shoulder', type=float, default=.3)
     p.add_argument('--hem', type=float, default=-1.03)
     p.add_argument('--ease', type=float, nargs=2, default=(.025, .11), help='at the shoulder and at the hem')
+    p.add_argument('--top', type=float, help='cut the garment here to leave a short neck free')
+    p.add_argument('--back-collar', type=float, nargs=4, help='half ring behind the neck: half width, depth, bottom, top')
     p.add_argument('--west', action='store_true')
     a = p.parse_args()
     z = np.load(a.form)
@@ -45,11 +47,14 @@ if __name__ == '__main__':
     def cut(q, t, ok):
         used, back = np.unique(t[ok[t].all(1)], return_inverse=True)
         return q[used], back.reshape(-1, 3)
-    add(*cut(w, g, w[:, 2] > a.hem), ROBE)
+    add(*cut(w, g, (w[:, 2] > a.hem) & (w[:, 2] < (a.top or 9))), ROBE)
     w2, g2 = surface(*grid, lambda h: ease(h) + .02, 3.0)
     add(*cut(w2, g2, abs(w2[:, 2] + .42) < .035), BELT)
     if a.neck:
         add(*band(.27, .25, .56, .62, .02), RING)
+    if a.back_collar:
+        q, t = band(*a.back_collar, -.02)
+        add(*cut(q, t, q[:, 1] > -.03), RING)
     if a.west:
         for q in V:
             q[:, 0] *= -1
