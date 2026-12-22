@@ -31,7 +31,7 @@ def read(a, at, empty):
     out[~ok] = empty
     return out
 
-COLOUR = {10: (126, 140, 152), 11: (96, 72, 52), 12: (140, 96, 58), 13: (140, 96, 58), 14: (196, 52, 44), 15: (50, 92, 190), 20: (176, 158, 124), 21: (96, 72, 52)}
+COLOUR = {10: (126, 140, 152), 11: (96, 72, 52), 12: (140, 96, 58), 13: (140, 96, 58), 14: (196, 52, 44), 15: (50, 92, 190), 20: (176, 158, 124), 21: (96, 72, 52), 22: (132, 108, 78)}
 
 def compose(z, body, over, adjust=0, shift=(0, 0)):
     drawing = np.array(body.getchannel('A')) > 60
@@ -43,7 +43,7 @@ def compose(z, body, over, adjust=0, shift=(0, 0)):
     g = {q: read(z['gear_' + q], at, e) for q, e in (('part', -1), ('depth', np.inf), ('normal', 0))}
     front = read(z['form_depth'], at, np.inf)
     there = g['part'] >= 0
-    shown = there & (g['depth'] < front)
+    shown = there & (g['depth'] < front + .035)  # cloth resting on the body wins against small bumps
     light = np.array((-.45, .55, .70)) / np.linalg.norm((-.45, .55, .70))
     dark = nd.median_filter((g['normal'].astype(np.float32) @ light < .30).astype(np.uint8), 4 * over + 1).astype(bool)
     rgb = np.zeros(there.shape + (4,), np.uint8)
@@ -54,6 +54,20 @@ def compose(z, body, over, adjust=0, shift=(0, 0)):
     label = np.where(shown, g['part'], -1)
     ink = nd.maximum_filter(label, 3) != nd.minimum_filter(label, 3)
     ink = nd.binary_dilation(ink, iterations=max(1, over))
+    # Fold lines: where the surface turns inward sharply. Short scraps are dropped.
+    n = g['normal'].astype(np.float32) * there[..., None]
+    weight = nd.gaussian_filter(there.astype(np.float32), 2 * over) + 1e-6
+    nx, ny = (nd.gaussian_filter(n[..., i], 2 * over) / weight for i in (0, 1))
+    turn = (np.gradient(ny, axis=0) - np.gradient(nx, axis=1)) * over
+    wide = 9 * over
+    inner = shown & (nd.maximum_filter(label, wide) == nd.minimum_filter(label, wide))  # away from part edges
+    lab, count = nd.label((turn > .030) & inner, np.ones((3, 3)))
+    strong = np.zeros(count + 1, bool)
+    strong[np.unique(lab[(turn > .055) & inner])] = True
+    strong &= nd.sum(np.ones_like(lab), lab, range(count + 1)) > 150 * over ** 2
+    strong[0] = False
+    ridge = turn > .72 * nd.maximum_filter(turn, 7 * over)  # only the middle of a fold, so lines stay thin
+    ink |= strong[lab] & ridge
     rgb[ink & nd.binary_dilation(shown, iterations=over)] = (12, 12, 12, 255)
     layer = Image.fromarray(rgb).resize(body.size, Image.Resampling.BOX)
     picture = body.copy()
