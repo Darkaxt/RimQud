@@ -32,7 +32,7 @@ recorded decisions.
 | R9 | Silhouette and colour roles come from the Qud sprite. A player can tell a farmer from Tam without reading a label. | O (legibility test: D) |
 | R10 | Weapons have rest, carry and aim poses, and one- and two-handed sizes. | O |
 | R11 | Anything unsupported shows Qud's own sprite over the new ground, never a black box or a gap. If the ground under it is not certain, the whole cell stays original. Nothing is drawn that Qud does not currently show: unseen, remembered and hidden things follow Qud. | D |
-| R12 | Art is accepted at play size first, then close up. | D |
+| R12 | Art holds up when the player zooms in as far as he likes, as with RimWorld's Camera+ and HD textures: the close-up is the first check, the full-map view the second. Gear is baked at twice the resolution of the body drawings. | O (bake size: D) |
 | R13 | A changed turn takes at most 16 ms longer to appear on screen than without the mod, at the 95th percentile of paired differences, on the owner's laptop, on the finished village. First-time stalls are reported separately. | D |
 | R14 | Map art (ground, paths, walls, water, plants) is at the agent's discretion, within R9 and R11. Day, night and fog must read. | O |
 | R15 | Footwear is not drawn while bodies have no feet. The item stays equipped in Qud and the rest of the actor is drawn. | O |
@@ -146,7 +146,8 @@ Stage 3 may start once stage 1 has fixed the format of the baked files.
   follows it while moving, turning and re-equipping.
 - **R2:** the body as finally drawn in the game, without gear, is compared with the registered original, allowing only scale,
   flip and tint. An input hash alone is not enough.
-- **R3, R12:** the owner judges a sheet at 25, 40 and 80 px first, then close up, beside the reference.
+- **R3, R12:** the owner judges a sheet close up first, beside the reference, then at 25, 40 and 80 px. In the game: sharp at every
+  zoom step, with no shimmer when zoomed out.
 - **R4:** a table of adult, young and unclear cases. Unequip, cached images and reload never put a detailed body on a young or
   unclear creature. Unequipping a young creature shows its simple clothes.
 - **R6:** 24 bodies and 96 views in the manifest by stage 4. An ordinary, unforced NPC keeps its build across reload, leaving

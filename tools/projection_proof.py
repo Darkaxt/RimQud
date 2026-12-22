@@ -33,7 +33,7 @@ def read(a, at, empty):
 
 COLOUR = {10: (126, 140, 152), 11: (96, 72, 52), 12: (140, 96, 58), 13: (140, 96, 58), 14: (196, 52, 44), 15: (50, 92, 190), 20: (176, 158, 124), 21: (96, 72, 52), 22: (132, 108, 78)}
 
-def compose(z, body, over, adjust=0, shift=(0, 0)):
+def compose(z, body, over, adjust=0, shift=(0, 0), detail=1):
     drawing = np.array(body.getchannel('A')) > 60
     big = np.kron(drawing, np.ones((over, over), bool))
     form = z['form_part'] >= 0
@@ -54,7 +54,12 @@ def compose(z, body, over, adjust=0, shift=(0, 0)):
     label = np.where(shown, g['part'], -1)
     ink = nd.maximum_filter(label, 3) != nd.minimum_filter(label, 3)
     ink = nd.binary_dilation(ink, iterations=max(1, over))
-    # Fold lines: where the surface turns inward sharply. Short scraps are dropped.
+    if 'gear_line' in z:  # the garment recipe knows its own fold lines
+        ink |= shown & (read(z['gear_line'], at, -1) > 0)
+        inner_lines = False
+    else:
+        inner_lines = True
+    # Otherwise: where the surface turns inward sharply. Short scraps are dropped.
     n = g['normal'].astype(np.float32) * there[..., None]
     weight = nd.gaussian_filter(there.astype(np.float32), 2 * over) + 1e-6
     nx, ny = (nd.gaussian_filter(n[..., i], 2 * over) / weight for i in (0, 1))
@@ -67,10 +72,12 @@ def compose(z, body, over, adjust=0, shift=(0, 0)):
     strong &= nd.sum(np.ones_like(lab), lab, range(count + 1)) > 150 * over ** 2
     strong[0] = False
     ridge = turn > .72 * nd.maximum_filter(turn, 7 * over)  # only the middle of a fold, so lines stay thin
-    ink |= strong[lab] & ridge
+    if inner_lines:
+        ink |= strong[lab] & ridge
     rgb[ink & nd.binary_dilation(shown, iterations=over)] = (12, 12, 12, 255)
-    layer = Image.fromarray(rgb).resize(body.size, Image.Resampling.BOX)
-    picture = body.copy()
+    size = (body.width * detail, body.height * detail)
+    layer = Image.fromarray(rgb).resize(size, Image.Resampling.BOX)
+    picture = body.resize(size, Image.Resampling.LANCZOS) if detail > 1 else body.copy()
     picture.alpha_composite(layer)
     small = lambda m: m.reshape(m.shape[0] // over, over, -1, over).mean((1, 3))
     return picture, small(shown), small(there), small(form if not adjust else read(z['form_part'], at, -1) >= 0), drawing
@@ -89,6 +96,7 @@ if __name__ == '__main__':
     p = argparse.ArgumentParser()
     for n in ('passes', 'bodies', 'marks', 'out'):
         p.add_argument('--' + n, required=True)
+    p.add_argument('--detail', type=int, default=1, help='output size as a multiple of the drawing')
     a = p.parse_args()
     os.makedirs(a.out, exist_ok=True)
     marks = json.load(open(a.marks))
@@ -105,7 +113,7 @@ if __name__ == '__main__':
         entry = {}
         chosen = marks.get('adjust', {}).get('east' if view == 'west' else view, 0)  # largest width change allowed; 0 is none
         for name, adjust in (('plain', 0), ('chosen', chosen)):
-            picture, shown, there, form, drawing = compose(z, body, over, adjust)
+            picture, shown, there, form, drawing = compose(z, body, over, adjust, detail=a.detail)
             entry[name] = {'outline_match': round(float(((form > .5) & drawing).sum() / ((form > .5) | drawing).sum()), 3),
                            'regions': check(shown, there, regions)}
             entry[name]['wrong'] = [q['region'] for q in entry[name]['regions'] if q['wrong'] > 0]

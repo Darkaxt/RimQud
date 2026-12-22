@@ -48,16 +48,18 @@ def shader(kind):
         t.links.new(t.nodes.new('ShaderNodeCameraData').outputs['View Z Depth'], em.inputs[0])
     else:
         at = t.nodes.new('ShaderNodeAttribute')
-        at.attribute_name = 'part'
+        at.attribute_name = kind
         t.links.new(at.outputs['Fac'], em.inputs[0])
     return m
 
-shaders = {q: shader(q) for q in ('normal', 'depth', 'part')}
+shaders = {q: shader(q) for q in ('normal', 'depth', 'part', 'line')}
 
 def load(z, name):
     d = bpy.data.meshes.new(name)
     d.from_pydata(z[name + '_v'].tolist(), [], z[name + '_f'].tolist())
     d.attributes.new('part', 'FLOAT', 'POINT').data.foreach_set('value', z[name + '_part'].astype(np.float32))
+    if name + '_line' in z.files:
+        d.attributes.new('line', 'FLOAT', 'POINT').data.foreach_set('value', z[name + '_line'])
     d.shade_smooth()
     o = bpy.data.objects.new(name, d)
     S.collection.objects.link(o)
@@ -81,6 +83,8 @@ for view, spec in job['views'].items():
         for q in things.values():
             q.hide_render = q is not thing
         for kind, mat in shaders.items():
+            if kind == 'line' and 'line' not in thing.data.attributes:
+                continue
             thing.data.materials.clear()
             thing.data.materials.append(mat)
             path = os.path.join(job['out'], 'tmp.exr')
@@ -95,6 +99,8 @@ for view, spec in job['views'].items():
             seen = px[..., 3] > .5
             if kind == 'depth':
                 result[name + '_depth'] = np.where(seen, px[..., 0], np.inf)
+            elif kind == 'line':
+                result[name + '_line'] = np.where(seen, px[..., 0], -1).astype(np.float32)
             elif kind == 'part':
                 result[name + '_part'] = np.where(seen, px[..., 0].round(), -1).astype(np.int8)
             else:
