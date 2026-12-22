@@ -66,11 +66,11 @@ Two routes:
   closed surface to rest on, a smooth union is derived from it as an extra file. The cleaner must never run on the assembly:
   it keeps only the largest piece.
 
-**One correction per view.** One garment and one form stay canonical. Before inking, the rendered passes of form and gear are
-moved together by a coarse, non-folding adjustment on the drawing's canvas, steered by a few landmarks at real contact
-points: neck, waist, hem, leg roots. Wool and small bumps are ignored. Weapons stay rigid; only their attachment points
-move. This registers data from 3D; it does not stretch finished clothes. The sheeptaur's front and back differ a lot, so it
-is tried there first.
+**One fitted copy per view.** The camera of each view looks at the form, and the form's parts are moved in 3D until the outline
+meets that view's template (`fit_form_to_view.py`). Legs drawn inside the outline follow a few traced points instead. Movement
+is limited, and depth is never changed. The garment is then built on that copy, so there is one form and one garment recipe,
+with small differences per view. This replaced a flat width adjustment, which moved the legs off their lines. Weapons stay
+rigid; only their attachment points move.
 
 **West.** The body is the mirrored east drawing, so the form is mirrored for that view as well: the leg that is near in the
 drawing is near in the form. Gear is still rendered from the west, with one-sided details and weapon hands on their true
@@ -211,3 +211,6 @@ Stages 0 and 1 need no new generation for the human and dromad, so the second ch
   recheck requested.
 - Recheck at ac49b2f: BLOCK on two points, the cover rule with its pass condition (A11) and near and far legs in west (A12),
   plus two improvements (A13, A14). All accepted.
+- 2026-12-22, stage 0 on the sheeptaur (male standard): all marked regions pass in four views, and every check fails when the
+  gear is pushed out of place. Outline match front 0.89, side 0.95, back 0.95. Independent review pending. The tail check
+  touches no gear from the side.

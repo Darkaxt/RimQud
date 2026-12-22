@@ -5,7 +5,7 @@ Used only to fit armour and clothes. The original 2D drawing, with its wool, is 
   python tools/build_sheeptaur_body.py --torso sheeptaur-fit.npz --out sheeptaur-built.npz
 
 Shapes are placed in pixels of the 393x340 Mali side drawing (u right, row down) so they can be checked against it.
-The legs stand in a slight stride, as drawn: the far pair shows behind the near pair in both side views.
+The side drawings show a slight stride, the front and back drawings do not, so there are two poses of one form.
 """
 import argparse
 import numpy as np
@@ -33,27 +33,32 @@ SHAPES = [
     (BODY, 92, 226, 0, 62, 66, 78, 0),       # rump
     (BODY, 278, 222, 0, 60, 66, 76, 0),      # chest
     (BODY, 262, 172, 0, 46, 40, 58, 0),      # wool collar over the waist
-    (TAIL, 24, 208, 0, 24, 26, 22, 0),
+    (BODY, 304, 172, 0, 46, 50, 62, 0),      # belly between chest and collar
 ]
-for side, hind, front in ((1, 105, 265), (-1, 64, 316)):
-    leg = LEGS + (0 if side > 0 else 2)
-    SHAPES += [
-        (leg, hind + 2, 252, side * 44, 40, 52, 34, 0), (leg, hind, 304, side * 43, 33, 34, 31, 0),
-        (leg + 1, front, 254, side * 58, 38, 52, 32, 0), (leg + 1, front, 304, side * 66, 32, 34, 30, 0),
-    ]
+def legs(stride):
+    # The actor's right side (-X) is the near side in the east drawing.
+    out = [(TAIL, 24, 208, 0, 24, 26, 22, 0) if stride else (TAIL, 24, 230, 0, 24, 23, 21, 0)]
+    for side, hind, front in ((-1, 105, 265), (1, 64, 316)) if stride else ((-1, 84, 290), (1, 84, 290)):
+        leg = LEGS + (0 if side < 0 else 2)
+        out += [
+            (leg, hind + 2, 252, side * 44, 40, 52, 34, 0), (leg, hind, 304, side * 43, 33, 34, 31, 0),
+            (leg + 1, front, 254, side * 58, 38, 52, 32, 0), (leg + 1, front, 304, side * 60, 32, 34, 32, 0),
+        ]
+    return out
 
 if __name__ == '__main__':
     p = argparse.ArgumentParser()
     p.add_argument('--torso', required=True)
     p.add_argument('--out', required=True)
-    p.add_argument('--waist', type=float, default=.06, help='height where the torso is cut; the collar covers the seam')
+    p.add_argument('--even-legs', action='store_true', help='pose for the front and back drawings')
+    p.add_argument('--waist', type=float, default=.15, help='height where the torso is cut; the collar covers the seam')
     a = p.parse_args()
     z = np.load(a.torso)
     v, f = z['v'].astype(float), z['f']
     f = f[(v[f][:, :, 2] > a.waist).all(1)]
     used, f = np.unique(f, return_inverse=True)
     V, F, P = [v[used]], [f.reshape(-1, 3)], [np.full(len(used), TORSO)]
-    for part, *shape in SHAPES:
+    for part, *shape in SHAPES + legs(not a.even_legs):
         w, g = ellipsoid(*shape)
         F.append(g + sum(map(len, V)))
         V.append(w)

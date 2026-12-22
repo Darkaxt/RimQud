@@ -1,0 +1,109 @@
+"""Lay 3D-rendered gear on an original 2D body drawing and check it against hand-marked regions.
+
+  python tools/projection_proof.py --passes DIR --bodies DIR --marks marks.json --out DIR
+The drawing's pixels are never changed; gear is only placed over them.
+"""
+import argparse, json, os
+import numpy as np
+from PIL import Image
+from scipy import ndimage as nd
+
+def edges(mask, sigma):
+    """Left and right border per row, smoothed; rows without pixels take the nearest row."""
+    rows = np.where(mask.any(1))[0]
+    left = np.array([np.argmax(mask[r]) for r in rows], float)
+    right = np.array([mask.shape[1] - 1 - np.argmax(mask[r][::-1]) for r in rows], float)
+    y = np.arange(mask.shape[0])
+    return [nd.gaussian_filter1d(np.interp(y, rows, e), sigma) for e in (left, right)]
+
+def adjustment(form, drawing, sigma, limit):
+    """Horizontal, row by row and non-folding: where to read the passes for each canvas pixel."""
+    fl, fr = edges(form, sigma)
+    dl, dr = edges(drawing, sigma)
+    scale = np.clip((fr - fl) / np.maximum(dr - dl, 1), 1 / limit, limit)
+    y, x = np.mgrid[:form.shape[0], :form.shape[1]].astype(np.float32)
+    return y, (fl + fr)[:, None] / 2 + (x - (dl + dr)[:, None] / 2) * scale[:, None]
+
+def read(a, at, empty):
+    y, x = (np.rint(q).astype(int) for q in at)
+    ok = (x >= 0) & (x < a.shape[1])
+    out = a[y, np.clip(x, 0, a.shape[1] - 1)]
+    out[~ok] = empty
+    return out
+
+COLOUR = {10: (126, 140, 152), 11: (96, 72, 52), 12: (140, 96, 58), 13: (140, 96, 58), 14: (196, 52, 44), 15: (50, 92, 190)}
+
+def compose(z, body, over, adjust=0, shift=(0, 0)):
+    drawing = np.array(body.getchannel('A')) > 60
+    big = np.kron(drawing, np.ones((over, over), bool))
+    form = z['form_part'] >= 0
+    y, x = np.mgrid[:form.shape[0], :form.shape[1]].astype(np.float32)
+    at = adjustment(form, big, 9 * over, adjust) if adjust else (y, x)
+    at = (np.clip(at[0] - shift[1] * over, 0, form.shape[0] - 1), at[1] - shift[0] * over)
+    g = {q: read(z['gear_' + q], at, e) for q, e in (('part', -1), ('depth', np.inf), ('normal', 0))}
+    front = read(z['form_depth'], at, np.inf)
+    there = g['part'] >= 0
+    shown = there & (g['depth'] < front)
+    light = np.array((-.45, .55, .70)) / np.linalg.norm((-.45, .55, .70))
+    dark = nd.median_filter((g['normal'].astype(np.float32) @ light < .30).astype(np.uint8), 4 * over + 1).astype(bool)
+    rgb = np.zeros(there.shape + (4,), np.uint8)
+    for number, c in COLOUR.items():
+        rgb[g['part'] == number] = (*c, 255)
+    rgb[dark & there, :3] = (rgb[dark & there, :3] * .72).astype(np.uint8)
+    rgb[~shown] = 0
+    label = np.where(shown, g['part'], -1)
+    ink = nd.maximum_filter(label, 3) != nd.minimum_filter(label, 3)
+    ink = nd.binary_dilation(ink, iterations=max(1, over))
+    rgb[ink & nd.binary_dilation(shown, iterations=over)] = (12, 12, 12, 255)
+    layer = Image.fromarray(rgb).resize(body.size, Image.Resampling.BOX)
+    picture = body.copy()
+    picture.alpha_composite(layer)
+    small = lambda m: m.reshape(m.shape[0] // over, over, -1, over).mean((1, 3))
+    return picture, small(shown), small(there), small(form if not adjust else read(z['form_part'], at, -1) >= 0), drawing
+
+def check(shown, there, regions):
+    y, x = np.mgrid[:shown.shape[0], :shown.shape[1]]
+    rows = []
+    for name, rule, cx, cy, radius in regions:
+        spot = (x - cx) ** 2 + (y - cy) ** 2 <= radius ** 2
+        wrong = float((shown[spot] < .99).mean() if rule == 'cover' else (shown[spot] > .01).mean())
+        tested = bool(there[spot].any()) if rule != 'cover' else True
+        rows.append({'region': name, 'rule': rule, 'wrong': round(wrong, 3), 'gear_present': tested})
+    return rows
+
+if __name__ == '__main__':
+    p = argparse.ArgumentParser()
+    for n in ('passes', 'bodies', 'marks', 'out'):
+        p.add_argument('--' + n, required=True)
+    a = p.parse_args()
+    os.makedirs(a.out, exist_ok=True)
+    marks = json.load(open(a.marks))
+    report = {}
+    for view in ('south', 'east', 'north', 'west'):
+        body = Image.open(f'{a.bodies}/body-{"east" if view == "west" else view}.png').convert('RGBA')
+        regions = marks['east' if view == 'west' else view]
+        if view == 'west':
+            body = body.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+            regions = [(n, r, body.width - 1 - x, y, s) for n, r, x, y, s in regions]
+        z = np.load(f'{a.passes}/{view}.npz')
+        z = {q: z[q] for q in z.files}
+        over = z['form_part'].shape[0] // body.height
+        entry = {}
+        chosen = marks.get('adjust', {}).get('east' if view == 'west' else view, 0)  # largest width change allowed; 0 is none
+        for name, adjust in (('plain', 0), ('chosen', chosen)):
+            picture, shown, there, form, drawing = compose(z, body, over, adjust)
+            entry[name] = {'outline_match': round(float(((form > .5) & drawing).sum() / ((form > .5) | drawing).sum()), 3),
+                           'regions': check(shown, there, regions)}
+            entry[name]['wrong'] = [q['region'] for q in entry[name]['regions'] if q['wrong'] > 0]
+            entry[name]['untested'] = [q['region'] for q in entry[name]['regions'] if not q['gear_present']]
+            picture.save(f'{a.out}/{view}-{name}.png')
+        # Each check has to be able to fail: push the gear in several directions and see which regions object.
+        caught = set()
+        for shift in ((60, 0), (-60, 0), (0, 60), (0, -60), (110, 0), (-110, 0), (0, 110), (0, -110)):
+            _, shown, there, _, _ = compose(z, body, over, chosen, shift)
+            caught |= {q['region'] for q in check(shown, there, regions) if q['wrong'] > 0}
+        entry['never_fails'] = [r[0] for r in regions if r[0] not in caught]
+        report[view] = entry
+        print(view, {n: (entry[n]['outline_match'], 'wrong', entry[n]['wrong'], 'untested', entry[n]['untested']) for n in ('plain', 'chosen')},
+              'never fails', entry['never_fails'])
+    json.dump(report, open(a.out + '/report.json', 'w'), indent=1)
