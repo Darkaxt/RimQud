@@ -24,6 +24,8 @@ def solid(v, f, parts, wanted, step=.014, pad=.3):
 def surface(grid, lo, step, ease, smooth=2.0):
     """Surface nets on the smoothed distance field; returns vertices and outward triangles."""
     d = (nd.distance_transform_edt(~grid) - nd.distance_transform_edt(grid)) * step
+    if callable(ease):  # ease may change with height: snug shoulders, loose hem
+        ease = ease(lo[2] + np.arange(grid.shape[2]) * step)
     d = nd.gaussian_filter(d, smooth) - ease
     inside = d < 0
     n = np.array(d.shape) - 1

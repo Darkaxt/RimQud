@@ -36,7 +36,8 @@ if __name__ == '__main__':
     p.add_argument('--move', type=float, default=22, help='largest shift of a part in template pixels')
     a = p.parse_args()
     z = np.load(a.form)
-    v, part = z['v'].astype(float), z['part']
+    v = z['v'].astype(float)
+    part = z['part'] if 'part' in z.files else np.zeros(len(v), int)  # a plain generated body is one part
     target = np.array(Image.open(a.template).convert('RGBA').getchannel('A')) > 60
     target = nd.binary_opening(nd.binary_closing(target, iterations=5), iterations=5)  # ignore single tufts
     size = target.shape
@@ -49,8 +50,9 @@ if __name__ == '__main__':
     piece[runs] = 1
     size_of_shape = 72 * 37
     piece = np.cumsum(piece)
-    first = np.where(part != 0)[0][0]
-    piece[first:] = 1 + (np.arange(len(v) - first) // size_of_shape)
+    if part.any():
+        first = np.where(part != 0)[0][0]
+        piece[first:] = 1 + (np.arange(len(v) - first) // size_of_shape)
     lines = json.load(open(a.contours)).get('leg_lines', {}).get(a.view, {}) if a.contours else {}
     lines = {int(k): np.array(q, float) for k, q in lines.items()}
     for number in np.unique(part[part >= 3]):  # thigh and foot move together
@@ -84,7 +86,7 @@ if __name__ == '__main__':
                 ex, ey, dx, dy = ex[ok], ey[ok], dx[ok], dy[ok]
                 trust = min(1, 3 * ok.sum() / own.sum())  # little visible outline, little say
             for k, (q0, e, d) in enumerate(((x0, ex, dx), (y0, ey, dy))):
-                if k == 1 and i == 0:
+                if k == 1 and i == 0 and len(ids) > 1:
                     continue  # the torso keeps its height
                 c, half = q0[mine].mean(), np.ptp(q0[mine]) / 2 + 1e-6
                 t = (e - c - state[i][2 * k + 1]) / half

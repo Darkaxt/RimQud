@@ -214,3 +214,5 @@ Stages 0 and 1 need no new generation for the human and dromad, so the second ch
 - 2026-12-22, stage 0 on the sheeptaur (male standard): all marked regions pass in four views, and every check fails when the
   gear is pushed out of place. Outline match front 0.89, side 0.95, back 0.95. Independent review pending. The tail check
   touches no gear from the side.
+- 2026-12-22, stage 0 on the dromad (male standard): a plain robe passes over the hump and behind the neck; all marked regions
+  pass in four views. Outline match front 0.96, side 0.94, back 0.94. No drape or folds yet. The human is still to do.
