@@ -92,7 +92,9 @@ drawings reduced. If their ink is too weak there, it is strengthened as a displa
 **Weapons.** Held weapons and hands go where RimWorld puts them (`tools/weapon_pose.py`, ported from RimWorld 1.7 and Show Me
 Your Hands). At rest the weapon is not shown. Drafted, it lies across the body and points inward. Attacking, it moves 0.4
 cells towards the target; melee weapons stand 65 degrees back from the aim and the body lunges, guns point at the target and
-recoil. Facing north, weapons are drawn behind the body. In Qud, "drafted" means in combat, and a missile weapon is shown
+recoil. Facing north, weapons are drawn behind the body. Characters may have any number of hands (mutations, robots):
+hands float in rows by Qud's own upper, middle and lower tags, weapons on opposite sides cross, and only the striking one moves.
+Extra arms are therefore no longer a reason to fall back to Qud's sprite. In Qud, "drafted" means in combat, and a missile weapon is shown
 while it is being fired.
 
 **Colour.** Gear is exported white with grey shadow and black ink, so the game can tint it. A mask beside it marks what takes the
